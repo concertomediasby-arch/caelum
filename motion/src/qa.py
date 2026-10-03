@@ -37,7 +37,9 @@ def implemented_words():
 
 
 def check_extraction():
-    for word in implemented_words():
+    words = implemented_words()
+    words += [extra for w in words for extra in C.QA["also_extract"].get(w, [])]
+    for word in words:
         v = assets.verify(word)
         report(f"extraction {word}", v["mad"] < C.EXTRACT["verify_max_mad"],
                f"MAD {v['mad']:.2f}/255 (limit {C.EXTRACT['verify_max_mad']}), p99.9 {v['p999']:.1f}, max {v['max']:.1f}")
@@ -70,7 +72,7 @@ def copper_components(frame, word, camera=1.0):
 def letter_alpha(word):
     """Full-canvas alpha of the word's extracted letters at rest."""
     a = np.zeros((C.CANVAS["height"], C.CANVAS["width"]), np.float32)
-    for layer in assets.letters(word):
+    for layer in assets.layers(word):
         y, x = int(layer.y), int(layer.x)
         a[y:y + layer.h, x:x + layer.w] = np.maximum(a[y:y + layer.h, x:x + layer.w], layer.rgba[..., 3])
     return a
@@ -98,9 +100,10 @@ def check_holds():
 
         # same frame without smoke/bokeh (copper dust stays: it is letter material)
         comps = copper_components(render_frame(t, atmosphere=False), word, camera)
-        expected = len(C.WORDS[word]["letters"])
+        logo = C.QA["logo_components"].get(word, 0)
+        expected = len(C.WORDS[word]["letters"]) + logo
         boxes = ", ".join(f"{s[0]}-{s[0] + s[2] - 1}" for s in comps)
-        report(f"letter count t={t:g}s {word.upper()}", len(comps) == expected,
+        report(f"letter count t={t:g}s {word.upper()}" + (" + logo" if logo else ""), len(comps) == expected,
                f"{len(comps)} components, expected {expected} [{boxes}]")
 
 

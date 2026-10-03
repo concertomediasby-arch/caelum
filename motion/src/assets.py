@@ -20,21 +20,40 @@ def load_source(source):
     return img[..., ::-1].astype(np.float32) / 255
 
 
-def letter_box(word, i, pad=0):
-    """(x0, y0, x1, y1) with exclusive end, padded and clipped to the canvas."""
+def object_boxes(word, pad=0):
+    """[(layer name, (x0, y0, x1, y1))] for the word's letters, then its other
+    objects (emblem, line). Exclusive ends, padded and clipped to the canvas."""
     spec = C.WORDS[word]
-    _, x0, x1 = spec["letters"][i]
-    y0, y1 = spec["y"]
     W, H = C.CANVAS["width"], C.CANVAS["height"]
-    return (max(x0 - pad, 0), max(y0 - pad, 0), min(x1 + 1 + pad, W), min(y1 + 1 + pad, H))
+    boxes = [(f"{word}_{i}_{ch}", (x0, spec["y"][0], x1, spec["y"][1]))
+             for i, (ch, x0, x1) in enumerate(spec["letters"])]
+    boxes += [(f"{word}_{name}", (x0, y0, x1, y1)) for name, x0, y0, x1, y1 in spec.get("objects", [])]
+    return [(name, (max(x0 - pad, 0), max(y0 - pad, 0), min(x1 + 1 + pad, W), min(y1 + 1 + pad, H)))
+            for name, (x0, y0, x1, y1) in boxes]
 
 
 def boxes_mask(word, pad):
     m = np.zeros((C.CANVAS["height"], C.CANVAS["width"]), np.uint8)
-    for i in range(len(C.WORDS[word]["letters"])):
-        x0, y0, x1, y1 = letter_box(word, i, pad)
+    for _, (x0, y0, x1, y1) in object_boxes(word, pad):
         m[y0:y1, x0:x1] = 1
     return m
+
+
+def _owners(word):
+    """Index of the nearest (unpadded) object box for every pixel, so padded
+    crops that touch (emblem tip / line) never share a pixel."""
+    H, W = C.CANVAS["height"], C.CANVAS["width"]
+    ys, xs = np.mgrid[0:H, 0:W]
+    best = np.full((H, W), np.inf, np.float32)
+    owner = np.zeros((H, W), np.int32)
+    for k, (_, (x0, y0, x1, y1)) in enumerate(object_boxes(word)):
+        dx = np.maximum(np.maximum(x0 - xs, xs - (x1 - 1)), 0)
+        dy = np.maximum(np.maximum(y0 - ys, ys - (y1 - 1)), 0)
+        d = np.hypot(dx, dy).astype(np.float32)
+        closer = d < best
+        owner[closer] = k
+        best[closer] = d[closer]
+    return owner
 
 
 def _disk(radius):
@@ -65,14 +84,25 @@ def _distance(a, b):
     return np.linalg.norm(a - b, axis=2) * 255
 
 
+def _rough_background(src):
+    """Median-filtered background: removes thin strokes (letters, emblem lines)
+    but keeps the background between them, even inside large objects."""
+    E = C.EXTRACT
+    H, W = src.shape[:2]
+    k = E["plate_downscale"]
+    small = cv2.resize(src, (W // k, H // k), interpolation=cv2.INTER_AREA)
+    med = cv2.medianBlur((small * 255).round().astype(np.uint8), E["rough_median"]).astype(np.float32) / 255
+    return cv2.resize(med, (W, H), interpolation=cv2.INTER_LINEAR)
+
+
 def build_plate(word, src):
-    """Clean background of the word's source PNG (letters removed). Two passes:
-    padded letter boxes first, then a tight mask of the actual letter pixels."""
+    """Clean background of the word's source PNG (letters/objects removed):
+    a tight mask of the actual stroke pixels found against a median background,
+    filled from the surrounding original pixels."""
     E = C.EXTRACT
     seed = C.SEED + list(C.WORDS).index(word)
     region = boxes_mask(word, E["mask_pad"])
-    rough = _fill(src, region, seed)
-    tight = (_distance(src, rough) > E["refine_threshold"]).astype(np.uint8)
+    tight = (_distance(src, _rough_background(src)) > E["refine_threshold"]).astype(np.uint8)
     tight = cv2.dilate(tight, _disk(E["refine_dilate"])) & region
     return _fill(src, tight, seed)
 
@@ -86,7 +116,10 @@ def extract_alpha(src, plate, region):
     interior = cv2.erode((d > E["interior_threshold"]).astype(np.uint8), np.ones((3, 3), np.uint8))
     interior |= (d > E["strong_threshold"]).astype(np.uint8)
     k = E["edge_reference_px"]
-    ref = cv2.dilate(np.where(interior > 0, d, 0).astype(np.float32), np.ones((k, k), np.uint8))
+    # reference colour distance: the strongest nearby object pixel (interior or
+    # a faint but clearly-above-noise stroke such as the line's fading ends)
+    strong = (interior > 0) | (d > E["ref_threshold"])
+    ref = cv2.dilate(np.where(strong, d, 0).astype(np.float32), np.ones((k, k), np.uint8))
     nf = E["noise_floor"]
     edge = np.clip((d - nf) / np.maximum(ref - nf, 1e-3), 0, 1) * (ref > 0)
     # Lower bound: the smallest alpha whose letter colour still fits in 0..1
@@ -95,7 +128,7 @@ def extract_alpha(src, plate, region):
     brighter = (src - plate) / np.maximum(1 - plate, 1e-3)
     darker = (plate - src) / np.maximum(plate, 1e-3)
     needed = np.clip(np.maximum(brighter, darker).max(axis=2), 0, 1)
-    edge = np.maximum(edge, needed * (d > nf))
+    edge = np.maximum(edge, needed * ((d > nf) & (ref > 0)))   # only next to the letter, never on stray grain
     alpha = np.where(interior > 0, 1.0, edge).astype(np.float32)
     return alpha * region
 
@@ -132,6 +165,8 @@ def _read_rgb16(path):
 
 def _glyph_box(alpha, x, y):
     ys, xs = np.nonzero(alpha > 0.5)
+    if len(ys) == 0:                       # very faint objects (line ends)
+        ys, xs = np.nonzero(alpha > 0.05)
     return (x + xs.min(), y + ys.min(), x + xs.max() + 1, y + ys.max() + 1)
 
 
@@ -142,12 +177,12 @@ def _extract(word):
     alpha = extract_alpha(src, plate, boxes_mask(word, E["crop_pad"]))
     premult = np.clip(src - (1 - alpha[..., None]) * plate, 0, alpha[..., None])
     rgba = np.concatenate([premult, alpha[..., None]], axis=2)
+    owner = _owners(word)
 
     layers = []
-    for i, (ch, _, _) in enumerate(C.WORDS[word]["letters"]):
-        x0, y0, x1, y1 = letter_box(word, i, E["crop_pad"])
-        crop = rgba[y0:y1, x0:x1].copy()
-        layers.append(Layer(f"{word}_{i}_{ch}", crop, x0, y0, _glyph_box(crop[..., 3], x0, y0)))
+    for k, (name, (x0, y0, x1, y1)) in enumerate(object_boxes(word, E["crop_pad"])):
+        crop = rgba[y0:y1, x0:x1] * (owner[y0:y1, x0:x1] == k)[..., None]
+        layers.append(Layer(name, crop.astype(np.float32), x0, y0, _glyph_box(crop[..., 3], x0, y0)))
     return plate, layers
 
 
@@ -180,8 +215,17 @@ def word_assets(word):
     return word_assets(word)
 
 
-def letters(word):
+def layers(word):
+    """All layers of a word: letters, then objects (emblem, line)."""
     return word_assets(word)[1]
+
+
+def letters(word):
+    return layers(word)[:len(C.WORDS[word]["letters"])]
+
+
+def obj(word, name):
+    return next(l for l in layers(word) if l.name == f"{word}_{name}")
 
 
 def plate(word):
@@ -189,11 +233,11 @@ def plate(word):
 
 
 def verify(word):
-    """Composite all extracted letters back over the reconstructed plate and
-    compare with the source PNG inside the letter boxes. Returns /255 stats."""
+    """Composite all extracted layers back over the reconstructed plate and
+    compare with the source PNG inside their boxes. Returns /255 stats."""
     src = load_source(C.WORDS[word]["source"])
     comp = plate(word).copy()
-    for layer in letters(word):
+    for layer in layers(word):
         y, x = int(layer.y), int(layer.x)
         roi = comp[y:y + layer.h, x:x + layer.w]
         roi *= 1 - layer.rgba[..., 3:4]

@@ -82,6 +82,10 @@ def density(t, look):
         mask = np.zeros_like(X)
         for x, y, rx, ry, w in look["spots"]:
             mask = np.maximum(mask, w * np.exp(-0.5 * (((X - x) / rx) ** 2 + ((Y - y) / ry) ** 2)))
+    elif "edge_only" in look:  # thin smoke only near the frame edges (final hold)
+        H = C.CANVAS["height"]
+        r = np.hypot((X - W / 2) / (W / 2), (Y - H / 2) / (H / 2))
+        mask = _smoothstep(*look["edge_only"], r)
     else:
         mask = np.exp(-0.5 * ((Y - look["band_y"]) / look["band_sigma"]) ** 2)
     if "reach" in look:      # smoke front spreading out from look['x'], denser at the leading edge

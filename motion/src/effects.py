@@ -120,6 +120,36 @@ def draw_blooms(frame, blooms):
             draw(frame, layer, replace(tr, blur=sigma, opacity=strength * k), s, mode="add")
 
 
+# ---------------------------------------------------------------- travelling light
+
+def draw_lights(frame, lights):
+    """lights = [(x, y, strength, trail_top)] canvas px: bright core, copper halo
+    and a short fading trail above the point (it travels downward), never
+    reaching above trail_top."""
+    Lp = C.EFFECTS["light_point"]
+    h, w = frame.shape[:2]
+    s = w / C.CANVAS["width"]
+    for x, y, strength, top in lights:
+        if strength <= 0:
+            continue
+        reach = 4 * Lp["halo_sigma"]
+        x0, x1 = max(int((x - reach) * s), 0), min(int((x + reach) * s) + 1, w)
+        y0 = max(int((y - max(reach, Lp["trail_length"] * 2)) * s), 0)
+        y1 = min(int((y + reach) * s) + 1, h)
+        if x1 <= x0 or y1 <= y0:
+            continue
+        xs = (np.arange(x0, x1, dtype=np.float32) + 0.5) / s - x
+        ys = (np.arange(y0, y1, dtype=np.float32)[:, None] + 0.5) / s - y
+        r2 = xs * xs + ys * ys
+        core = Lp["core_strength"] * np.exp(-0.5 * r2 / Lp["core_sigma"] ** 2)
+        halo = Lp["halo_strength"] * np.exp(-0.5 * r2 / Lp["halo_sigma"] ** 2)
+        trail = (Lp["trail_strength"] * np.exp(-0.5 * (xs / Lp["trail_sigma"]) ** 2)
+                 * np.exp(np.minimum(ys, 0) / Lp["trail_length"]) * (ys <= 0) * (ys + y >= top))
+        roi = frame[y0:y1, x0:x1]
+        roi += ((core + trail)[..., None] * E.hex_rgb(Lp["core_color"])
+                + halo[..., None] * E.hex_rgb(Lp["halo_color"])) * strength
+
+
 # ---------------------------------------------------------------- glow
 
 def draw_glow(frame, glow):

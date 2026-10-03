@@ -103,6 +103,8 @@ def draw(frame, layer, tr, s, mode="over", alpha=None):
 
     # canvas -> output: out = s * (A + scale * (P - A) + d); P = layer.xy + u / k
     a = s * tr.scale / k
+    if a < 0.85:   # shrinking: pre-filter so thin strokes do not alias or flicker
+        img = cv2.GaussianBlur(img, (0, 0), 0.5 * np.sqrt(1 / (a * a) - 1))
     ox = s * (ax * (1 - tr.scale) + tr.scale * layer.x + tr.dx)
     oy = s * (ay * (1 - tr.scale) + tr.scale * layer.y + tr.dy)
     sigma = tr.blur * s

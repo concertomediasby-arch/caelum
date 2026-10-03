@@ -80,6 +80,14 @@ WORDS = {
         "y": (766, 874),
         "letters": [("C", 243, 389), ("A", 525, 669), ("E", 811, 899),
                     ("L", 1042, 1117), ("U", 1259, 1360), ("M", 1509, 1677)],
+        # other layers in the same source: (name, x0, y0, x1, y1) inclusive, measured.
+        # The emblem's bottom tip ends at y 713; the line runs y 714-718.
+        "objects": [("emblem", 822, 204, 1098, 713), ("line", 540, 714, 1380, 718)],
+    },
+    "emblem": {                       # standalone emblem (Caelum_emblem.png), used for the reveal
+        "source": "emblem",
+        "letters": [],
+        "objects": [("emblem", 770, 202, 1149, 876)],
     },
 }
 
@@ -92,8 +100,10 @@ EXTRACT = {
     "plate_sigma": 12,        # Gaussian sigma (in downscaled px) of the normalised-convolution fill
     "plate_feather": 4,       # px blend between filled and original background
     "plate_grain": 1.6,       # /255 std of grain added to filled areas (measured in the sources)
-    "refine_threshold": 6,    # /255 RGB distance that marks letter pixels for the second plate pass
+    "rough_median": 15,       # median kernel (downscaled px) of the rough background estimate
+    "refine_threshold": 6,    # /255 RGB distance from it that marks stroke pixels to fill
     "refine_dilate": 9,       # px dilation of that mask
+    "ref_threshold": 20,      # /255 distance of a faint stroke that can still anchor edge alpha
     "noise_floor": 8,         # /255 RGB distance treated as background noise (alpha 0)
     "interior_threshold": 45, # /255 RGB distance above which a pixel can be letter interior
     "strong_threshold": 90,   # /255 distance that is opaque even on 1-2 px thin strokes
@@ -199,6 +209,10 @@ EFFECTS = {
     # Thin copper rim light along a letter's outline (UMBRA reveal)
     "rim": {"color": "#F7C7A2", "width": 2, "softness": 0.8,
             "blur_factor": 0.2},  # rim stays crisp while its letter is still blurred
+    # Travelling point of light (emblem reveal): bright core, copper halo, short trail above it
+    "light_point": {"core_color": "#FFF1DE", "core_sigma": 5.0, "core_strength": 0.9,
+                    "halo_color": "#E8B887", "halo_sigma": 38.0, "halo_strength": 0.3,
+                    "trail_length": 150.0, "trail_sigma": 2.5, "trail_strength": 0.45},
 }
 
 # ---------------------------------------------------------------- timeline
@@ -338,6 +352,61 @@ TIMELINE = {
         "smoke": {"color": "#C08A66", "opacity": 0.3, "band_y": 545, "band_sigma": 115},
         "bokeh_density": 0.5,
     },
+    "umbra_to_caelum": {
+        "start": 34.0,
+        "end": 50.0,
+        "bg_crossfade": {"window": (34.0, 38.0), "easing": "in_out_sine"},
+        "camera": {"window": (34.0, 37.0), "easing": "in_out_sine", "scale": (1.04, 1.0)},
+        "dissolve": {                # reverse order: U + A, then M + R, B last
+            "groups": [[0, 4], [1, 3], [2]],
+            "first_start": 34.0,
+            "stagger": 0.8,
+            "duration": 1.6,
+            "easing": "in_out_sine",
+            "blur_to": 14.0,
+            "rise": 30.0,
+        },
+        "band_fade": {"window": (34.0, 36.5), "easing": "in_out_sine"},   # UMBRA's smoke band leaves
+        # copper smoke rises from each dissolving letter and gathers at the upper centre
+        "gather": {
+            "target": (960, 470),
+            "travel": 2.4,           # s from a letter's dissolve start to the target
+            "easing": "in_out_sine",
+            "radius": (110, 170),
+            "letter_keys": [(0.0, 0.0), (0.5, 1.0), (2.4, 0.8), (3.6, 0.0)],   # relative to dissolve start
+            "cloud_radius": (260, 300),
+            "cloud_keys": [(35.4, 0.0), (36.8, 1.0), (37.6, 0.9), (38.8, 0.0)],  # thins and opens for the emblem
+            "opacity": 0.34,
+            "body_floor": 0.6,
+        },
+        # emblem (standalone) revealed by a mask following a point of light top -> bottom,
+        # spreading from the central line out to the diamonds
+        "reveal": {
+            "window": (37.4, 39.4),
+            "easing": "in_out_sine",
+            "spread": 0.35,          # how much later the outer diamonds reveal than the centre line
+            "soft": 0.08,
+            "light_keys": [(37.2, 0.0), (37.6, 1.0), (38.9, 1.0), (39.5, 0.0)],
+        },
+        "emblem_move": {"window": (39.4, 40.5), "easing": "in_out_cubic"},   # x0.76 into the final lock-up
+        # starts as the emblem's bottom tip arrives (< 0.5 px from its final place), so they never cross
+        "line": {"window": (40.4, 41.6), "easing": "out_cubic", "x": 960, "half_length": 440, "soft": 40},
+        "letters": {                 # C A E L U M
+            "first_start": 41.0,
+            "stagger": 0.35,
+            "duration": 0.9,
+            "easing": "out_cubic",
+            "blur_from": 8.0,
+            "rise": 8.0,
+        },
+        "source_lock": {"window": (43.5, 44.1), "easing": "in_out_sine"},
+        "sweep": {"window": (43.5, 45.0), "easing": "in_out_sine",          # the shine: narrow, glinting
+                  "width": 30, "strength": 0.75, "metal_response": 0.85, "travel": (150, 1800)},
+        "edge_smoke": {"window": (39.0, 42.0), "edge_only": (0.55, 1.05), "opacity": 0.26},
+        "bokeh": {"window": (38.0, 45.0), "density": 0.14},                # a few
+        "fade_out": {"window": (48.5, 50.0), "easing": "in_out_sine"},
+        "smoke": {"color": "#C08A66", "opacity": 0.34, "band_y": 540, "band_sigma": 120},
+    },
 }
 
 # ---------------------------------------------------------------- QA
@@ -363,7 +432,9 @@ CHECKPOINTS = [
 
 QA = {
     # hold time -> word whose source PNG the frame must match
-    "holds": {7.0: "astrum", 14.0: "aurora", 21.0: "nox", 33.0: "umbra", 47.0: "caelum"},    "hold_max_mad": 3.0,           # /255 on letter pixels
+    "holds": {7.0: "astrum", 14.0: "aurora", 21.0: "nox", 33.0: "umbra", 47.0: "caelum"},    "logo_components": {"caelum": 1},   # emblem + line form one connected copper shape
+    "also_extract": {"caelum": ["emblem"]},
+    "hold_max_mad": 3.0,           # /255 on letter pixels
     "uncovered_max": 4.0,          # /255 inside opaque letter pixels (dither only)
     "copper_threshold": 40,        # /255 RGB distance from the clean plate = letter pixel
     "min_component_area": 30,      # px; smaller specks are ignored, larger ones count

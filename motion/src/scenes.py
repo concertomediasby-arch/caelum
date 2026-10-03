@@ -11,7 +11,7 @@ from . import assets
 from . import config as C
 from . import easing as E
 from . import smoke
-from .layers import Transform, placed_box
+from .layers import Layer, Transform, placed_box
 
 
 @dataclass
@@ -30,7 +30,9 @@ class Plan:
     glow: dict = None                                 # {'x', 'y', 'strength'}
     blooms: list = field(default_factory=list)        # [(Layer, Transform, strength)]
     rims: list = field(default_factory=list)          # [(Layer, Transform, strength)]
+    lights: list = field(default_factory=list)        # travelling light points [(x, y, strength)]
     camera: float = 1.0                               # global push-in scale about the frame centre
+    fade: float = 1.0                                 # whole-frame brightness (final fade to black)
 
 
 def _appear(t, start, cfg):
@@ -245,8 +247,94 @@ def nox_to_umbra(t):
     return plan
 
 
+def _masked(layer, mask):
+    """Copy of a layer with its pixels multiplied by mask (h, w)."""
+    return Layer(layer.name, layer.rgba * mask[..., None], layer.x, layer.y, layer.glyph)
+
+
+def _emblem_revealed(layer, P, R):
+    """Reveal mask following the light: top -> bottom along the centre line,
+    the outer diamonds slightly later (P runs 0 .. 1 + spread)."""
+    x0, y0, x1, y1 = layer.glyph
+    cx = (x0 + x1) / 2
+    ys = layer.y + np.arange(layer.h, dtype=np.float32)[:, None] + 0.5
+    xs = layer.x + np.arange(layer.w, dtype=np.float32)[None, :] + 0.5
+    order = (ys - y0) / (y1 - y0) + R["spread"] * np.abs(xs - cx) / ((x1 - x0) / 2)
+    return _masked(layer, np.clip((P - order) / R["soft"], 0, 1))
+
+
+def _line_drawn(layer, q, L):
+    """The horizontal line drawn from the centre outward (q = 0..1)."""
+    xs = layer.x + np.arange(layer.w, dtype=np.float32) + 0.5
+    reach = q * L["half_length"]
+    m = np.clip((reach - np.abs(xs - L["x"])) / L["soft"], 0, 1)
+    return _masked(layer, np.broadcast_to(m, (layer.h, layer.w)))
+
+
+def umbra_to_caelum(t):
+    cfg = C.TIMELINE["umbra_to_caelum"]
+    prev = C.TIMELINE["nox_to_umbra"]
+    U, W = assets.letters("umbra"), assets.letters("caelum")
+    emblem, final_emblem, line = assets.obj("emblem", "emblem"), assets.obj("caelum", "emblem"), assets.obj("caelum", "line")
+    x = E.eased(t, cfg["bg_crossfade"]["window"], cfg["bg_crossfade"]["easing"])
+    Cam, B = cfg["camera"], cfg["bokeh"]
+    plan = Plan([("umbra", 1 - x), ("caelum", x)], lock_word="caelum",
+                lock=E.eased(t, cfg["source_lock"]["window"], cfg["source_lock"]["easing"]),
+                sweep=_sweep(t, cfg),
+                bokeh=E.lerp(prev["bokeh_density"], B["density"], E.eased(t, B["window"], "in_out_sine")),
+                camera=E.lerp(*Cam["scale"], E.eased(t, Cam["window"], Cam["easing"])),
+                fade=1 - E.eased(t, cfg["fade_out"]["window"], cfg["fade_out"]["easing"]))
+
+    # UMBRA dissolves into copper dust and smoke, reverse order
+    D, G = cfg["dissolve"], cfg["gather"]
+    spots = []
+    for g, group in enumerate(D["groups"]):
+        start = D["first_start"] + g * D["stagger"]
+        for i in group:
+            tr, p = _dissolve(t, start, D)
+            if tr.opacity > 0:
+                plan.placements.append((U[i], tr))
+            plan.dust.append((U[i], tr, p, "dissolve"))
+            e = E.eased(t - start, (0.0, G["travel"]), G["easing"])
+            (lx, ly), (gx, gy) = U[i].center, G["target"]
+            spots.append((E.lerp(lx, gx, e), E.lerp(ly, gy, e), E.lerp(*G["radius"], e), E.lerp(*G["radius"], e),
+                          E.keyframes(t - start, G["letter_keys"], "in_out_sine")))
+    spots.append((*G["target"], *G["cloud_radius"], E.keyframes(t, G["cloud_keys"], "in_out_sine")))
+
+    band = smoke.look(prev)
+    band["opacity"] *= 1 - E.eased(t, cfg["band_fade"]["window"], cfg["band_fade"]["easing"])
+    gather = smoke.look(cfg)
+    gather.update(spots=spots, opacity=G["opacity"], body_floor=G["body_floor"])
+    Es = cfg["edge_smoke"]
+    edges = smoke.look(cfg)
+    edges.update(edge_only=Es["edge_only"], opacity=Es["opacity"] * E.eased(t, Es["window"], "in_out_sine"))
+    plan.smoke = [band, gather, edges]
+
+    # emblem: revealed by the travelling light, then glides into the lock-up
+    R = cfg["reveal"]
+    P = E.eased(t, R["window"], R["easing"]) * (1 + R["spread"])
+    if P > 0:
+        layer = emblem if P >= 1 + R["spread"] else _emblem_revealed(emblem, P, R)
+        plan.placements.append((layer, _move(t, emblem, final_emblem, cfg["emblem_move"])))
+        ex0, ey0, ex1, ey1 = emblem.glyph
+        plan.lights.append(((ex0 + ex1) / 2, E.lerp(ey0, ey1, min(P, 1.0)),
+                            E.keyframes(t, R["light_keys"], "in_out_sine"), ey0))
+
+    L = cfg["line"]
+    q = E.eased(t, L["window"], L["easing"])
+    if q > 0:
+        plan.placements.append((line if q >= 1 else _line_drawn(line, q, L), Transform()))
+
+    F = cfg["letters"]
+    for i, layer in enumerate(W):
+        tr, _ = _appear(t, F["first_start"] + i * F["stagger"], F)
+        if tr.opacity > 0:
+            plan.placements.append((layer, tr))
+    return plan
+
+
 SCENES = [("astrum", astrum), ("astrum_to_aurora", astrum_to_aurora), ("aurora_to_nox", aurora_to_nox),
-          ("nox_to_umbra", nox_to_umbra)]
+          ("nox_to_umbra", nox_to_umbra), ("umbra_to_caelum", umbra_to_caelum)]
 
 
 def implemented_until():
