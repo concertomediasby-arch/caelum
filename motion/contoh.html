@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Render engine example</title>
+<style>
+  html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #000;
+  }
+  #bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 55% at 50% 45%, #1F130F 0%, #1D140E 35%, #0F0A09 70%, #040605 100%);
+  }
+  #word {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    display: flex;
+    justify-content: center;
+    gap: 0.3em;
+    font: 400 132px/1 'Century Gothic', 'Jost', sans-serif;
+    transform: translateY(-60%);
+  }
+  #word span {
+    display: inline-block;
+    color: transparent;
+    background: linear-gradient(180deg, #F7C7A2 0%, #D39775 55%, #8C6750 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    will-change: transform, opacity, filter;
+  }
+  #line {
+    position: absolute;
+    left: 50%;
+    top: calc(50% + 70px);
+    width: 760px;
+    height: 3px;
+    margin-left: -380px;
+    background: linear-gradient(90deg, transparent, #573F2F 50%, transparent);
+  }
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div id="word"></div>
+<div id="line"></div>
+<script>
+  // All timings in seconds.
+  const CONFIG = {
+    duration: 5,
+    text: 'CAELUM',
+    bgFadeIn: [0, 1],
+    letterStart: 0.6,
+    letterStagger: 0.12,
+    letterLength: 1.4,
+    letterRise: 40,   // px
+    letterBlur: 12,   // px
+    line: [2.0, 3.2],
+  };
+
+  const word = document.getElementById('word');
+  const bg = document.getElementById('bg');
+  const line = document.getElementById('line');
+  const letters = [...CONFIG.text].map((ch) => {
+    const span = document.createElement('span');
+    span.textContent = ch;
+    word.appendChild(span);
+    return span;
+  });
+
+  const clamp01 = (x) => Math.min(Math.max(x, 0), 1);
+  const progress = (t, [a, b]) => clamp01((t - a) / (b - a));
+  const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
+
+  window.DURATION = CONFIG.duration;
+
+  window.renderAt = (t) => {
+    bg.style.opacity = easeOutCubic(progress(t, CONFIG.bgFadeIn));
+
+    letters.forEach((span, i) => {
+      const start = CONFIG.letterStart + i * CONFIG.letterStagger;
+      const e = easeOutCubic(progress(t, [start, start + CONFIG.letterLength]));
+      span.style.opacity = e;
+      span.style.transform = `translateY(${(1 - e) * CONFIG.letterRise}px)`;
+      span.style.filter = `blur(${(1 - e) * CONFIG.letterBlur}px)`;
+    });
+
+    line.style.transform = `scaleX(${easeOutCubic(progress(t, CONFIG.line))})`;
+  };
+
+  window.renderAt(0);
+</script>
+</body>
+</html>
