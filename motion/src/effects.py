@@ -1,11 +1,13 @@
-"""Light effects: waveform line, light sweep (copper pixels only) and warm
-background glow. All closed-form functions of time."""
+"""Light effects: waveform line, light sweep (copper pixels only), warm
+background glow and letter bloom. All closed-form functions of time."""
 import math
+from dataclasses import replace
 
 import numpy as np
 
 from . import config as C
 from . import easing as E
+from .layers import draw
 
 
 def _smoothstep(lo, hi, x):
@@ -74,6 +76,18 @@ def draw_sweep(frame, alpha, progress):
     lum = roi @ np.float32([0.2126, 0.7152, 0.0722])
     metal = 1 - Sw["metal_response"] + Sw["metal_response"] * np.clip(lum / Sw["metal_white"], 0, 1)
     roi += E.hex_rgb(Sw["color"]) * (band * alpha[r0:r1] * metal)[..., None]
+
+
+# ---------------------------------------------------------------- bloom
+
+def draw_blooms(frame, blooms):
+    """Soft additive glow in the letter's own shape: blooms = [(layer, transform, strength)]."""
+    s = frame.shape[1] / C.CANVAS["width"]
+    for layer, tr, strength in blooms:
+        if strength <= 0:
+            continue
+        for sigma, k in C.EFFECTS["bloom"]["passes"]:
+            draw(frame, layer, replace(tr, blur=sigma, opacity=strength * k), s, mode="add")
 
 
 # ---------------------------------------------------------------- glow

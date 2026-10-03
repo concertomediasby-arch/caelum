@@ -194,6 +194,8 @@ EFFECTS = {
         "color": "#B8754A",
         "sigma": (520, 300),      # px
     },
+    # Bloom that follows a letter's own shape (moon glow): (blur sigma px, strength)
+    "bloom": {"passes": [(5.0, 0.2), (22.0, 0.4), (60.0, 0.35)]},
 }
 
 # ---------------------------------------------------------------- timeline
@@ -257,6 +259,39 @@ TIMELINE = {
         "sweep": {"window": (12.0, 13.8), "easing": "in_out_sine"},  # done before the 14.0 s hold check
         "glow": {"window": (8.2, 13.6), "x": 960, "y": (1350, 820), "strength": 0.10},  # rises from below
     },
+    "aurora_to_nox": {
+        "start": 14.5,
+        "end": 21.5,
+        "bg_crossfade": {"window": (15.4, 19.6), "easing": "in_out_sine"},
+        "dissolve": {                # every letter but O, outside in
+            "letters": [0, 5, 1, 4, 2],
+            "first_start": 14.6,
+            "stagger": 0.18,
+            "duration": 1.9,
+            "easing": "in_out_sine",
+            "blur_to": 16.0,
+            "rise": 30.0,
+        },
+        # O glides from AURORA's O (centre 1044, 540) onto NOX's O (975, 539), x1.24
+        "moves": [{"from": 3, "to": 1, "window": (16.8, 19.6), "easing": "in_out_cubic", "arc": False}],
+        "moon_glow": {               # O glows like a full moon: (time, strength) keyframes
+            "keys": [(15.0, 0.0), (16.6, 1.0), (18.8, 1.0), (20.0, 0.0)],
+            "easing": "in_out_sine",
+        },
+        "form": {                    # N and X appear
+            "letters": [0, 2],
+            "first_start": 18.4,
+            "stagger": 0.35,
+            "duration": 2.2,
+            "easing": "out_cubic",
+            "blur_from": 20.0,
+            "rise": 15.0,
+        },
+        "source_lock": {"window": (20.2, 20.9), "easing": "in_out_sine"},
+        "smoke": {"color": "#8E9BB8", "opacity": 0.2, "band_y": 840, "band_sigma": 140},  # low bluish mist
+        "bokeh_density": 0.36,
+        "waveform": {"amplitude": 1.5, "opacity": 0.4},             # almost flat
+    },
 }
 
 # ---------------------------------------------------------------- QA
@@ -282,8 +317,7 @@ CHECKPOINTS = [
 
 QA = {
     # hold time -> word whose source PNG the frame must match
-    "holds": {7.0: "astrum", 14.0: "aurora", 21.0: "nox", 33.0: "umbra", 47.0: "caelum"},
-    "hold_max_mad": 3.0,           # /255 on letter pixels
+    "holds": {7.0: "astrum", 14.0: "aurora", 21.0: "nox", 33.0: "umbra", 47.0: "caelum"},    "hold_max_mad": 3.0,           # /255 on letter pixels
     "uncovered_max": 4.0,          # /255 inside opaque letter pixels (dither only)
     "copper_threshold": 40,        # /255 RGB distance from the clean plate = letter pixel
     "min_component_area": 30,      # px; smaller specks are ignored, larger ones count

@@ -43,7 +43,7 @@ def _letters(base, placements, s):
 def compose(t, width, height, atmosphere=True):
     """Float frame at time t. Layer order:
     background -> glow -> bokeh (back) -> smoke -> waveform -> letters
-    -> light sweep -> copper dust -> bokeh (front).
+    -> light sweep -> bloom -> copper dust -> bokeh (front).
 
     The source lock crossfades the animated letters into the lock word's
     extracted letters at rest; over the clean plate those reproduce the source
@@ -70,6 +70,7 @@ def compose(t, width, height, atmosphere=True):
             alpha = crossfade(alpha, rest_alpha, plan.lock)
 
     effects.draw_sweep(frame, alpha, plan.sweep)
+    effects.draw_blooms(frame, plan.blooms)
     particles.draw_dust(frame, t, plan.dust)
     if atmosphere:
         particles.draw_bokeh(frame, t, plan.bokeh, plan.gain, "front")
