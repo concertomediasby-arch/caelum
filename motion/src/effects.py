@@ -1,0 +1,92 @@
+"""Light effects: waveform line, light sweep (copper pixels only) and warm
+background glow. All closed-form functions of time."""
+import math
+
+import numpy as np
+
+from . import config as C
+from . import easing as E
+
+
+def _smoothstep(lo, hi, x):
+    y = np.clip((x - lo) / (hi - lo), 0, 1)
+    return y * y * (3 - 2 * y)
+
+
+# ---------------------------------------------------------------- waveform
+
+def waveform_y(x, t, amplitude):
+    """Canvas y of the waveform at canvas x (array)."""
+    Wv = C.EFFECTS["waveform"]
+    x0, x1 = Wv["x"]
+    env = np.sin(np.pi * np.clip((x - x0) / (x1 - x0), 0, 1)) ** Wv["envelope_power"]
+    total = sum(w for _, _, w, _ in Wv["waves"])
+    wave = sum(w * np.sin(2 * np.pi * (x - speed * t) / length + phase)
+               for length, speed, w, phase in Wv["waves"]) / total
+    return Wv["y"] + amplitude * env * wave
+
+
+def draw_waveform(frame, t, wave):
+    """wave = {'amplitude': px, 'opacity': 0..1} (behind the letters)."""
+    if wave is None or wave["opacity"] <= 0:
+        return
+    Wv = C.EFFECTS["waveform"]
+    h, w = frame.shape[:2]
+    s = w / C.CANVAS["width"]
+    x0, x1 = Wv["x"]
+    cols = np.arange(max(int(x0 * s), 0), min(int(np.ceil(x1 * s)), w))
+    xc = (cols + 0.5) / s
+    yc = waveform_y(xc, t, wave["amplitude"]) * s - 0.5          # output pixel coords
+
+    reach = wave["amplitude"] + 4 * Wv["glow_width"]
+    r0 = max(int((Wv["y"] - reach) * s), 0)
+    r1 = min(int(np.ceil((Wv["y"] + reach) * s)) + 1, h)
+    rows = np.arange(r0, r1, dtype=np.float32)[:, None]
+    d = (rows - yc[None, :]) / s                                  # canvas px
+    core = np.exp(-0.5 * (d / Wv["core_width"]) ** 2)
+    glow = Wv["glow_strength"] * np.exp(-0.5 * (d / Wv["glow_width"]) ** 2)
+    ends = _smoothstep(x0, x0 + Wv["end_fade"], xc) * _smoothstep(x1, x1 - Wv["end_fade"], xc)
+    a = np.clip((core + glow) * ends[None, :] * wave["opacity"], 0, 1)[..., None]
+    roi = frame[r0:r1, cols[0]:cols[-1] + 1]
+    roi += (E.hex_rgb(Wv["color"]) - roi) * a
+
+
+# ---------------------------------------------------------------- light sweep
+
+def draw_sweep(frame, alpha, progress):
+    """Diagonal band of warm light gliding left -> right, added only where the
+    letters are (alpha), stronger on bright metal so edges glint."""
+    if progress is None or progress <= 0 or progress >= 1:
+        return
+    Sw = C.EFFECTS["sweep"]
+    h, w = frame.shape[:2]
+    s = w / C.CANVAS["width"]
+    rows = np.nonzero(alpha.any(axis=1))[0]
+    if len(rows) == 0:
+        return
+    r0, r1 = rows[0], rows[-1] + 1
+    xs = (np.arange(w, dtype=np.float32) + 0.5) / s
+    ys = (np.arange(r0, r1, dtype=np.float32)[:, None] + 0.5) / s
+    centre = E.lerp(*Sw["travel"], progress)
+    u = xs[None, :] + math.tan(math.radians(Sw["angle_deg"])) * (ys - C.CANVAS["height"] / 2)
+    band = np.exp(-0.5 * ((u - centre) / Sw["width"]) ** 2) * Sw["strength"] * E.bump(progress) ** 0.25
+    roi = frame[r0:r1]
+    lum = roi @ np.float32([0.2126, 0.7152, 0.0722])
+    metal = 1 - Sw["metal_response"] + Sw["metal_response"] * np.clip(lum / Sw["metal_white"], 0, 1)
+    roi += E.hex_rgb(Sw["color"]) * (band * alpha[r0:r1] * metal)[..., None]
+
+
+# ---------------------------------------------------------------- glow
+
+def draw_glow(frame, glow):
+    """Additive soft elliptical glow; glow = {'x', 'y', 'strength'} (canvas px)."""
+    if glow is None or glow["strength"] <= 0:
+        return
+    G = C.EFFECTS["glow"]
+    h, w = frame.shape[:2]
+    s = w / C.CANVAS["width"]
+    xs = (np.arange(w, dtype=np.float32) + 0.5) / s
+    ys = (np.arange(h, dtype=np.float32) + 0.5) / s
+    gx = np.exp(-0.5 * ((xs - glow["x"]) / G["sigma"][0]) ** 2)
+    gy = np.exp(-0.5 * ((ys - glow["y"]) / G["sigma"][1]) ** 2)
+    frame += np.outer(gy, gx)[..., None] * (E.hex_rgb(G["color"]) * glow["strength"])

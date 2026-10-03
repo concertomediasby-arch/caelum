@@ -2,5 +2,6 @@ node_modules/
 out/
 stills/
 build/
+__pycache__/
 # Commercial font: licensed locally, must not be pushed
 assets/fonts/CenturyGothic.ttf
