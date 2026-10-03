@@ -20,7 +20,7 @@ from . import assets
 from . import config as C
 from . import easing as E
 from . import scenes
-from .layers import placed_box
+from .layers import placed_box, zoom
 from .render import render_frame
 
 results = []
@@ -59,8 +59,8 @@ def check_backgrounds():
         report(f"background {word}", worst <= 6, f"max channel error vs CLAUDE.md table /255: {', '.join(parts)}")
 
 
-def copper_components(frame, word):
-    plate = cv2.resize(assets.plate(word), (frame.shape[1], frame.shape[0]), interpolation=cv2.INTER_AREA)
+def copper_components(frame, word, camera=1.0):
+    plate = zoom(cv2.resize(assets.plate(word), (frame.shape[1], frame.shape[0]), interpolation=cv2.INTER_AREA), camera)
     d = np.linalg.norm(frame.astype(np.float32) / 255 - plate, axis=2) * 255
     mask = cv2.morphologyEx((d > C.QA["copper_threshold"]).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))
     n, _, stats, _ = cv2.connectedComponentsWithStats(mask)
@@ -82,12 +82,13 @@ def check_holds():
         if t > limit:
             continue
         frame = render_frame(t)
-        src = assets.load_source(C.WORDS[word]["source"]) * 255
+        camera = scenes.plan_at(t).camera          # compare at the pushed-in scale
+        src = zoom(assets.load_source(C.WORDS[word]["source"]), camera) * 255
         diff = np.abs(frame.astype(np.float32) - src).max(axis=2)
-        alpha = letter_alpha(word)
+        alpha = zoom(letter_alpha(word), camera)
         mad = float(diff[alpha > 0.5].mean())
-        report(f"hold t={t:g}s vs {C.SOURCES[word]}", mad < C.QA["hold_max_mad"],
-               f"MAD {mad:.2f}/255 on letter pixels (limit {C.QA['hold_max_mad']})")
+        report(f"hold t={t:g}s vs {C.SOURCES[word]}" + (f" at {camera * 100:g}%" if camera != 1 else ""),
+               mad < C.QA["hold_max_mad"], f"MAD {mad:.2f}/255 on letter pixels (limit {C.QA['hold_max_mad']})")
 
         # smoke / bokeh / dust must not cover the letters: opaque letter
         # interiors have to equal the source up to dither
@@ -96,7 +97,7 @@ def check_holds():
                f"p99.9 difference inside letters {worst:.1f}/255 (limit {C.QA['uncovered_max']})")
 
         # same frame without smoke/bokeh (copper dust stays: it is letter material)
-        comps = copper_components(render_frame(t, atmosphere=False), word)
+        comps = copper_components(render_frame(t, atmosphere=False), word, camera)
         expected = len(C.WORDS[word]["letters"])
         boxes = ", ".join(f"{s[0]}-{s[0] + s[2] - 1}" for s in comps)
         report(f"letter count t={t:g}s {word.upper()}", len(comps) == expected,
@@ -123,6 +124,10 @@ def check_overlap():
         report(f"no overlap {name}", not hits, f"{len(hits)} overlapping samples" + (f": {hits[:4]}" if hits else ""))
     if "astrum_to_aurora" in dict(scenes.SCENES):
         print(f"       U arc lift derived from clearance: {scenes._arc_lift():.0f} px")
+    if "nox_to_umbra" in dict(scenes.SCENES):
+        starts = ", ".join(f"{l.name.split('_')[-1]} {s:.2f}s"
+                           for l, s in zip(assets.letters("umbra"), scenes.umbra_reveal_starts()))
+        print(f"       UMBRA letters start when the smoke reaches them: {starts}")
 
 
 def check_video(path):

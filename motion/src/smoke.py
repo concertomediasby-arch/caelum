@@ -73,11 +73,22 @@ def density(t, look):
     B = S["body"]
     body = _sample(T1, u * B["scale"] + B["speed"][0] * t + 400.0, v * B["scale"] + B["speed"][1] * t + 250.0)
     body = _smoothstep(B["low"], B["high"], body)
+    floor = look.get("body_floor", 0.0)      # keep strands present everywhere in this look
+    body = floor + (1 - floor) * body
 
     W = C.CANVAS["width"]
-    band = np.exp(-0.5 * ((Y - look["band_y"]) / look["band_sigma"]) ** 2)
     edges = _smoothstep(0, S["x_fade"], X) * _smoothstep(0, S["x_fade"], W - X)
-    return np.clip(ridge + haze, 0, 1) * body * band * edges
+    if "spots" in look:      # local wisps around given points (smoke in front of letters)
+        mask = np.zeros_like(X)
+        for x, y, rx, ry, w in look["spots"]:
+            mask = np.maximum(mask, w * np.exp(-0.5 * (((X - x) / rx) ** 2 + ((Y - y) / ry) ** 2)))
+    else:
+        mask = np.exp(-0.5 * ((Y - look["band_y"]) / look["band_sigma"]) ** 2)
+    if "reach" in look:      # smoke front spreading out from look['x'], denser at the leading edge
+        dist = np.abs(X - look["x"])
+        edge = 1 + look["edge_boost"] * np.exp(-0.5 * ((dist - look["reach"] + look["soft"]) / look["edge_width"]) ** 2)
+        mask = mask * _smoothstep(look["reach"], look["reach"] - look["soft"], dist) * edge
+    return np.clip(ridge + haze, 0, 1) * body * mask * edges
 
 
 def look(scene_cfg):
@@ -91,13 +102,14 @@ def blend(a, b, x):
     return {k: a[k] + (b[k] - a[k]) * x for k in a}
 
 
-def draw(frame, t, smoke):
-    """Composite smoke over the frame (behind the letters)."""
-    if smoke is None or smoke["opacity"] <= 0:
-        return
+def draw(frame, t, looks):
+    """Composite smoke layers (list of looks) over the frame."""
     h, w = frame.shape[:2]
     s = w / C.CANVAS["width"]
-    a = cv2.resize(density(t, smoke), (w, h), interpolation=cv2.INTER_CUBIC)
-    a = cv2.GaussianBlur(a, (0, 0), C.SMOKE["upscale_blur"] * s)
-    a = np.clip(a * smoke["opacity"], 0, 1)[..., None]
-    frame += (smoke["color"] - frame) * a
+    for look in looks:
+        if look["opacity"] <= 0:
+            continue
+        a = cv2.resize(density(t, look), (w, h), interpolation=cv2.INTER_CUBIC)
+        a = cv2.GaussianBlur(a, (0, 0), C.SMOKE["upscale_blur"] * s)
+        a = np.clip(a * look["opacity"], 0, 1)[..., None]
+        frame += (look["color"] - frame) * a

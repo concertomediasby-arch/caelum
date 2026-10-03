@@ -26,7 +26,7 @@ from . import particles
 from . import scenes
 from . import smoke
 from .background import crossfade, mix
-from .layers import Transform, draw
+from .layers import Transform, draw, zoom
 
 
 # ---------------------------------------------------------------- frames
@@ -43,7 +43,8 @@ def _letters(base, placements, s):
 def compose(t, width, height, atmosphere=True):
     """Float frame at time t. Layer order:
     background -> glow -> bokeh (back) -> smoke -> waveform -> letters
-    -> light sweep -> bloom -> copper dust -> bokeh (front).
+    -> rim light -> smoke (front) -> light sweep -> bloom -> copper dust
+    -> bokeh (front) -> camera push-in.
 
     The source lock crossfades the animated letters into the lock word's
     extracted letters at rest; over the clean plate those reproduce the source
@@ -69,12 +70,15 @@ def compose(t, width, height, atmosphere=True):
             frame = crossfade(frame, rest, plan.lock)
             alpha = crossfade(alpha, rest_alpha, plan.lock)
 
+    effects.draw_rims(frame, plan.rims)
+    if atmosphere:
+        smoke.draw(frame, t, plan.smoke_front)
     effects.draw_sweep(frame, alpha, plan.sweep)
     effects.draw_blooms(frame, plan.blooms)
     particles.draw_dust(frame, t, plan.dust)
     if atmosphere:
         particles.draw_bokeh(frame, t, plan.bokeh, plan.gain, "front")
-    return frame
+    return zoom(frame, plan.camera)
 
 
 def quantize(frame, t):

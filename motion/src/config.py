@@ -196,6 +196,9 @@ EFFECTS = {
     },
     # Bloom that follows a letter's own shape (moon glow): (blur sigma px, strength)
     "bloom": {"passes": [(5.0, 0.2), (22.0, 0.4), (60.0, 0.35)]},
+    # Thin copper rim light along a letter's outline (UMBRA reveal)
+    "rim": {"color": "#F7C7A2", "width": 2, "softness": 0.8,
+            "blur_factor": 0.2},  # rim stays crisp while its letter is still blurred
 }
 
 # ---------------------------------------------------------------- timeline
@@ -291,6 +294,49 @@ TIMELINE = {
         "smoke": {"color": "#8E9BB8", "opacity": 0.2, "band_y": 840, "band_sigma": 140},  # low bluish mist
         "bokeh_density": 0.36,
         "waveform": {"amplitude": 1.5, "opacity": 0.4},             # almost flat
+    },
+    "nox_to_umbra": {
+        "start": 21.5,
+        "end": 34.0,
+        "bg_crossfade": {"window": (21.8, 24.6), "easing": "in_out_sine"},
+        "nox_fade": {"window": (21.5, 24.0), "easing": "in_out_sine", "blur_to": 10.0, "rise": 12.0},
+        "waveform_fade": {"window": (21.5, 23.6), "easing": "in_out_sine"},
+        "mist_fade": {"window": (22.0, 24.6), "easing": "in_out_sine"},   # NOX's low mist thins out
+        "center_glow": {"keys": [(22.0, 0.0), (24.6, 0.06), (27.5, 0.03), (32.0, 0.0)],
+                        "easing": "in_out_sine", "x": 960, "y": 540},
+        # Smoke spreads from the exact centre outward along the text line.
+        # reach = half-width (px) of the smoke front.
+        "spread": {
+            "x": 960,
+            "reach_keys": [(24.0, 0.0), (25.5, 200.0), (26.5, 380.0), (27.5, 590.0), (29.5, 1000.0)],
+            "easing": "in_out_sine",
+            "soft": 120,
+            "edge_boost": 0.8,       # leading edge of the smoke is denser, like ink pushing out
+            "edge_width": 70,
+            "body_floor": 0.65,      # strands present all along the text line
+            "opacity": 0.38,
+            "color_from": "#8E9BB8",
+            "color_window": (24.0, 27.5),
+        },
+        # Each letter starts when the smoke front passes its centre + margin
+        # -> B, then M + R, then U + A, about 1 s apart (derived, not hand-set).
+        "reveal": {
+            "reach_margin": 180.0,   # the smoke is already around a letter when it starts
+            "duration": 2.0,
+            "easing": "out_cubic",
+            "scale_from": 0.8,
+            "blur_from": 15.0,
+            # times relative to the letter's start
+            "rim_keys": [(0.0, 0.0), (0.5, 1.0), (1.3, 0.55), (2.3, 0.0)],
+            "face_keys": [(0.0, 0.2), (0.6, 0.25), (1.9, 1.0)],
+            "front_smoke_keys": [(-0.4, 0.0), (0.2, 1.0), (1.2, 0.6), (2.4, 0.0)],
+            "front_smoke_radius": (120, 105),
+        },
+        "camera": {"window": (25.5, 32.0), "easing": "in_out_sine", "scale": (1.0, 1.04)},
+        "sweep": {"window": (29.8, 32.4), "easing": "in_out_sine", "strength": 0.45, "width": 95},
+        "source_lock": {"window": (31.8, 32.6), "easing": "in_out_sine"},
+        "smoke": {"color": "#C08A66", "opacity": 0.3, "band_y": 545, "band_sigma": 115},
+        "bokeh_density": 0.5,
     },
 }
 

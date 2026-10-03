@@ -3,11 +3,12 @@ background glow and letter bloom. All closed-form functions of time."""
 import math
 from dataclasses import replace
 
+import cv2
 import numpy as np
 
 from . import config as C
 from . import easing as E
-from .layers import draw
+from .layers import Layer, draw
 
 
 def _smoothstep(lo, hi, x):
@@ -55,12 +56,14 @@ def draw_waveform(frame, t, wave):
 
 # ---------------------------------------------------------------- light sweep
 
-def draw_sweep(frame, alpha, progress):
+def draw_sweep(frame, alpha, sweep):
     """Diagonal band of warm light gliding left -> right, added only where the
-    letters are (alpha), stronger on bright metal so edges glint."""
-    if progress is None or progress <= 0 or progress >= 1:
+    letters are (alpha), stronger on bright metal so edges glint.
+    sweep = {'progress': 0..1, optional overrides of EFFECTS['sweep']}."""
+    if sweep is None or not 0 < sweep["progress"] < 1:
         return
-    Sw = C.EFFECTS["sweep"]
+    progress = sweep["progress"]
+    Sw = {**C.EFFECTS["sweep"], **{k: v for k, v in sweep.items() if k != "progress"}}
     h, w = frame.shape[:2]
     s = w / C.CANVAS["width"]
     rows = np.nonzero(alpha.any(axis=1))[0]
@@ -76,6 +79,33 @@ def draw_sweep(frame, alpha, progress):
     lum = roi @ np.float32([0.2126, 0.7152, 0.0722])
     metal = 1 - Sw["metal_response"] + Sw["metal_response"] * np.clip(lum / Sw["metal_white"], 0, 1)
     roi += E.hex_rgb(Sw["color"]) * (band * alpha[r0:r1] * metal)[..., None]
+
+
+# ---------------------------------------------------------------- rim light
+
+_rims = {}
+
+
+def rim_layer(layer):
+    """Thin outline of the letter's own alpha, lit in warm copper (cached)."""
+    if layer.name not in _rims:
+        R = C.EFFECTS["rim"]
+        a = layer.rgba[..., 3]
+        k = R["width"]
+        inner = cv2.erode(a, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * k + 1, 2 * k + 1)))
+        rim = cv2.GaussianBlur(np.clip(a - inner, 0, 1), (0, 0), R["softness"])
+        rgba = np.concatenate([E.hex_rgb(R["color"]) * rim[..., None], rim[..., None]], axis=2)
+        _rims[layer.name] = Layer(layer.name + "_rim", rgba.astype(np.float32), layer.x, layer.y, layer.glyph)
+    return _rims[layer.name]
+
+
+def draw_rims(frame, rims):
+    """rims = [(letter layer, transform, strength)], added over the letters."""
+    s = frame.shape[1] / C.CANVAS["width"]
+    for layer, tr, strength in rims:
+        if strength > 0:
+            rim_tr = replace(tr, opacity=strength, blur=tr.blur * C.EFFECTS["rim"]["blur_factor"], gain=1.0)
+            draw(frame, rim_layer(layer), rim_tr, s, mode="add")
 
 
 # ---------------------------------------------------------------- bloom

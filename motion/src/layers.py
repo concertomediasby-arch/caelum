@@ -47,6 +47,7 @@ class Transform:
     opacity: float = 1.0
     blur: float = 0.0           # Gaussian sigma in canvas px
     anchor: tuple = None        # canvas px; defaults to the glyph centre
+    gain: float = 1.0           # brightness of the colour only (alpha unchanged)
 
 
 def transform_points(layer, tr, pts):
@@ -65,6 +66,17 @@ def placed_box(layer, tr):
     f = lambda px, py: (ax + tr.scale * (px - ax) + tr.dx, ay + tr.scale * (py - ay) + tr.dy)
     (a, b), (c, d) = f(x0, y0), f(x1, y1)
     return (a, b, c, d)
+
+
+def zoom(img, k):
+    """Scale a whole frame by k about its centre (global camera push-in)."""
+    if k == 1:
+        return img
+    h, w = img.shape[:2]
+    # pixel-centre convention around the frame centre (w/2, h/2)
+    M = np.float32([[k, 0, (1 - k) * w / 2 + 0.5 * k - 0.5],
+                    [0, k, (1 - k) * h / 2 + 0.5 * k - 0.5]])
+    return cv2.warpAffine(img, M, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
 
 
 def blur(img, sigma):
@@ -112,6 +124,8 @@ def draw(frame, layer, tr, s, mode="over", alpha=None):
     warped = blur(warped, sigma)
     if tr.opacity < 1:
         warped *= tr.opacity
+    if tr.gain != 1:
+        warped[..., :3] *= tr.gain
 
     roi = frame[ry0:ry1, rx0:rx1]
     if alpha is not None:
