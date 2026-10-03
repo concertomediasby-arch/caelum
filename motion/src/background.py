@@ -16,10 +16,11 @@ from . import assets
 def _resize(img, width, height):
     if img.shape[1] == width and img.shape[0] == height:
         return img
-    return cv2.resize(img, (width, height), interpolation=cv2.INTER_AREA)
+    up = width > img.shape[1]
+    return cv2.resize(img, (width, height), interpolation=cv2.INTER_CUBIC if up else cv2.INTER_AREA)
 
 
-@lru_cache(maxsize=16)
+@lru_cache(maxsize=2)    # a worker renders consecutive frames: at most two plates at once (4K plates are 100 MB)
 def plate(word, width, height):
     """Background without letters. Read-only: copy before drawing on it."""
     img = _resize(assets.plate(word), width, height)

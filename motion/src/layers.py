@@ -29,13 +29,20 @@ class Layer:
         return ((x0 + x1) / 2, (y0 + y1) / 2)
 
     def at_scale(self, s):
-        """Area-downsampled copy for render scales below 1 (avoids aliasing).
-        Returns (image, actual_factor)."""
-        if s >= 1:
+        """Resampled copy for the render scale: area-downsampled below 1 (no
+        aliasing), Lanczos-upsampled above 1 (4K). Returns (image, actual_factor)."""
+        if s == 1:
             return self.rgba, 1.0
         if s not in self._scaled:
             w, h = max(1, round(self.w * s)), max(1, round(self.h * s))
-            self._scaled[s] = (cv2.resize(self.rgba, (w, h), interpolation=cv2.INTER_AREA), w / self.w)
+            if s < 1:
+                img = cv2.resize(self.rgba, (w, h), interpolation=cv2.INTER_AREA)
+            else:
+                img = cv2.resize(self.rgba, (w, h), interpolation=cv2.INTER_LANCZOS4)
+                # Lanczos rings slightly: keep a valid premultiplied image (0 <= rgb <= alpha <= 1)
+                img[..., 3] = np.clip(img[..., 3], 0, 1)
+                img[..., :3] = np.clip(img[..., :3], 0, img[..., 3:4])
+            self._scaled[s] = (img, w / self.w)
         return self._scaled[s]
 
 

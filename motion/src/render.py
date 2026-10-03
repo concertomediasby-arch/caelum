@@ -8,6 +8,8 @@
 """
 import argparse
 import os
+from collections import deque
+from itertools import islice
 import re
 import shutil
 import subprocess
@@ -177,14 +179,29 @@ def render_video(t0, t1, width, height, fps, preset, base, workers):
     ffmpeg = os.environ.get("FFMPEG") or shutil.which("ffmpeg") or "ffmpeg"
     cmd = [ffmpeg, "-hide_banner", "-loglevel", "error", "-y",
            "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{width}x{height}", "-r", str(fps), "-i", "-",
-           "-vf", "scale=out_color_matrix=bt709:out_range=tv", *C.ENCODE[preset], str(out)]
+           # setparams tags the frames, otherwise x264 writes primaries/transfer as "unknown"
+           "-vf", "scale=out_color_matrix=bt709:out_range=tv,"
+                  "setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv",
+           *C.ENCODE[preset], str(out)]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     print(f"{len(times)} frames, {width}x{height} @ {fps} fps, {workers} workers -> {out.relative_to(C.MOTION)}")
 
     start = time.perf_counter()
     with Pool(workers) as pool:
-        for n, buf in enumerate(pool.imap(_video_job, [(t, width, height) for t in times], chunksize=2), 1):
+        # Bounded pipeline: at most `window` frames in flight, so finished frames
+        # never pile up in memory faster than ffmpeg can encode them.
+        window = 2 * workers
+        pending, upcoming = deque(), iter(times)
+        for t in islice(upcoming, window):
+            pending.append(pool.apply_async(_video_job, ((t, width, height),)))
+        n = 0
+        while pending:
+            buf = pending.popleft().get()
+            nxt = next(upcoming, None)
+            if nxt is not None:
+                pending.append(pool.apply_async(_video_job, ((nxt, width, height),)))
             proc.stdin.write(buf)
+            n += 1
             if n % fps == 0 or n == len(times):
                 elapsed = time.perf_counter() - start
                 bar = "#" * int(30 * n / len(times))
@@ -209,10 +226,15 @@ def main():
     ap.add_argument("--preview", action="store_true", help="960x540, 30 fps")
     ap.add_argument("--final", action="store_true", help="1920x1080, 60 fps")
     ap.add_argument("--range", type=float, nargs=2, metavar=("START", "END"), help="render only this part")
-    ap.add_argument("--workers", type=int, default=max(1, min((os.cpu_count() or 2) - 1, 8)))
+    ap.add_argument("--uhd", action="store_true", help="3840x2160 (4K) instead of 1920x1080 for --final/--range/stills")
+    ap.add_argument("--workers", type=int, default=None)
     args = ap.parse_args()
 
     W, H = C.CANVAS["width"], C.CANVAS["height"]
+    if args.uhd:
+        W, H = C.UHD["width"], C.UHD["height"]
+    if args.workers is None:
+        args.workers = C.UHD["workers"] if args.uhd else max(1, min((os.cpu_count() or 2) - 1, 8))
     if args.frame or args.stills:
         times = args.frame if args.frame else [t for t, _ in C.CHECKPOINTS]
         results = render_stills(times, W, H, args.workers)
@@ -222,6 +244,8 @@ def main():
         t0, t1 = args.range or (0.0, C.CANVAS["duration"])
         if args.preview:
             w, h, fps, preset, base = C.PREVIEW["width"], C.PREVIEW["height"], C.PREVIEW["fps"], "preview", "preview"
+        elif args.uhd:
+            w, h, fps, preset, base = W, H, C.CANVAS["fps"], "final_uhd", "caelum_opening_4k"
         else:
             w, h, fps, preset, base = W, H, C.CANVAS["fps"], "final", "caelum_opening"
         if args.range:

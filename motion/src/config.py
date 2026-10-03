@@ -24,6 +24,7 @@ SEED = 20261003
 
 CANVAS = {"width": 1920, "height": 1080, "fps": 60, "duration": 50.0}
 PREVIEW = {"width": 960, "height": 540, "fps": 30}
+UHD = {"width": 3840, "height": 2160, "workers": 2}   # 4K delivery (user request); ~1 GB RAM per worker
 
 # CLAUDE.md section 9
 ENCODE = {
@@ -31,6 +32,12 @@ ENCODE = {
               "-profile:v", "high", "-level", "4.2",
               "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
               "-movflags", "+faststart"],
+    # same as final; level 5.2 is required for 3840x2160 at 60 fps. Fewer encoder
+    # threads and a shorter lookahead keep x264's memory in check at 4K.
+    "final_uhd": ["-c:v", "libx264", "-preset", "slow", "-crf", "16", "-pix_fmt", "yuv420p",
+                  "-profile:v", "high", "-level", "5.2", "-threads", "8", "-x264-params", "rc-lookahead=20",
+                  "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
+                  "-movflags", "+faststart"],
     "preview": ["-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
                 "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
                 "-movflags", "+faststart"],
