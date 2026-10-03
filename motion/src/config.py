@@ -409,6 +409,46 @@ TIMELINE = {
     },
 }
 
+# ---------------------------------------------------------------- sound (CLAUDE.md section 10)
+
+# Dark, luxurious, minimal: no beats, no harsh sounds. Cue times come from
+# TIMELINE (and the derived UMBRA reveal times), so sound follows any re-timing.
+AUDIO = {
+    "rate": 48000,
+    "bitrate": "320k",
+    # ambient drone: root pitch sinks from ASTRUM to NOX, nearly silent at NOX fade-out
+    "drone": {
+        "pitch_keys": [(0.0, 55.0), (7.5, 55.0), (14.5, 43.65), (21.5, 36.71), (50.0, 36.71)],  # A1 -> F1 -> D1
+        "gain_keys": [(1.5, 0.0), (4.5, 0.22), (14.5, 0.26), (21.5, 0.30), (24.0, 0.03), (30.0, 0.0)],
+        "partials": [(1.0, 1.0), (2.0, 0.5), (3.0, 0.18), (4.0, 0.07), (6.0, 0.03)],  # (ratio, level)
+        "detune_hz": 0.12,       # L/R detune per partial -> slow beating, stereo width
+        "breath": (0.07, 0.15),  # slow amplitude LFO (Hz, depth)
+    },
+    "whoosh": {"centre_hz": 700, "octaves": 0.9, "gain": 0.045, "pan_width": 0.6},
+    "shimmer": {"low_hz": 3000, "high_hz": 9000, "partials": 14, "twinkle_hz": (2.0, 6.0),
+                "noise_hp_hz": 5000, "noise_level": 0.5, "gain": 0.05, "pan": (-0.7, 0.7)},
+    "swell": {                   # warm tone with the UMBRA smoke spread
+        "notes": [73.42, 110.0, 146.83, 174.61],          # D2 A2 D3 F3
+        "harmonics": 8,
+        "gain_keys": [(23.5, 0.0), (27.5, 0.15), (33.5, 0.15), (36.5, 0.05), (38.5, 0.0)],
+    },
+    "bell_partials": [(1.0, 1.0), (2.0, 0.35), (3.0, 0.12), (4.07, 0.05)],
+    # one resonant tone per UMBRA letter (U M B R A), together a Dm9 chord
+    "umbra_notes": {"freqs": [261.63, 220.0, 146.83, 174.61, 329.63], "delay": 0.3,
+                    "attack": 0.25, "decay": 5.0, "length": 9.0, "gain": 0.11},
+    # gentle rising notes for C A E L U M
+    "caelum_notes": {"freqs": [293.66, 329.63, 349.23, 440.0, 523.25, 587.33], "delay": 0.1,
+                     "attack": 0.08, "decay": 2.2, "length": 5.0, "gain": 0.07},
+    "light_shimmer_gain": 0.035,  # the travelling point of light on the emblem
+    "move_whoosh_gain": 0.035,    # emblem glide, UMBRA dissolve groups
+    "sub_hit": {"pitch": (52.0, 36.0), "glide": 0.12, "attack": 0.01, "decay": 1.2,
+                "length": 4.0, "gain": 0.5, "second_harmonic": 0.15},
+    "tail": {"freqs": [73.42, 110.0, 146.83, 220.0, 349.23], "attack": 0.4, "decay": 3.5,
+             "length": 6.0, "gain": 0.06},
+    "reverb": {"length": 3.2, "decay": 0.9, "predelay": 0.02, "lowpass_hz": 6000, "wet": 0.3, "dry": 0.85},
+    "master": {"soft_clip_at": 0.7, "peak_dbfs": -1.0},
+}
+
 # ---------------------------------------------------------------- QA
 
 # CLAUDE.md section 8. (time, label)
