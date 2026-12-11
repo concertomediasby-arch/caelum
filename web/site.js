@@ -21,23 +21,36 @@
   };
 
   // Section builders used by the About, Distribution and Contact pages (pages.js)
-  C.distHTML = () => `
+  // Official distributors, grouped by region. Add a row here for each new partner.
+  C.distributors = [
+    {region: 'Asia', country: 'Indonesia', company: 'CV Concerto Audio Indonesia'}
+  ];
+  C.distHTML = () => {
+    const esc = v => String(v).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+    const regions = [...new Set(C.distributors.map(d => d.region))];
+    return `
 <section class="dist pagetop" id="distribution">
-  <div class="wrap dgrid2">
-    <div>
-      <h2>Bring CAELUM to your country</h2>
-      <p class="lead2">CAELUM is looking for distribution partners around the world.</p>
-      <p>All four series, Astrum, Aurora, Nox and Umbra, are made by ${C.contact.company} in Incheon, Korea. Distributors talk directly with ${C.contact.person} at the factory.</p>
+  <div class="wrap">
+    <h1 class="dtitle">Distributors</h1>
+    <p class="lead2">Official CAELUM distributors, country by country.</p>
+    ${regions.map(r => `
+    <div class="region">
+      <h2>${esc(r)}</h2>
+      <ul class="dlist">${C.distributors.filter(d => d.region === r).map(d => `
+        <li><span class="country">${esc(d.country)}</span><span class="company">${esc(d.company)}</span><span class="role">Official distributor</span></li>`).join('')}
+      </ul>
+    </div>`).join('')}
+    <div class="join">
+      <div>
+        <h2>Your country is not listed?</h2>
+        <p>CAELUM is looking for distribution partners in more countries. All four series are made by ${C.contact.company} in Incheon, Korea; talk directly with ${C.contact.person} at the factory.</p>
+      </div>
       <div class="cta"><a class="btn solid ask" href="${C.ask()}" target="_blank" rel="noopener">Distribution inquiry</a><a class="btn" href="mailto:${C.contact.em}?subject=${encodeURIComponent('CAELUM distribution inquiry')}" target="_blank" rel="noopener">Email David</a></div>
     </div>
-    <ul class="points">
-      <li><b>One brand, four series</b><span>A complete line from the first star to the core shadow, Astrum to Umbra.</span></li>
-      <li><b>Direct from the maker</b><span>You deal with the factory in Korea, not a middleman.</span></li>
-      <li><b>Tell us your market</b><span>Your country, your channels and the series you are interested in.</span></li>
-    </ul>
   </div>
   <div class="wrap line4" aria-hidden="true">${C.tiers.map(t => `<img class="copper" src="img/word-${t.k}.webp" alt="">`).join('')}</div>
 </section>`;
+  };
   C.renderContact = el => {
       const D = C.contact;
       const maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(D.addr);

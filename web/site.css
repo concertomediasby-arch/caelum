@@ -396,3 +396,18 @@ body[data-view=index]{overflow-x:hidden}
 .dist.pagetop,.reach.pagetop{padding-top:clamp(120px,11vw,170px);min-height:calc(100svh - 140px)}
 @media(max-width:760px){.credits.pagetop{padding-top:110px}.dist.pagetop,.reach.pagetop{padding-top:104px;min-height:0}}
 .dist.pagetop{background:linear-gradient(180deg,#000 0%,#030a1c 45%,#020611 75%,#030a1c 100%)}
+
+/* distributors list */
+.dtitle{font-size:clamp(36px,5vw,64px)}
+.region{margin-top:clamp(36px,5vw,56px)}
+.region h2{font-size:15px;font-weight:400;color:var(--hi);margin:0 0 6px}
+.dlist{list-style:none;margin:0;padding:0;border-top:1px solid rgba(247,199,162,.28)}
+.dlist li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;gap:8px 24px;align-items:baseline;padding:22px 4px;border-bottom:1px solid rgba(247,199,162,.18)}
+.dlist .country{font-size:clamp(24px,2.6vw,34px);font-weight:300}
+.dlist .company{font-size:clamp(17px,1.5vw,20px)}
+.dlist .role{color:var(--mute);font-size:14px;white-space:nowrap}
+.join{display:grid;grid-template-columns:minmax(0,1.3fr) auto;gap:20px 48px;align-items:center;margin-top:clamp(48px,6vw,80px);padding:clamp(22px,3vw,32px);border-radius:20px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px var(--line)}
+.join h2{font-size:clamp(22px,2.2vw,30px);margin:0}
+.join p{margin:10px 0 0}
+.join .cta{margin:0}
+@media(max-width:760px){.dlist li{grid-template-columns:minmax(0,1fr);gap:4px;padding:18px 2px}.join{grid-template-columns:minmax(0,1fr)}}
