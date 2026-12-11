@@ -386,3 +386,12 @@ body{animation:page-in .7s cubic-bezier(.4,0,.2,1) both}
   .overlay ol a span{font-size:clamp(28px,8vw,36px)}
   .overlay ol a small{font-size:14px}
 }
+
+/* the WhatsApp node is a link that opens a chat */
+a.node{color:var(--ink);text-decoration:none;border-radius:16px;padding:6px 4px}
+a.node span{line-height:1.45}
+a.node:hover .ico,a.node:focus-visible .ico{background:#13284a;box-shadow:0 0 0 1px var(--hi),0 0 26px rgba(247,199,162,.55)}
+a.node:focus-visible{outline:2px solid var(--hi);outline-offset:4px}
+/* constellation nodes hang from their icon, so a node with an extra line stays level with the others */
+.node{padding:6px 4px;transform:translate(-50%,-30px)}
+@media(max-width:760px){.sky{align-items:start}.node{transform:none}}
