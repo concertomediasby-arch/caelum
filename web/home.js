@@ -5,7 +5,7 @@
   C.views = C.views || {};
 
   C.views.index = {
-    title: 'CAELUM amplifier',
+    title: 'CAELUM',
     render(el) {
       el.innerHTML = `
 <section class="hero" id="top">
