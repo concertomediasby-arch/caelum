@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-nopicker>
+<html lang="en" data-nopicker data-head="g">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -55,11 +55,53 @@ p{margin:0}
 .links a.on{color:var(--ink)}
 .links a.on::after{opacity:1;transform:none}
 .cta.btn{min-height:40px;padding:0 20px;font-size:15px}
-@media(min-width:961px){.cur,.hv>.menu{display:none}.hv{gap:10px;padding-right:4px}}
+.links a b{display:none;width:8px;height:8px;margin-right:8px;border-radius:50%;box-shadow:0 0 0 1px rgba(247,199,162,.55)}
+.topics,.step,.wa{display:none}
+.topics{align-items:center;gap:2px;padding-left:14px;border-left:1px solid rgba(247,199,162,.25)}
+.topics a,.topics button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 13px;border:0;background:none;color:var(--mute);text-decoration:none;font:400 15px Jost,sans-serif;cursor:pointer}
+.topics a:hover,.topics button:hover,.topics button[aria-expanded=true]{color:var(--ink)}
+.topics button span{font-size:11px;transition:transform .3s}
+.topics button[aria-expanded=true] span{transform:rotate(180deg)}
+.sermenu{pointer-events:auto;width:min(760px,100%);margin:10px auto 0;padding:10px;border-radius:24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;background:rgba(8,22,46,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 0 0 1px rgba(247,199,162,.22),0 24px 50px -20px rgba(0,0,0,.8)}
+.sermenu[hidden]{display:none}
+.sermenu a{display:grid;gap:8px;padding:18px 14px 14px;border-radius:16px;color:var(--ink);text-decoration:none;text-align:center}
+.sermenu a:hover{background:rgba(247,199,162,.1)}
+.sermenu img{width:100%;aspect-ratio:1440/240}
+.sermenu small{color:var(--mute);font-size:14px}
+.step{align-items:center;gap:4px;padding-left:12px;border-left:1px solid rgba(247,199,162,.25)}
+.step button{width:40px;height:40px;border:0;border-radius:50%;background:none;color:var(--hi);font:400 17px Jost,sans-serif;cursor:pointer}
+.step button:hover:not(:disabled){background:rgba(247,199,162,.12)}
+.step button:disabled{opacity:.3;cursor:default}
+.step p{margin:0;min-width:190px;text-align:center;color:var(--ink);font-size:15px;white-space:nowrap;transition:opacity .3s}
+.step p small{color:var(--mute);font-size:inherit}
+.wa.btn{gap:8px;min-height:40px;padding:0 20px;font-size:15px;color:#fff;border-color:rgba(247,199,162,.55);background:linear-gradient(180deg,#2f7a5a,#1d5640)}
+.wa.btn:hover{background:linear-gradient(180deg,#358a66,#22634a);border-color:var(--hi);color:#fff}
+@media(min-width:961px){.cur,.hv>.menu{display:none}.hv{gap:10px;padding-right:4px}
+/* header content options for review (data-head): g current, j series only, k series with sky dots,
+   l topics with a series panel, m section stepper, n series with a WhatsApp button */
+:root[data-head=j] .links a[data-k=detail],:root[data-head=k] .links a[data-k=detail],:root[data-head=n] .links a[data-k=detail]{display:none}
+:root[data-head=k] .links a b{display:inline-block}
+:root[data-head=k] .links a::after{bottom:4px}
+:root[data-head=l] .links,:root[data-head=m] .links{display:none}
+:root[data-head=l] .topics{display:flex}
+:root[data-head=m] .step{display:flex}
+:root[data-head=n] .cta{display:none}
+:root[data-head=n] .wa{display:inline-flex}
+}
+@media(max-width:960px){.sermenu{display:none}}
 @media(max-width:960px){.hv .links,.hv .cta{display:none}}
 @media(max-width:760px){.hv{gap:12px;padding-left:16px}.cur{padding-left:12px;font-size:14px}.cur small,.hv .menu span{display:none}}
 .overlay{position:fixed;inset:0;z-index:40;display:grid;grid-template-rows:auto 1fr auto;padding:14px max(5vw,16px) 32px;background:var(--stars),linear-gradient(180deg,#0d2244,#081a3a 50%,#000);overflow-y:auto}
 .overlay[hidden]{display:none}
+.hp{position:fixed;z-index:30;left:16px;bottom:16px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.hp>button,.hp>div{background:rgba(8,12,24,.9);backdrop-filter:blur(12px);box-shadow:0 0 0 1px rgba(255,255,255,.14),0 16px 40px -16px rgba(0,0,0,.6);color:#fff}
+.hp>button{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px 0 8px;border:0;border-radius:999px;font:400 15px Jost,sans-serif;cursor:pointer}
+.hp b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:linear-gradient(180deg,var(--hi),var(--cu));color:#2a160b;font-weight:500;font-size:13px;flex:none}
+.hp>div{display:grid;gap:2px;padding:8px;border-radius:16px;min-width:230px}
+.hp>div[hidden]{display:none}
+.hp>div button{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px 0 8px;border:0;border-radius:10px;background:none;color:#fff;font:400 15px Jost,sans-serif;text-align:left;cursor:pointer}
+.hp>div button:hover{background:rgba(255,255,255,.1)}
+.hp>div button[aria-pressed=false] b{background:transparent;color:var(--hi);box-shadow:inset 0 0 0 1px rgba(247,199,162,.6)}
 .overlay .top{display:flex;justify-content:space-between;align-items:center;min-height:44px}
 .overlay ol{list-style:none;margin:0;padding:clamp(24px,6vh,64px) 0;align-self:center;display:grid;gap:4px;max-width:900px;width:100%;margin-inline:auto}
 .overlay ol a{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
@@ -161,19 +203,28 @@ footer a:hover{color:var(--hi)}
 @media(max-width:860px){.split,.dgrid,.cgrid,.credits .over{grid-template-columns:minmax(0,1fr)}.split{text-align:center}.split .word,.split .desc{margin-inline:auto}}
 @media(max-width:600px){main{padding-top:68px;background:#050302}.hero{scroll-margin-top:68px}.keys{grid-template-columns:minmax(0,1fr)}.strip figure{flex-basis:88%}.pin{width:24px;height:24px;font-size:12px}}
 @media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cur,.links a,.links a::after{transition:none}.s1::after{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cur,.links a,.links a::after,.step p,.topics button span{transition:none}.s1::after{animation:none}}
 </style>
 </head>
 <body>
 <header class="nav" id="nav">
   <div class="hv">
     <a class="brand" href="#top"><img class="em copper" src="img/emblem.webp" alt=""><img class="wm copper" src="img/wordmark.webp" alt="CAELUM"></a>
-    <nav class="links" aria-label="Sections"><a href="#astrum" data-k="astrum">Astrum</a><a href="#aurora" data-k="aurora">Aurora</a><a href="#nox" data-k="nox">Nox</a><a href="#umbra" data-k="umbra">Umbra</a><a href="#detail" data-k="detail">Details</a></nav>
+    <nav class="links" aria-label="Sections"><a href="#astrum" data-k="astrum"><b style="background:#3a7cc4"></b>Astrum</a><a href="#aurora" data-k="aurora"><b style="background:#efb684"></b>Aurora</a><a href="#nox" data-k="nox"><b style="background:#123869"></b>Nox</a><a href="#umbra" data-k="umbra"><b style="background:#000"></b>Umbra</a><a href="#detail" data-k="detail">Details</a></nav>
+    <nav class="topics" aria-label="Topics"><button type="button" id="serbtn" aria-expanded="false" aria-controls="sermenu">Series <span aria-hidden="true">▾</span></button><a href="#astrum">Astrum</a><a href="#specs">Specifications</a><a href="#gallery">Gallery</a></nav>
+    <div class="step"><button type="button" id="stepup" aria-label="Previous section">↑</button><p id="stepcur" aria-live="polite"></p><button type="button" id="stepdown" aria-label="Next section">↓</button></div>
     <a class="btn solid cta" href="#kontak">Request info</a>
+    <a class="btn wa" href="#kontak" title="Preview: the official WhatsApp number is not set yet"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .9a5 5 0 0 1-2.8-2.8l.9-1-1-2z" fill="currentColor"/></svg>WhatsApp</a>
     <p class="cur off" id="cur" aria-live="polite"></p>
     <button class="menu" type="button" data-open aria-controls="overlay" aria-expanded="false"><i></i><span>Menu</span></button>
   </div>
+  <div class="sermenu" id="sermenu" hidden></div>
 </header>
+
+<div class="hp" id="hp">
+  <div id="hplist" hidden role="group" aria-label="Choose what the header holds"></div>
+  <button type="button" id="hpbtn" aria-expanded="false" aria-controls="hplist"><b id="hpcur">G</b>Header</button>
+</div>
 
 <div class="overlay" id="overlay" hidden role="dialog" aria-modal="true" aria-label="Menu">
   <div class="top"><a class="brand" href="#top" data-close><img class="em copper" src="img/emblem.webp" alt=""><img class="wm copper" src="img/wordmark.webp" alt="CAELUM"></a><button class="menu" type="button" id="closemenu">Close</button></div>
@@ -208,11 +259,11 @@ footer a:hover{color:var(--hi)}
       </div>
       <div>
         <div class="figs" id="figs"></div>
-        <table><tbody id="spec"></tbody></table>
+        <table id="specs"><tbody id="spec"></tbody></table>
         <p class="note" id="note"></p>
       </div>
     </div>
-    <div class="gal">
+    <div class="gal" id="gallery">
       <h3>Astrum from every side</h3>
       <div class="ctrl"><button class="btn" id="prev" type="button" aria-label="Previous photo">‹</button><button class="btn" id="next" type="button" aria-label="Next photo">›</button></div>
     </div>
@@ -310,10 +361,38 @@ const labels=Object.fromEntries(T.map(t=>[t.k,`${t.name} <small>· ${t.mean}</sm
 labels.detail='Astrum <small>· Up close</small>';labels.kontak='Request info';
 let shown='';
 const navLinks=[...document.querySelectorAll('.links a')];
-const show=k=>{if(k===shown)return;shown=k;navLinks.forEach(a=>{const on=a.dataset.k===k;a.classList.toggle('on',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});cur.classList.add('off');setTimeout(()=>{if(shown!==k)return;cur.innerHTML=k?labels[k]:'';cur.classList.toggle('off',!k)},matchMedia('(prefers-reduced-motion:reduce)').matches?0:220)};
+const order=['top',...T.map(t=>t.k),'detail','kontak'];
+const stepcur=document.getElementById('stepcur'),stepup=document.getElementById('stepup'),stepdown=document.getElementById('stepdown');
+const renderStep=k=>{const i=Math.max(0,order.indexOf(k||'top'));stepcur.innerHTML=k?labels[k]:'CAELUM <small>· Start</small>';stepup.disabled=i===0;stepdown.disabled=i===order.length-1};
+const go=d=>{const i=Math.max(0,order.indexOf(shown||'top'))+d;const id=order[Math.min(order.length-1,Math.max(0,i))];id==='top'?scrollTo({top:0}):document.getElementById(id).scrollIntoView()};
+stepup.addEventListener('click',()=>go(-1));stepdown.addEventListener('click',()=>go(1));
+const show=k=>{if(k===shown)return;shown=k;renderStep(k);navLinks.forEach(a=>{const on=a.dataset.k===k;a.classList.toggle('on',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});cur.classList.add('off');setTimeout(()=>{if(shown!==k)return;cur.innerHTML=k?labels[k]:'';cur.classList.toggle('off',!k)},matchMedia('(prefers-reduced-motion:reduce)').matches?0:220)};
 const vis=new Map();
 const cio=new IntersectionObserver(es=>{es.forEach(e=>vis.set(e.target.id,e.intersectionRatio));let best='',r=.35;vis.forEach((v,k)=>{if(v>r){r=v;best=k}});show(best)},{threshold:[0,.2,.35,.5,.65,.8,1]});
 Object.keys(labels).forEach(k=>cio.observe(document.getElementById(k)));
+renderStep('');
+
+// series panel for header option l
+const sermenu=document.getElementById('sermenu'),serbtn=document.getElementById('serbtn');
+sermenu.innerHTML=T.map(t=>`<a href="#${t.k}"><img class="copper" src="img/word-${t.k}.webp" alt="${t.name.toUpperCase()}"><small>${t.mean}</small></a>`).join('');
+const openSer=o=>{sermenu.hidden=!o;serbtn.setAttribute('aria-expanded',o)};
+serbtn.addEventListener('click',e=>{e.stopPropagation();openSer(sermenu.hidden)});
+sermenu.addEventListener('click',e=>{if(e.target.closest('a'))openSer(false)});
+document.addEventListener('click',e=>{if(!e.target.closest('#sermenu,#serbtn'))openSer(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sermenu.hidden){openSer(false);serbtn.focus()}});
+
+// temporary header picker for review
+const heads=[['g','Current: series and Details'],['j','Series only'],['k','Series with sky dots'],['l','Topics with a series panel'],['m','Step through sections'],['n','Series and WhatsApp']];
+const hplist=document.getElementById('hplist'),hpbtn=document.getElementById('hpbtn'),hpcur=document.getElementById('hpcur');
+hplist.innerHTML=heads.map(h=>`<button type="button" data-h="${h[0]}" aria-pressed="false"><b>${h[0].toUpperCase()}</b>${h[1]}</button>`).join('');
+const setHead=h=>{root.dataset.head=h;hpcur.textContent=h.toUpperCase();openSer(false);hplist.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.h===h));try{localStorage.setItem('caelum-head3',h)}catch(e){}};
+let hs='g';try{hs=localStorage.getItem('caelum-head3')||'g'}catch(e){}
+setHead(heads.some(h=>h[0]===hs)?hs:'g');
+const openHp=o=>{hplist.hidden=!o;hpbtn.setAttribute('aria-expanded',o)};
+hpbtn.addEventListener('click',e=>{e.stopPropagation();openHp(hplist.hidden)});
+hplist.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setHead(b.dataset.h)});
+document.addEventListener('click',e=>{if(!e.target.closest('.hp'))openHp(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')openHp(false)});
 
 }
 </script>
