@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-nopicker>
+<html lang="en" data-nopicker data-head="a">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -31,23 +31,64 @@ p{margin:0}
 :focus-visible{outline:2px solid var(--hi);outline-offset:3px}
 .copper{filter:drop-shadow(0 3px 10px rgba(2,12,30,.45))}
 
-/* nav */
-.nav{position:fixed;inset:0 0 auto;z-index:10;display:flex;align-items:center;gap:24px;padding:14px max(5vw,16px);background:linear-gradient(rgba(0,0,0,.55),transparent);transition:background .3s}
+/* header: four variants (data-head a|b|c|d) for review */
+.nav{position:fixed;inset:0 0 auto;z-index:10;padding:14px max(5vw,16px);background:linear-gradient(rgba(0,0,0,.55),transparent);transition:background .3s}
 .nav.solid{background:rgba(8,24,52,.9);backdrop-filter:blur(10px)}
+.hv{display:none;align-items:center;gap:24px;min-height:44px}
+:root[data-head=a] .hv-a,:root[data-head=b] .hv-b,:root[data-head=c] .hv-c,:root[data-head=d] .hv-d{display:flex}
 .brand{display:flex;align-items:center;gap:12px;flex:none;text-decoration:none}
 .brand .em{width:26px}.brand .wm{width:150px}
-.nav ul{display:flex;gap:4px 24px;list-style:none;margin:0 0 0 auto;padding:0;align-items:center}
-.nav ul a{color:var(--mute);text-decoration:none;font-size:15px}
-.nav ul a:hover{color:var(--ink)}
+.hv ul{display:flex;gap:4px 24px;list-style:none;margin:0;padding:0;align-items:center}
+.hv ul a,.tlink{color:var(--mute);text-decoration:none;font-size:15px}
+.hv ul a:hover,.tlink:hover{color:var(--ink)}
 .nav .btn{min-height:40px;padding:0 18px}
-@media(max-width:760px){.nav ul li:not(.k){display:none}}
+.hv .push{margin-left:auto}
+.hv-b{display:none;justify-content:space-between}
+:root[data-head=b] .hv-b{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+.hv-b .r{justify-self:end}
+.stack{flex-direction:column;gap:6px}
+.stack .em{width:22px}.stack .wm{width:132px}
+.menu{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 6px;border:0;background:none;color:var(--ink);font:400 15px Jost,sans-serif;cursor:pointer}
+.menu i{display:grid;gap:5px;width:24px}
+.menu i::before,.menu i::after{content:"";height:1px;background:var(--hi)}
+.menu i::after{width:16px;justify-self:end}
+.menu:hover{color:var(--hi)}
+.sn a{display:inline-flex;align-items:center;gap:8px}
+.sn a b{width:9px;height:9px;border-radius:50%;box-shadow:0 0 0 1px rgba(247,199,162,.5)}
+.sn a.on{color:var(--ink)}
+.sn a.on b{box-shadow:0 0 0 2px var(--hi)}
+.only-m{display:none}
+@media(max-width:760px){
+.hv-a ul li:not(.k){display:none}
+.hv-b .l,.hv-b .r>li:not(.only-m){display:none}
+.hv-b .r .menu{display:inline-flex}
+.hv-c .tlink,.hv-d .sn,.hv-d .btn{display:none}
+.only-m{display:inline-flex}
+:root[data-head=b] .hv-b{grid-template-columns:44px minmax(0,1fr) 44px}
+}
+.overlay{position:fixed;inset:0;z-index:40;display:grid;grid-template-rows:auto 1fr auto;padding:14px max(5vw,16px) 32px;background:var(--stars),linear-gradient(180deg,#0d2244,#081a3a 50%,#000);overflow-y:auto}
+.overlay[hidden]{display:none}
+.overlay .top{display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.overlay ol{list-style:none;margin:0;padding:clamp(24px,6vh,64px) 0;align-self:center;display:grid;gap:4px;max-width:900px;width:100%;margin-inline:auto}
+.overlay ol a{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.overlay ol a b{font-weight:300;color:var(--hi);font-size:16px}
+.overlay ol a span{font-size:clamp(30px,5vw,54px);font-weight:300;line-height:1.1}
+.overlay ol a small{color:var(--mute);font-size:16px;text-align:right}
+.overlay ol a:hover span{color:var(--hi)}
+.overlay .foot{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.hp{position:fixed;z-index:30;left:16px;bottom:16px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.hp>button,.hp>div{background:rgba(8,12,24,.9);backdrop-filter:blur(12px);box-shadow:0 0 0 1px rgba(255,255,255,.14),0 16px 40px -16px rgba(0,0,0,.6);color:#fff}
+.hp>button{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px 0 8px;border:0;border-radius:999px;font:400 15px Jost,sans-serif;cursor:pointer}
+.hp b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:linear-gradient(180deg,var(--hi),var(--cu));color:#2a160b;font-weight:500;font-size:13px;flex:none}
+.hp>div{display:grid;gap:2px;padding:8px;border-radius:16px;min-width:230px}
+.hp>div[hidden]{display:none}
+.hp>div button{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px 0 8px;border:0;border-radius:10px;background:none;color:#fff;font:400 15px Jost,sans-serif;text-align:left;cursor:pointer}
+.hp>div button:hover{background:rgba(255,255,255,.1)}
+.hp>div button[aria-pressed=false] b{background:transparent;color:var(--hi);box-shadow:inset 0 0 0 1px rgba(247,199,162,.6)}
 
 /* cinematic opening */
 .hero{position:relative;height:min(100svh,56.25vw);min-height:300px;background:#050302;overflow:hidden;scroll-snap-align:start}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.fctl{position:absolute;z-index:1;right:max(5vw,16px);bottom:20px;display:flex;gap:8px}
-.fctl button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(247,199,162,.55);background:rgba(10,6,4,.55);color:var(--ink);font:400 15px Jost,sans-serif;cursor:pointer;backdrop-filter:blur(6px)}
-.fctl button:hover{border-color:var(--hi);color:var(--hi)}
 .credits{background:linear-gradient(180deg,#050302 0%,#05060a 25%,#070c18 50%,#0a1630 75%,#0d2244 100%);padding:clamp(36px,5vw,72px) max(5vw,16px) clamp(56px,7vw,104px)}
 .credits .over{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 64px;align-items:end}
 .credits h1{font-size:clamp(36px,5vw,68px)}
@@ -135,21 +176,50 @@ footer a{color:var(--mute);text-decoration:none}
 footer a:hover{color:var(--hi)}
 
 @media(max-width:860px){.split,.dgrid,.cgrid,.credits .over{grid-template-columns:minmax(0,1fr)}.split{text-align:center}.split .word,.split .desc{margin-inline:auto}}
-@media(max-width:600px){main{padding-top:68px;background:#050302}.nav{background:rgba(5,3,2,.92)}.fctl{right:8px;bottom:8px}.fctl button{min-height:40px;padding:0 12px;font-size:14px}.keys{grid-template-columns:minmax(0,1fr)}.strip figure{flex-basis:88%}.pin{width:24px;height:24px;font-size:12px}}
+@media(max-width:600px){main{padding-top:68px;background:#050302}.nav{background:rgba(5,3,2,.92)}.keys{grid-template-columns:minmax(0,1fr)}.strip figure{flex-basis:88%}.pin{width:24px;height:24px;font-size:12px}}
 @media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.nav{transition:none}.s1::after{animation:none}}
 </style>
 </head>
 <body>
 <header class="nav" id="nav">
-  <a class="brand" href="#top"><img class="em copper" src="img/emblem.webp" alt=""><img class="wm copper" src="img/wordmark.webp" alt="CAELUM"></a>
-  <ul><li><a href="#astrum">Series</a></li><li><a href="#detail">Astrum</a></li><li><a href="#detail">Specifications</a></li><li class="k"><a class="btn" href="#kontak">Request info</a></li></ul>
+  <div class="hv hv-a">
+    <a class="brand" href="#top"><img class="em copper" src="img/emblem.webp" alt=""><img class="wm copper" src="img/wordmark.webp" alt="CAELUM"></a>
+    <ul class="push"><li><a href="#astrum">Series</a></li><li><a href="#detail">Astrum</a></li><li><a href="#detail">Specifications</a></li><li class="k"><a class="btn" href="#kontak">Request info</a></li></ul>
+  </div>
+  <div class="hv hv-b">
+    <ul class="l"><li><a href="#astrum">Series</a></li><li><a href="#detail">Astrum</a></li></ul>
+    <span class="only-m"></span>
+    <a class="brand stack" href="#top"><img class="em copper" src="img/emblem.webp" alt=""><img class="wm copper" src="img/wordmark.webp" alt="CAELUM"></a>
+    <ul class="r"><li><a href="#detail">Specifications</a></li><li><a class="btn" href="#kontak">Request info</a></li><li class="only-m"><button class="menu" type="button" data-open aria-controls="overlay" aria-expanded="false"><i></i>Menu</button></li></ul>
+  </div>
+  <div class="hv hv-c">
+    <a class="brand" href="#top"><img class="em copper" src="img/emblem.webp" alt=""><img class="wm copper" src="img/wordmark.webp" alt="CAELUM"></a>
+    <a class="tlink push" href="#kontak">Request info</a>
+    <button class="menu only-c" type="button" data-open aria-controls="overlay" aria-expanded="false"><i></i>Menu</button>
+  </div>
+  <div class="hv hv-d">
+    <a class="brand" href="#top"><img class="em copper" src="img/emblem.webp" alt=""><img class="wm copper" src="img/wordmark.webp" alt="CAELUM"></a>
+    <ul class="sn push"><li><a href="#astrum" data-id="astrum"><b style="background:#3a7cc4"></b>Astrum</a></li><li><a href="#aurora" data-id="aurora"><b style="background:#efb684"></b>Aurora</a></li><li><a href="#nox" data-id="nox"><b style="background:#123869"></b>Nox</a></li><li><a href="#umbra" data-id="umbra"><b style="background:#000"></b>Umbra</a></li></ul>
+    <a class="btn" href="#kontak">Request info</a>
+    <span class="only-m push"><button class="menu" type="button" data-open aria-controls="overlay" aria-expanded="false"><i></i>Menu</button></span>
+  </div>
 </header>
+
+<div class="overlay" id="overlay" hidden role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="top"><a class="brand" href="#top" data-close><img class="em copper" src="img/emblem.webp" alt=""><img class="wm copper" src="img/wordmark.webp" alt="CAELUM"></a><button class="menu" type="button" id="closemenu">Close</button></div>
+  <ol id="olist"></ol>
+  <div class="foot"><a class="btn" href="#detail" data-close>Astrum details</a><a class="btn solid" href="#kontak" data-close>Request info</a></div>
+</div>
+
+<div class="hp" id="hp">
+  <div id="hplist" hidden role="group" aria-label="Choose a header style"></div>
+  <button type="button" id="hpbtn" aria-expanded="false" aria-controls="hplist"><b id="hpcur">A</b>Header</button>
+</div>
 
 <main id="top">
 <section class="hero">
   <video id="film" src="media/caelum-opening.mp4" poster="media/caelum-opening-poster.webp" muted playsinline loop preload="metadata" aria-label="CAELUM opening film: Astrum, Aurora, Nox, Umbra, then the CAELUM logo"></video>
-  <div class="fctl"><button id="play" type="button">Play</button><button id="snd" type="button">Sound on</button></div>
 </section>
 <section class="credits">
   <div class="over">
@@ -257,8 +327,32 @@ document.getElementById('prev').addEventListener('click',()=>step(-1));
 document.getElementById('next').addEventListener('click',()=>step(1));
 strip.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}if(e.key==='ArrowRight'){e.preventDefault();step(1)}});
 
-C.film('film','play','snd');
+C.film('film');
 C.form('form','ok','f');
+
+const heads=[['a','Classic: logo left, links right'],['b','Centered logo'],['c','Minimal: logo and menu'],['d','Series navigation']];
+const hplist=document.getElementById('hplist'),hpbtn=document.getElementById('hpbtn'),hpcur=document.getElementById('hpcur');
+hplist.innerHTML=heads.map(h=>`<button type="button" data-h="${h[0]}" aria-pressed="false"><b>${h[0].toUpperCase()}</b>${h[1]}</button>`).join('');
+const setHead=h=>{root.dataset.head=h;hpcur.textContent=h.toUpperCase();hplist.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.h===h));try{localStorage.setItem('caelum-head',h)}catch(e){}};
+let hs='a';try{hs=localStorage.getItem('caelum-head')||'a'}catch(e){}
+setHead(heads.some(h=>h[0]===hs)?hs:'a');
+const openHp=o=>{hplist.hidden=!o;hpbtn.setAttribute('aria-expanded',o)};
+hpbtn.addEventListener('click',e=>{e.stopPropagation();openHp(hplist.hidden)});
+hplist.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setHead(b.dataset.h)});
+document.addEventListener('click',e=>{if(!e.target.closest('.hp'))openHp(false)});
+
+const overlay=document.getElementById('overlay');
+document.getElementById('olist').innerHTML=T.map(t=>`<li><a href="#${t.k}" data-close><b>${t.n}</b><span>${t.name}</span><small>${t.mean}</small></a></li>`).join('');
+let opener=null;
+const openMenu=(o,btn)=>{overlay.hidden=!o;document.querySelectorAll('[data-open]').forEach(b=>b.setAttribute('aria-expanded',o));document.body.style.overflow=o?'hidden':'';if(o){opener=btn;document.getElementById('closemenu').focus()}else if(opener)opener.focus()};
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openMenu(true,b)));
+document.getElementById('closemenu').addEventListener('click',()=>openMenu(false));
+overlay.addEventListener('click',e=>{if(e.target.closest('[data-close]'))openMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!overlay.hidden)openMenu(false);openHp(false)}});
+
+const sn=[...document.querySelectorAll('.sn a')];
+const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)sn.forEach(a=>a.classList.toggle('on',a.dataset.id===e.target.id))}),{threshold:.5});
+T.forEach(t=>sio.observe(document.getElementById(t.k)));
 const nav=document.getElementById('nav');
 const onScroll=()=>nav.classList.toggle('solid',scrollY>40);
 addEventListener('scroll',onScroll,{passive:true});onScroll();
