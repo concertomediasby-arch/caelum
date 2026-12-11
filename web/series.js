@@ -50,11 +50,6 @@
         <p class="note" id="note"></p>
       </div>
     </div>
-    <div class="gal" id="gallery">
-      <h3>Astrum from every side</h3>
-      <div class="ctrl"><button class="btn" id="prev" type="button" aria-label="Previous photo">‹</button><button class="btn" id="next" type="button" aria-label="Next photo">›</button></div>
-    </div>
-    <div class="strip" id="strip" tabindex="0" aria-label="Astrum photo gallery"></div>
   </div>
 </section>` : `
 <section class="detail soon" id="detail">
@@ -70,6 +65,41 @@
   </div>
 </section>`;
 
+  // Film and photos, from media.js (written by tools/add_media.py).
+  const M = (window.CAELUM_MEDIA || {})[k] || {films: [], photos: []};
+  const films = M.films || [], photos = M.photos || [];
+  const esc = x => String(x || '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const mins = s => s ? `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}` : '';
+  const filmHtml = films.length ? `
+    <div class="film" id="sfilm">
+      <video id="sfv" src="${films[0].src}" poster="${films[0].poster}" preload="none" playsinline></video>
+      <button class="play" id="sfplay" type="button"><span aria-hidden="true"></span>Play the ${t.name} film</button>
+    </div>
+    <p class="fcap" id="sfcap">${esc(films[0].c)}</p>
+    ${films.length > 1 ? `<ul class="reel" id="reel">${films.map((f, n) => `<li><button type="button" data-n="${n}"${n ? '' : ' aria-current="true"'}><img src="${f.poster}" alt="" loading="lazy"><span>${esc(f.c) || `Film ${n + 1}`}<small>${mins(f.s)}</small></span></button></li>`).join('')}</ul>` : ''}` : `
+    <div class="film empty s${i + 1}">
+      <div><img class="copper" src="img/word-${k}.webp" alt=""><p>The ${t.name} film is in production.</p></div>
+    </div>`;
+  const photoHtml = photos.length ? `
+    <div class="strip" id="strip" tabindex="0" aria-label="${t.name} photos">${photos.map((p, n) => `<figure class="${p.scene ? 'scene' : ''}"><button type="button" data-n="${n}" aria-label="Open photo ${n + 1} of ${photos.length}"><img src="${p.src}" alt="${esc(p.c) || `${t.name} photo ${n + 1}`}" loading="lazy"></button>${p.c ? `<figcaption>${esc(p.c)}</figcaption>` : ''}</figure>`).join('')}</div>` : `
+    <div class="strip">${[1, 2, 3].map(() => `<figure class="empty"><div><img src="img/emblem.webp" alt=""><span>Photo coming soon</span></div></figure>`).join('')}</div>`;
+  const media = `
+<section class="media" id="media"><div class="wrap">
+  <span class="tag">Film and photos</span>
+  <h2>${t.name} on film</h2>
+  ${filmHtml}
+  <div class="gal">
+    <h3>${t.name} from every side${photos.length ? ` <small>${photos.length} photo${photos.length > 1 ? 's' : ''}</small>` : ''}</h3>
+    ${photos.length > 1 ? `<div class="ctrl"><button class="btn" id="prev" type="button" aria-label="Previous photo">‹</button><button class="btn" id="next" type="button" aria-label="Next photo">›</button></div>` : ''}
+  </div>
+  ${photoHtml}
+</div></section>
+<dialog class="lb" id="lb" aria-label="${t.name} photo viewer">
+  <button class="btn x" id="lbx" type="button">Close</button>
+  <figure><img id="lbimg" alt=""><figcaption><span id="lbcap"></span><small id="lbn"></small></figcaption></figure>
+  <button class="btn lbnav prev" id="lbp" type="button" aria-label="Previous photo">‹</button><button class="btn lbnav nextp" id="lbnx" type="button" aria-label="Next photo">›</button>
+</dialog>`;
+
   const line = `
 <section class="line" id="line"><div class="wrap">
   <span class="tag">The CAELUM line</span>
@@ -79,7 +109,7 @@
   ${next ? `<a class="btn" href="${next.k}.html">Up to ${next.name} →</a>` : `<a class="btn" href="${T[0].k}.html">Back to ${T[0].name}, the first series</a>`}
 </div></section>`;
 
-  document.getElementById('series').innerHTML = hero + storyHtml + detail + line;
+  document.getElementById('series').innerHTML = hero + storyHtml + detail + media + line;
   document.title = `CAELUM ${t.name}: ${t.mean}`;
 
   if (k === 'astrum') {
@@ -100,16 +130,54 @@
     document.getElementById('figs').innerHTML = C.figs.map(f => `<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
     document.getElementById('spec').innerHTML = C.spec.map(r => `<tr><th scope="row">${r[0]}</th><td>${r[1]}</td></tr>`).join('');
     document.getElementById('note').textContent = C.specNote;
-    const strip = document.getElementById('strip');
-    strip.innerHTML = C.shots.map(s => `<figure><img src="img/astrum-${s.f}.webp" alt="${s.c}" loading="lazy"><figcaption>${s.c}</figcaption></figure>`).join('');
-    const step = d => { const f = strip.querySelector('figure'); strip.scrollBy({left: d * (f.getBoundingClientRect().width + 16), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'}); };
-    document.getElementById('prev').addEventListener('click', () => step(-1));
-    document.getElementById('next').addEventListener('click', () => step(1));
+  }
+
+  const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  // film: poster with a play button; plays with sound and native controls
+  const fv = document.getElementById('sfv');
+  if (fv) {
+    const box = document.getElementById('sfilm'), play = document.getElementById('sfplay');
+    play.addEventListener('click', () => { box.classList.add('on'); fv.controls = true; fv.play(); });
+    const reel = document.getElementById('reel');
+    if (reel) reel.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      const f = films[+b.dataset.n];
+      fv.pause(); fv.src = f.src; fv.poster = f.poster;
+      document.getElementById('sfcap').textContent = f.c || '';
+      reel.querySelectorAll('button').forEach(x => x.toggleAttribute('aria-current', x === b));
+      box.classList.add('on'); fv.controls = true; fv.play();
+      box.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'center'});
+    });
+  }
+  // photos: a sliding strip; each photo opens the full-screen viewer
+  const strip = document.getElementById('strip');
+  if (strip && photos.length) {
+    const step = d => { const f = strip.querySelector('figure'); strip.scrollBy({left: d * (f.getBoundingClientRect().width + 16), behavior: reduce ? 'auto' : 'smooth'}); };
+    const pb = document.getElementById('prev'), nb = document.getElementById('next');
+    if (pb) { pb.addEventListener('click', () => step(-1)); nb.addEventListener('click', () => step(1)); }
     strip.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } });
+    const lb = document.getElementById('lb'), img = document.getElementById('lbimg');
+    let cur = 0;
+    const show = n => {
+      cur = (n + photos.length) % photos.length;
+      const p = photos[cur];
+      img.src = p.src; img.alt = p.c || `${t.name} photo ${cur + 1}`;
+      lb.classList.toggle('scene', !!p.scene);
+      document.getElementById('lbcap').textContent = p.c || '';
+      document.getElementById('lbn').textContent = `${cur + 1} / ${photos.length}`;
+    };
+    strip.addEventListener('click', e => { const b = e.target.closest('button[data-n]'); if (!b) return; show(+b.dataset.n); lb.showModal(); });
+    document.getElementById('lbx').addEventListener('click', () => lb.close());
+    document.getElementById('lbp').addEventListener('click', () => show(cur - 1));
+    document.getElementById('lbnx').addEventListener('click', () => show(cur + 1));
+    lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+    lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
+    const one = photos.length < 2;
+    document.getElementById('lbp').hidden = one; document.getElementById('lbnx').hidden = one;
   }
 
   C.site({here: k, labels: {
     hero: `${t.name} <small>· ${t.mean}</small>`, story: 'The name',
-    detail: k === 'astrum' ? 'Up close' : 'Details', line: 'The CAELUM line'
+    detail: k === 'astrum' ? 'Up close' : 'Details', media: 'Film and photos', line: 'The CAELUM line'
   }});
 })();
