@@ -43,7 +43,7 @@
 #sky::after{content:"";position:absolute;inset:0;background:var(--starimg);opacity:var(--night,0)}
 :root[data-skin=berubah] #sky{display:block}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:132px}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--page);color:var(--ink);font:300 17px/1.6 Jost,"Century Gothic",Futura,system-ui,sans-serif;overflow-x:clip;transition:background-color .4s,color .4s}
 img{max-width:100%;display:block}
 a{color:var(--acc)}
@@ -65,7 +65,7 @@ p{margin:0}
 .copper{filter:drop-shadow(0 2px 6px rgba(6,30,62,.35))}
 
 /* nav */
-.nav{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;align-items:center;gap:24px;padding:10px max(5vw,16px);background:var(--nav);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.12)}
+.nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:24px;padding:10px max(5vw,16px);background:var(--nav);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.12)}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
 .brand .em{width:26px}
 .brand .wm{width:150px}
@@ -166,10 +166,14 @@ footer a{color:var(--onm);text-decoration:none}
 footer a:hover{color:var(--hi)}
 
 /* skin picker */
-.skins{flex:1 0 100%;display:flex;align-items:center;justify-content:center;gap:6px;overflow-x:auto;margin:6px calc(-1*max(5vw,16px)) -10px;padding:6px max(5vw,16px);background:rgba(4,8,18,.55);border-top:1px solid rgba(255,255,255,.1);scrollbar-width:none}
-.skins span{flex:none;color:#cdd9ec;font-size:14px;padding:0 8px 0 12px}
-.skins button{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:transparent;color:#fff;font:400 15px Jost,sans-serif;cursor:pointer}
-.skins button i{width:16px;height:16px;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+.picker{position:fixed;z-index:20;right:16px;bottom:16px;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+#pickbtn,.skins{background:rgba(8,12,24,.88);backdrop-filter:blur(12px);box-shadow:0 0 0 1px rgba(255,255,255,.14),0 16px 40px -16px rgba(0,0,0,.6)}
+#pickbtn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px 0 12px;border:0;border-radius:999px;color:#fff;font:400 15px Jost,sans-serif;cursor:pointer}
+#pickbtn:hover{box-shadow:0 0 0 1px var(--hi),0 16px 40px -16px rgba(0,0,0,.6)}
+#pickbtn i,.skins button i{flex:none;width:18px;height:18px;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+.skins{display:grid;gap:2px;padding:8px;border-radius:16px;min-width:200px}
+.skins[hidden]{display:none}
+.skins button{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-radius:10px;border:0;background:transparent;color:#fff;font:400 15px Jost,sans-serif;text-align:left;cursor:pointer}
 .skins button:hover{background:rgba(255,255,255,.1)}
 .skins button[aria-pressed=true]{background:linear-gradient(180deg,var(--hi),var(--cu));color:#2a160b}
 
@@ -181,9 +185,8 @@ footer a:hover{color:var(--hi)}
 .tier img{max-width:320px}
 .keys{grid-template-columns:minmax(0,1fr)}
 .strip figure{flex-basis:88%}
-.skins{justify-content:flex-start}.skins span{display:none}
 }
-@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}.pin{width:24px;height:24px;font-size:12px}.fctl{left:8px;right:8px;bottom:8px;gap:6px}.fctl button{padding:0 12px;font-size:14px}.skins button{padding:0 11px}}
+@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}.pin{width:24px;height:24px;font-size:12px}.fctl{left:8px;right:8px;bottom:8px;gap:6px}.fctl button{padding:0 12px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body{transition:none}}
 </style>
 </head>
@@ -198,14 +201,6 @@ footer a:hover{color:var(--hi)}
     <li><a href="#spesifikasi">Spesifikasi</a></li>
     <li class="k"><a class="btn" href="#kontak">Minta info</a></li>
   </ul>
-  <div class="skins" role="group" aria-label="Pilih tampilan">
-  <span>Preview tampilan</span>
-  <button type="button" data-skin="siang" aria-pressed="false"><i style="background:linear-gradient(#1f66b4,#8cc6f0)"></i>Siang</button>
-  <button type="button" data-skin="malam" aria-pressed="false"><i style="background:linear-gradient(#02060f,#1d3a70)"></i>Malam</button>
-  <button type="button" data-skin="senja" aria-pressed="false"><i style="background:linear-gradient(#2a4c8a,#f2b27e)"></i>Senja</button>
-  <button type="button" data-skin="tembaga" aria-pressed="false"><i style="background:linear-gradient(#110b09,#d39775)"></i>Tembaga</button>
-  <button type="button" data-skin="berubah" aria-pressed="false"><i style="background:linear-gradient(#3f8ad6,#b0643a,#1c3468,#020306)"></i>Langit berubah</button>
-</div>
 </header>
 
 <main id="top">
@@ -313,6 +308,17 @@ footer a:hover{color:var(--hi)}
   </div>
 </footer>
 
+<div class="picker">
+  <div class="skins" id="skins" role="group" aria-label="Pilih tampilan" hidden>
+    <button type="button" data-skin="siang" aria-pressed="false"><i style="background:linear-gradient(#1f66b4,#8cc6f0)"></i>Siang</button>
+    <button type="button" data-skin="malam" aria-pressed="false"><i style="background:linear-gradient(#02060f,#1d3a70)"></i>Malam</button>
+    <button type="button" data-skin="senja" aria-pressed="false"><i style="background:linear-gradient(#2a4c8a,#f2b27e)"></i>Senja</button>
+    <button type="button" data-skin="tembaga" aria-pressed="false"><i style="background:linear-gradient(#110b09,#d39775)"></i>Tembaga</button>
+    <button type="button" data-skin="berubah" aria-pressed="false"><i style="background:linear-gradient(#3f8ad6,#b0643a,#1c3468,#020306)"></i>Langit berubah</button>
+  </div>
+  <button type="button" id="pickbtn" aria-expanded="false" aria-controls="skins"><i id="cur"></i>Tampilan</button>
+</div>
+
 
 <script>
 {
@@ -332,7 +338,12 @@ const paint=()=>{if(root.dataset.skin!=='berubah')return;
 let ticking=false;addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{ticking=false;paint()})}},{passive:true});
 addEventListener('resize',paint);
 const skinBtns=[...document.querySelectorAll('.skins button')];
-const setSkin=k=>{root.dataset.skin=k;skinBtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.skin===k));try{localStorage.setItem('caelum-skin',k)}catch(e){}paint()};
+const skins=document.getElementById('skins'),pickbtn=document.getElementById('pickbtn'),cur=document.getElementById('cur');
+const openPick=o=>{skins.hidden=!o;pickbtn.setAttribute('aria-expanded',o)};
+pickbtn.addEventListener('click',e=>{e.stopPropagation();openPick(skins.hidden)});
+document.addEventListener('click',e=>{if(!e.target.closest('.picker'))openPick(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!skins.hidden){openPick(false);pickbtn.focus()}});
+const setSkin=k=>{root.dataset.skin=k;skinBtns.forEach(b=>{b.setAttribute('aria-pressed',b.dataset.skin===k);if(b.dataset.skin===k)cur.style.background=b.querySelector('i').style.background});try{localStorage.setItem('caelum-skin',k)}catch(e){}paint()};
 skinBtns.forEach(b=>b.addEventListener('click',()=>setSkin(b.dataset.skin)));
 let saved='siang';try{saved=localStorage.getItem('caelum-skin')||'siang'}catch(e){}
 setSkin(skinBtns.some(b=>b.dataset.skin===saved)?saved:'siang');
