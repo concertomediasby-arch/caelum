@@ -24,12 +24,12 @@ function build(el, k, i, t) {
   const hero = k === 'astrum' ? `
 <section class="screen s${i + 1} shero" id="hero"><div class="in split">
   <div><span class="tag">${t.lvl}</span><img class="word copper" src="img/word-${k}.webp" alt="${t.name.toUpperCase()}"><h1 class="mean">${t.mean}</h1><p class="desc">${t.d}</p>
-  <div class="cta"><a class="btn solid" href="#detail">See the front panel</a><a class="btn ask" href="${C.ask(t.name)}" target="_blank" rel="noopener">Request info</a></div></div>
+  <div class="cta"><a class="btn solid" href="#detail">See the front panel</a><a class="btn ask" href="${C.ask(t.name)}" target="_blank" rel="noopener">Distribution inquiry</a></div></div>
   <div class="ph"><img src="img/astrum-front.webp" alt="CAELUM Astrum front panel"></div>
 </div><a class="next" href="#story">↓ The name</a></section>` : `
 <section class="screen s${i + 1} shero" id="hero"><div class="in">
   <span class="tag">${t.lvl}</span><img class="word copper" src="img/word-${k}.webp" alt="${t.name.toUpperCase()}"><h1 class="mean">${t.mean}</h1><p class="desc">${t.d}</p>
-  <div class="cta center"><a class="btn solid ask" href="${C.ask(t.name)}" target="_blank" rel="noopener">Register interest</a><a class="btn" href="#story">The name</a></div>
+  <div class="cta center"><a class="btn solid ask" href="${C.ask(t.name)}" target="_blank" rel="noopener">Distribution inquiry</a><a class="btn" href="#story">The name</a></div>
 </div><a class="next" href="#story">↓ The name</a></section>`;
 
   const storyHtml = `
@@ -60,7 +60,7 @@ function build(el, k, i, t) {
     <div>
       <h2>${t.name} details are coming soon</h2>
       <p>Photos, specifications and pricing for ${t.name} have not been published yet. Leave your details and we will tell you first when they are.</p>
-      <a class="btn solid ask" href="${C.ask(t.name)}" target="_blank" rel="noopener">Register interest</a>
+      <a class="btn solid ask" href="${C.ask(t.name)}" target="_blank" rel="noopener">Distribution inquiry</a>
     </div>
     <div>
       <table><tbody>${['Channels', 'Power output', 'Minimum impedance', 'Signal input', 'Dimensions', 'Finish'].map(r => `<tr><th scope="row">${r}</th><td>To be announced</td></tr>`).join('')}</tbody></table>
