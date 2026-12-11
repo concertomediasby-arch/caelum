@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CAELUM amplifier</title>
-<meta name="claude:search" content="Website for CAELUM car amplifiers: it opens with a full-width brand film, then each series fills one full screen, Astrum, Aurora, Nox and Umbra, with a sky that darkens as you scroll, from stars and sunrise to night and a near-black core shadow. It also has transparent, relit product photos: an annotated Astrum front panel, gallery, specifications and an info request form. Sky blue to black with embossed copper lettering.">
+<meta name="claude:search" content="Website for CAELUM car amplifiers: it opens with a full-width brand film, then each series fills one full screen, Astrum, Aurora, Nox and Umbra, with a sky that darkens as you scroll, from stars and sunrise to night and a near-black core shadow. It also has transparent, relit product photos: an annotated Astrum front panel, gallery, specifications, an info request form and a contact section for WhatsApp, Instagram, email and showroom details. Sky blue to black with embossed copper lettering.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -160,6 +160,20 @@ input,select,textarea{font:400 16px Jost,sans-serif;color:#0b2a4a;background:#fb
 textarea{min-height:90px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--hi);outline-offset:0}
 .ok{color:var(--hi);font-size:15px;min-height:1.5em}
+.reach{background:linear-gradient(180deg,#0a1f45,#0c2550);padding:clamp(48px,7vw,96px) max(5vw,16px);border-top:1px solid var(--line)}
+.reach h2{font-size:clamp(30px,4vw,46px)}
+.reach,.contact,.detail{scroll-margin-top:28px}
+.reach .wrap>p{color:var(--mute);margin-top:14px;max-width:60ch}
+.reach .wrap>p a{color:var(--hi)}
+.rgrid{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.rgrid li{display:grid;align-content:start;gap:6px;padding:22px;border-radius:18px;background:var(--surf);border:1px solid var(--line)}
+.rgrid .ic{display:grid;place-items:center;width:44px;height:44px;margin-bottom:8px;border-radius:50%;color:var(--hi);background:rgba(247,199,162,.1);box-shadow:inset 0 0 0 1px rgba(247,199,162,.3)}
+.rgrid b{font-weight:400;font-size:18px;color:var(--ink)}
+.rgrid .val{color:var(--hi);font-size:15px}
+.rgrid small{color:var(--mute);font-size:14px;line-height:1.5}
+.reach .note{margin-top:18px}
+@media(max-width:960px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.rgrid{grid-template-columns:minmax(0,1fr)}}
 footer{padding:32px max(5vw,16px);background:#0a1f45;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between}
 footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
@@ -176,7 +190,7 @@ footer a:hover{color:var(--hi)}
 <header class="nav" id="nav">
   <div class="hv">
     <a class="brand" href="#top"><img class="em copper" src="img/emblem.webp" alt=""><img class="wm copper" src="img/wordmark.webp" alt="CAELUM"></a>
-    <nav class="topics" aria-label="Sections"><button type="button" id="serbtn" data-k="astrum aurora nox umbra" aria-expanded="false" aria-controls="sermenu">Series <span aria-hidden="true">▾</span></button><a href="#about" data-k="about">About</a><a href="#kontak" data-k="kontak">Contact</a></nav>
+    <nav class="topics" aria-label="Sections"><button type="button" id="serbtn" data-k="astrum aurora nox umbra" aria-expanded="false" aria-controls="sermenu">Series <span aria-hidden="true">▾</span></button><a href="#about" data-k="about">About</a><a href="#contact" data-k="contact">Contact</a></nav>
     <a class="btn solid ask" href="#kontak">Request info</a>
     <p class="cur off" id="cur" aria-live="polite"></p>
     <button class="menu" type="button" data-open aria-controls="overlay" aria-expanded="false"><i></i><span>Menu</span></button>
@@ -187,7 +201,7 @@ footer a:hover{color:var(--hi)}
 <div class="overlay" id="overlay" hidden role="dialog" aria-modal="true" aria-label="Menu">
   <div class="top"><a class="brand" href="#top" data-close><img class="em copper" src="img/emblem.webp" alt=""><img class="wm copper" src="img/wordmark.webp" alt="CAELUM"></a><button class="menu" type="button" id="closemenu">Close</button></div>
   <ol id="olist"></ol>
-  <div class="foot"><a class="btn" href="#detail" data-close>Astrum details</a><a class="btn solid" href="#kontak" data-close>Request info</a></div>
+  <div class="foot"><a class="btn" href="#detail" data-close>Astrum details</a><a class="btn" href="#contact" data-close>Contact</a><a class="btn solid" href="#kontak" data-close>Request info</a></div>
 </div>
 
 
@@ -248,10 +262,24 @@ footer a:hover{color:var(--hi)}
   </div>
 </section>
 
+<section class="reach" id="contact">
+  <div class="wrap">
+    <h2>Contact CAELUM</h2>
+    <p>Talk to us directly, or find an installer near you. Prefer us to reach out? <a href="#kontak">Send a request</a>.</p>
+    <ul class="rgrid">
+      <li><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg></span><b>WhatsApp</b><span class="val">Number to be added</span><small>Chat with us about the right series for your car.</small></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></span><b>Instagram</b><span class="val">Account to be added</span><small>New installs, product photos and launches.</small></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg></span><b>Email</b><span class="val">Address to be added</span><small>For partnership and dealer enquiries.</small></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><b>Showroom and installers</b><span class="val">Locations to be added</span><small>Where to hear CAELUM and have it installed.</small></li>
+    </ul>
+    <p class="note">Preview: the official contact details are not set yet.</p>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
     <a class="brand" href="#top"><img class="em" src="img/emblem.webp" alt="" style="width:22px"><img src="img/wordmark.webp" alt="CAELUM" style="width:130px"></a>
-    <nav><a href="#astrum">Astrum</a><a href="#aurora">Aurora</a><a href="#nox">Nox</a><a href="#umbra">Umbra</a><a href="#kontak">Contact</a></nav>
+    <nav><a href="#astrum">Astrum</a><a href="#aurora">Aurora</a><a href="#nox">Nox</a><a href="#umbra">Umbra</a><a href="#kontak">Request info</a><a href="#contact">Contact</a></nav>
     <span>© 2026 CAELUM. Caelum: the sky, the heavens.</span>
   </div>
 </footer>
@@ -316,7 +344,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!overlay.hidden)
 // name of the section in view, shown in the header pill
 const cur=document.getElementById('cur');
 const labels=Object.fromEntries(T.map(t=>[t.k,`${t.name} <small>· ${t.mean}</small>`]));
-labels.detail='Astrum <small>· Up close</small>';labels.about='About';labels.kontak='Request info';
+labels.detail='Astrum <small>· Up close</small>';labels.about='About';labels.kontak='Request info';labels.contact='Contact';
 let shown='';
 // series panel opened from the Series button in the header
 const sermenu=document.getElementById('sermenu'),serbtn=document.getElementById('serbtn');
