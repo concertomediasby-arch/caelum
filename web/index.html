@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CAELUM amplifier</title>
-<meta name="claude:search" content="Website preview untuk merek amplifier mobil CAELUM, dengan empat seri dari Astrum hingga Umbra, masing-masing dinamai dari bagian langit: bintang, cahaya fajar, malam dan bayangan. Pengunjung melihat tangga seri, panel depan Astrum yang diberi keterangan, galeri foto, daftar fitur dan formulir minta info. Tampilan biru langit dengan huruf tembaga timbul, dari biru muda hingga biru tua, seperti katalog produk audio premium.">
+<meta name="claude:search" content="Website preview untuk merek amplifier mobil CAELUM, dibuka dengan video pembuka merek, dengan empat seri dari Astrum hingga Umbra, masing-masing dinamai dari bagian langit: bintang, cahaya fajar, malam dan bayangan. Pengunjung melihat tangga seri, panel depan Astrum yang diberi keterangan, galeri foto, daftar fitur dan formulir minta info. Tampilan biru langit dengan huruf tembaga timbul, dari biru muda hingga biru tua, seperti katalog produk audio premium.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -53,11 +53,15 @@ p{margin:0}
 
 /* hero */
 .hero{color:var(--on);background:radial-gradient(ellipse 60% 50% at 50% 28%,rgba(255,255,255,.16),transparent 70%),linear-gradient(180deg,#134a8c 0%,#1f66b4 55%,#2a78c8 100%)}
-.logo{position:relative;max-width:980px;margin:0 auto;overflow:hidden}
-.logo img{width:100%;aspect-ratio:1600/780}
-.logo::after{content:"";position:absolute;inset:-20% -40%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.12) 50%,transparent 58%);transform:translateX(-60%);animation:sweep 9s ease-in-out 1.2s infinite;pointer-events:none}
-@keyframes sweep{0%{transform:translateX(-60%)}45%,100%{transform:translateX(60%)}}
-@media(prefers-reduced-motion:reduce){.logo::after{animation:none;display:none}html{scroll-behavior:auto}}
+.film{position:relative;max-width:1100px;margin:0 auto;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#050302;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 40px 70px -36px rgba(3,18,40,.8)}
+.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.fctl{position:absolute;left:14px;right:14px;bottom:14px;display:flex;align-items:center;gap:10px}
+.fctl button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(247,199,162,.55);background:rgba(10,6,4,.55);color:var(--on);font:400 15px Jost,sans-serif;cursor:pointer;backdrop-filter:blur(6px)}
+.fctl button:hover{border-color:var(--hi);color:var(--hi)}
+.bar{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cu),var(--hi))}
+@media(max-width:520px){.fctl{left:8px;right:8px;bottom:8px;gap:6px}.fctl button{padding:0 12px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .lead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end;margin-top:clamp(16px,3vw,40px)}
 .lead h1{font-size:clamp(34px,4.6vw,56px)}
 .lead p{color:var(--on);margin-bottom:24px;max-width:56ch}
@@ -164,7 +168,10 @@ footer a:hover{color:var(--hi)}
 <main id="top">
 <section class="hero band onsky" style="padding-top:clamp(16px,3vw,40px);padding-bottom:clamp(40px,5vw,72px)">
   <div class="wrap">
-    <div class="logo"><img class="copper" src="img/logo.webp" alt="Logo CAELUM: emblem berlian tembaga di atas garis tipis dan tulisan CAELUM"></div>
+    <div class="film">
+      <video id="film" src="media/caelum-opening.mp4" poster="media/caelum-opening-poster.webp" muted playsinline loop preload="metadata" aria-label="Video pembuka CAELUM: Astrum, Aurora, Nox, Umbra, lalu logo CAELUM"></video>
+      <div class="fctl"><button id="play" type="button">Putar</button><button id="snd" type="button">Nyalakan suara</button><span class="bar" aria-hidden="true"><i id="prog"></i></span></div>
+    </div>
     <div class="lead">
       <h1>CAELUM, langit dalam empat seri amplifier</h1>
       <div>
@@ -318,6 +325,15 @@ const spec=[
   ['Pemasangan','Braket kaki berlubang di keempat sudut']
 ];
 document.getElementById('spec').innerHTML=spec.map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]}</td></tr>`).join('');
+
+const film=document.getElementById('film'),play=document.getElementById('play'),snd=document.getElementById('snd'),prog=document.getElementById('prog');
+const sync=()=>{play.textContent=film.paused?'Putar':'Jeda';snd.textContent=film.muted?'Nyalakan suara':'Matikan suara'};
+play.addEventListener('click',()=>{film.paused?film.play().catch(()=>{}):film.pause()});
+snd.addEventListener('click',()=>{if(film.muted){film.muted=false;film.currentTime=0;film.play().catch(()=>{})}else film.muted=true;sync()});
+['play','pause','volumechange'].forEach(ev=>film.addEventListener(ev,sync));
+film.addEventListener('timeupdate',()=>{prog.style.width=(film.duration?film.currentTime/film.duration*100:0)+'%'});
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)film.play().catch(()=>{});
+sync();
 
 const form=document.getElementById('form'),ok=document.getElementById('ok');
 form.addEventListener('submit',e=>{
