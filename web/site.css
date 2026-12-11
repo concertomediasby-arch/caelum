@@ -253,3 +253,23 @@ body{animation:page-in .7s cubic-bezier(.4,0,.2,1) both}
 .lb .lbnav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;padding:0;font-size:22px;background:rgba(3,10,28,.6)}
 .lb .prev{left:16px}.lb .nextp{right:16px}
 @media(max-width:600px){.lb figure{width:92vw}.film{border-radius:12px}.film .play span{width:64px;height:64px;background-size:26px}.lb .lbnav{top:auto;bottom:16px;transform:none}}
+
+/* in-site history: back button, view swap, form step 2, iPhone edge swipe, home-screen app */
+.back{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;margin-left:-12px;padding:0 14px 0 10px;border:0;border-radius:999px;background:rgba(247,199,162,.12);color:var(--ink);font:400 15px Jost,system-ui,sans-serif;cursor:pointer}
+.back span{font-size:22px;line-height:1;margin-top:-3px;color:var(--hi)}
+.back:hover,.back:focus-visible{background:rgba(247,199,162,.22)}
+.back[hidden]{display:none}
+.view.enter{animation:page-in .45s cubic-bezier(.4,0,.2,1) both}
+.overlay .x span{font-size:13px;margin-left:2px}
+.sent{display:grid;align-content:start;gap:10px;padding:28px;border-radius:22px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line);outline:none}
+.sent[hidden]{display:none}
+.sent h3{font-size:clamp(26px,3vw,36px);margin:0}
+.sent p{color:var(--mute);margin:0 0 8px}
+.swipe-hint{position:fixed;left:-44px;top:50%;z-index:60;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(8,22,46,.85);box-shadow:0 0 0 1px var(--hi);color:var(--hi);font-size:26px;opacity:0;transform:translate(0,-50%);pointer-events:none}
+.swipe-hint span{margin-top:-3px}
+.nav{padding-top:calc(16px + env(safe-area-inset-top))}
+.overlay{padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+.lb .x{top:calc(16px + env(safe-area-inset-top))}
+@media(max-width:600px){.back{min-height:34px;padding:0 10px 0 8px;margin-left:-14px;font-size:14px}.hv{gap:12px}}
+@media(max-width:380px){.back{font-size:0;gap:0;padding:0 10px}.back span{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.view.enter{animation:none}}

@@ -1,11 +1,12 @@
-// Shared chrome for every CAELUM page: star field, the pill header with its
-// series panel, the full-screen menu, the footer, the contact constellation,
-// the request form and the "section in view" label in the header.
-// Needs shared.js (window.CAELUM) loaded first.
+// Shared chrome for the CAELUM site, built once per load: star field, the pill
+// header with its series panel and back button, the full-screen menu, the
+// request form, the contact constellation and the footer. Views (home and the
+// four series) are swapped inside #app by router.js; C.chrome.setView() tells
+// the chrome which view is showing. Needs shared.js (window.CAELUM) first.
 (() => {
   const C = window.CAELUM, root = document.documentElement;
   const T = C.tiers;
-  const page = k => `${k}.html`;
+  const reduce = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
 
   // Contact details: sample data until the real ones arrive.
   C.contact = {wa: '+62 812 0000 0000', hours: 'Mon to Sat, 09.00 to 18.00 WIB', ig: '@caelum.sample', em: 'hello@caelum.example', addr: 'Jl. Langit Biru No. 1, Jakarta'};
@@ -29,102 +30,152 @@
     root.style.setProperty('--stars', `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'>${st}</svg>`)}")`);
   }
 
-  // opts.here: 'index' or a series key. opts.labels: {sectionId: header label}.
-  C.site = (opts = {}) => {
-    const here = opts.here || 'index', onIndex = here === 'index';
-    const home = onIndex ? '#top' : 'index.html';
-    const brand = `<a class="brand" href="${home}"><img class="em copper" src="img/emblem.webp" alt=""><img class="wm copper" src="img/wordmark.webp" alt="CAELUM"></a>`;
-    stars();
+  const brand = () => `<a class="brand" href="index.html"><img class="em copper" src="img/emblem.webp" alt=""><img class="wm copper" src="img/wordmark.webp" alt="CAELUM home"></a>`;
 
-    document.body.insertAdjacentHTML('afterbegin', `
+  C.chrome = {
+    build() {
+      stars();
+      const app = document.getElementById('app');
+      app.insertAdjacentHTML('beforebegin', `
 <header class="nav" id="nav">
   <div class="hv">
-    ${brand}
-    <nav class="topics" aria-label="Sections"><button type="button" id="serbtn" aria-expanded="false" aria-controls="sermenu">Series <span aria-hidden="true">▾</span></button><a href="${onIndex ? '#about' : 'index.html#about'}" data-k="about">About</a><a href="#contact" data-k="contact">Contact</a></nav>
+    <button class="back" type="button" id="backbtn" hidden><span aria-hidden="true">‹</span> Back</button>
+    ${brand()}
+    <nav class="topics" aria-label="Sections"><button type="button" id="serbtn" aria-expanded="false" aria-controls="sermenu">Series <span aria-hidden="true">▾</span></button><a href="index.html#about" data-k="about">About</a><a href="#contact" data-k="contact">Contact</a></nav>
     <a class="btn solid ask" href="#kontak">Request info</a>
     <p class="cur off" id="cur" aria-live="polite"></p>
-    <button class="menu" type="button" data-open aria-controls="overlay" aria-expanded="false"><i></i><span>Menu</span></button>
+    <button class="menu" type="button" id="menubtn" aria-controls="overlay" aria-expanded="false"><i></i><span>Menu</span></button>
   </div>
-  <div class="sermenu" id="sermenu" hidden>${T.map(t => `<a href="${page(t.k)}"${t.k === here ? ' class="on" aria-current="page"' : ''}><img class="copper" src="img/word-${t.k}.webp" alt="${t.name.toUpperCase()}"><small>${t.mean}</small></a>`).join('')}</div>
+  <div class="sermenu" id="sermenu" hidden>${T.map(t => `<a href="${t.k}.html" data-v="${t.k}"><img class="copper" src="img/word-${t.k}.webp" alt="${t.name.toUpperCase()}"><small>${t.mean}</small></a>`).join('')}</div>
 </header>
 <div class="overlay" id="overlay" hidden role="dialog" aria-modal="true" aria-label="Menu">
-  <div class="top">${brand.replace('class="brand"', 'class="brand" data-close')}<button class="menu" type="button" id="closemenu">Close</button></div>
-  <ol id="olist">${T.map(t => `<li><a href="${page(t.k)}"${t.k === here ? ' aria-current="page"' : ''} data-close><b>${t.n}</b><span>${t.name}</span><small>${t.mean}</small></a></li>`).join('')}</ol>
-  <div class="foot"><a class="btn" href="${home}" data-close>Home</a><a class="btn" href="#contact" data-close>Contact</a><a class="btn solid" href="#kontak" data-close>Request info</a></div>
+  <div class="top">${brand()}<button class="menu x" type="button" id="closemenu">Close <span aria-hidden="true">✕</span></button></div>
+  <ol id="olist">${T.map(t => `<li><a href="${t.k}.html" data-v="${t.k}"><b>${t.n}</b><span>${t.name}</span><small>${t.mean}</small></a></li>`).join('')}</ol>
+  <div class="foot"><a class="btn" href="index.html">Home</a><a class="btn" href="#contact">Contact</a><a class="btn solid" href="#kontak">Request info</a></div>
 </div>`);
-
-    const foot = document.getElementById('site-foot');
-    if (foot) foot.outerHTML = `<footer>
+      app.insertAdjacentHTML('afterend', `
+<section class="contact" id="kontak">
+  <div class="wrap cgrid">
+    <div>
+      <img class="em copper" src="img/emblem.webp" alt="">
+      <h2>Which series is right for you?</h2>
+      <p>Leave your name and city. We will help you choose from Astrum to Umbra and point you to your nearest installer.</p>
+    </div>
+    <div class="steps">
+      <form id="form" novalidate>
+        <label>Name<input id="f-nama" autocomplete="name"></label>
+        <label>City<input id="f-kota" autocomplete="address-level2"></label>
+        <label>WhatsApp number<input id="f-wa" inputmode="tel" autocomplete="tel"></label>
+        <label>Series of interest<select id="f-seri">${T.map(t => `<option>${t.name}</option>`).join('')}<option>Not sure yet</option></select></label>
+        <label class="w">Your car and current audio system<textarea id="f-pesan" placeholder="For example: Toyota Fortuner 2022, stock head unit, looking to upgrade the front speakers"></textarea></label>
+        <button class="btn solid" type="submit">Send request</button>
+        <p class="ok" id="ok" role="status"></p>
+      </form>
+      <div class="sent" id="sent" hidden tabindex="-1">
+        <span class="tag">Step 2 of 2</span>
+        <h3 id="sent-h">Thank you</h3>
+        <p id="sent-p"></p>
+        <div class="cta"><button class="btn" type="button" id="sent-back"><span aria-hidden="true">‹</span> Back to the form</button><a class="btn solid" href="#contact">Contact us directly</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="reach" id="contact"><div class="wrap"><div id="constellation"></div></div></section>
+<footer>
   <div class="wrap">
-    <a class="brand" href="${home}"><img class="em" src="img/emblem.webp" alt="" style="width:22px"><img src="img/wordmark.webp" alt="CAELUM" style="width:130px"></a>
-    <nav>${T.map(t => `<a href="${page(t.k)}">${t.name}</a>`).join('')}<a href="#kontak">Request info</a><a href="#contact">Contact</a></nav>
+    <a class="brand" href="index.html"><img class="em" src="img/emblem.webp" alt="" style="width:22px"><img src="img/wordmark.webp" alt="CAELUM home" style="width:130px"></a>
+    <nav>${T.map(t => `<a href="${t.k}.html">${t.name}</a>`).join('')}<a href="#kontak">Request info</a><a href="#contact">Contact</a></nav>
     <span>© 2026 CAELUM. Caelum: the sky, the heavens.</span>
   </div>
-</footer>`;
+</footer>`);
 
-    // full-screen menu
-    const overlay = document.getElementById('overlay');
-    let opener = null;
-    const openMenu = (o, btn) => {
-      overlay.hidden = !o;
-      document.querySelectorAll('[data-open]').forEach(b => b.setAttribute('aria-expanded', o));
-      document.body.style.overflow = o ? 'hidden' : '';
-      if (o) { opener = btn; document.getElementById('closemenu').focus(); } else if (opener) opener.focus();
-    };
-    document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => openMenu(true, b)));
-    document.getElementById('closemenu').addEventListener('click', () => openMenu(false));
-    overlay.addEventListener('click', e => { if (e.target.closest('[data-close]')) openMenu(false); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !overlay.hidden) openMenu(false); });
-
-    // series panel under the header
-    const sermenu = document.getElementById('sermenu'), serbtn = document.getElementById('serbtn');
-    const openSer = o => { sermenu.hidden = !o; serbtn.setAttribute('aria-expanded', o); };
-    serbtn.addEventListener('click', e => { e.stopPropagation(); openSer(sermenu.hidden); });
-    sermenu.addEventListener('click', e => { if (e.target.closest('a')) openSer(false); });
-    document.addEventListener('click', e => { if (!e.target.closest('#sermenu,#serbtn')) openSer(false); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !sermenu.hidden) { openSer(false); serbtn.focus(); } });
-    if (!onIndex) serbtn.classList.add('on');
-
-    // label of the section in view, and the lit header link
-    const labels = Object.assign({kontak: 'Request info', contact: 'Contact'}, opts.labels || {});
-    const cur = document.getElementById('cur');
-    const lit = [...document.querySelectorAll('.topics [data-k]')];
-    const seriesIds = onIndex ? T.map(t => t.k) : [];
-    let shown = null;
-    const show = k => {
-      if (k === shown) return;
-      shown = k;
-      lit.forEach(a => { const on = a.dataset.k === k; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
-      if (onIndex) {
-        serbtn.classList.toggle('on', seriesIds.includes(k));
-        sermenu.querySelectorAll('a').forEach((a, i) => a.classList.toggle('on', T[i].k === k));
-      }
-      cur.classList.add('off');
-      setTimeout(() => { if (shown !== k) return; cur.innerHTML = k && labels[k] ? labels[k] : ''; cur.classList.toggle('off', !(k && labels[k])); },
-        matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 220);
-    };
-    const vis = new Map();
-    const io = new IntersectionObserver(es => {
-      es.forEach(e => vis.set(e.target.id, e.intersectionRatio));
-      let best = '', r = .35;
-      vis.forEach((v, k) => { if (v > r) { r = v; best = k; } });
-      show(best);
-    }, {threshold: [0, .2, .35, .5, .65, .8, 1]});
-    Object.keys(labels).forEach(k => { const el = document.getElementById(k); if (el) io.observe(el); });
-    show('');
-
-    // contact constellation
-    const con = document.getElementById('constellation');
-    if (con) {
+      // contact constellation
       const D = C.contact;
       const nodes = [['wa', 'WhatsApp', D.wa, 18, 22], ['ig', 'Instagram', D.ig, 82, 22], ['em', 'Email', D.em, 18, 80], ['pin', 'Showroom', D.addr, 82, 80]];
-      con.innerHTML = `<h2>Reach the sky</h2><div class="sky"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${nodes.map(n => `<line x1="50" y1="50" x2="${n[3]}" y2="${n[4]}" vector-effect="non-scaling-stroke"/>`).join('')}</svg>
+      document.getElementById('constellation').innerHTML = `<h2>Reach the sky</h2><div class="sky"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${nodes.map(n => `<line x1="50" y1="50" x2="${n[3]}" y2="${n[4]}" vector-effect="non-scaling-stroke"/>`).join('')}</svg>
 <img class="core copper" src="img/emblem.webp" alt="">${nodes.map(n => `<div class="node" style="left:${n[3]}%;top:${n[4]}%">${ic(n[0], 22)}<b>${n[1]}</b><span>${n[2]}</span></div>`).join('')}</div><p class="sample">Sample data for this preview, not CAELUM's real contacts.</p>`;
-    }
 
-    // request form, with this page's series chosen
-    C.form('form', 'ok', 'f');
-    const sel = document.getElementById('f-seri');
-    if (sel && !onIndex) sel.value = T.find(t => t.k === here).name;
+      // menu and series panel: router.js opens and closes them so each one is a history step
+      const overlay = document.getElementById('overlay'), menubtn = document.getElementById('menubtn');
+      const sermenu = document.getElementById('sermenu'), serbtn = document.getElementById('serbtn');
+      C.router.overlay('menu', {
+        open() { overlay.hidden = false; menubtn.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; document.getElementById('closemenu').focus({preventScroll: true}); },
+        close(refocus) { overlay.hidden = true; menubtn.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; if (refocus) menubtn.focus({preventScroll: true}); }
+      });
+      C.router.overlay('series', {
+        open() { sermenu.hidden = false; serbtn.setAttribute('aria-expanded', 'true'); },
+        close(refocus) { sermenu.hidden = true; serbtn.setAttribute('aria-expanded', 'false'); if (refocus) serbtn.focus({preventScroll: true}); }
+      });
+      menubtn.addEventListener('click', () => C.router.open('menu'));
+      document.getElementById('closemenu').addEventListener('click', () => C.router.close());
+      serbtn.addEventListener('click', e => { e.stopPropagation(); sermenu.hidden ? C.router.open('series') : C.router.close(); });
+      document.addEventListener('click', e => { if (!sermenu.hidden && !e.target.closest('#sermenu,#serbtn')) C.router.close(); });
+      document.getElementById('backbtn').addEventListener('click', () => C.router.back());
+
+      // request form: step 1 is the form, step 2 the confirmation; each is a history step
+      const form = document.getElementById('form'), ok = document.getElementById('ok'), sent = document.getElementById('sent');
+      const sel = document.getElementById('f-seri');
+      sel.addEventListener('change', () => { sel.dataset.touched = '1'; });
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const nama = document.getElementById('f-nama').value.trim();
+        if (!nama) { ok.textContent = 'Please enter your name.'; document.getElementById('f-nama').focus(); return; }
+        ok.textContent = '';
+        document.getElementById('sent-h').textContent = `Thank you, ${nama}`;
+        document.getElementById('sent-p').textContent = `Your request about ${sel.value} is noted. This is still a preview, so nothing has actually been sent.`;
+        C.router.step('sent');
+      });
+      C.router.onStep(s => {
+        const done = s === 'sent';
+        form.hidden = done; sent.hidden = !done;
+        if (done) sent.focus({preventScroll: true});
+      });
+      document.getElementById('sent-back').addEventListener('click', () => C.router.back());
+    },
+
+    // Called by the router each time a view is shown. canBack: there is an
+    // in-site step to go back to (otherwise Back on a series view goes home).
+    setView(k, labels, canBack) {
+      const onHome = k === 'index';
+      document.getElementById('backbtn').hidden = onHome && !canBack;
+      document.querySelectorAll('#sermenu a, #olist a').forEach(a => {
+        const on = a.dataset.v === k;
+        a.classList.toggle('on', on);
+        on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+      });
+      document.getElementById('serbtn').classList.toggle('on', !onHome);
+      const sel = document.getElementById('f-seri'), t = T.find(x => x.k === k);
+      if (t && !sel.dataset.touched) sel.value = t.name;
+      this.watch(onHome, Object.assign({kontak: 'Request info', contact: 'Contact'}, labels || {}));
+    },
+
+    // Label of the section in view, and the lit header link.
+    watch(onHome, labels) {
+      if (this.io) this.io.disconnect();
+      const cur = document.getElementById('cur'), serbtn = document.getElementById('serbtn');
+      const lit = [...document.querySelectorAll('.topics [data-k]')];
+      const seriesIds = onHome ? T.map(t => t.k) : [];
+      let shown = null;
+      const show = k => {
+        if (k === shown) return;
+        shown = k;
+        lit.forEach(a => { const on = a.dataset.k === k; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
+        if (onHome) {
+          serbtn.classList.toggle('on', seriesIds.includes(k));
+          document.querySelectorAll('#sermenu a').forEach(a => a.classList.toggle('on', a.dataset.v === k));
+        }
+        cur.classList.add('off');
+        setTimeout(() => { if (shown !== k) return; cur.innerHTML = k && labels[k] ? labels[k] : ''; cur.classList.toggle('off', !(k && labels[k])); }, reduce() ? 0 : 220);
+      };
+      const vis = new Map();
+      this.io = new IntersectionObserver(es => {
+        es.forEach(e => vis.set(e.target.id, e.intersectionRatio));
+        let best = '', r = .35;
+        vis.forEach((v, k) => { if (v > r) { r = v; best = k; } });
+        show(best);
+      }, {threshold: [0, .2, .35, .5, .65, .8, 1]});
+      Object.keys(labels).forEach(k => { const el = document.getElementById(k); if (el) this.io.observe(el); });
+      show('');
+    }
   };
 })();

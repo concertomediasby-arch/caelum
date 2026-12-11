@@ -2,47 +2,30 @@
 <html lang="en" data-nopicker>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CAELUM Umbra</title>
-<meta name="claude:search" content="CAELUM Umbra, series 4, the flagship: the umbra is the darkest part of a shadow. The page opens in a near-black starry sky with the copper UMBRA lettering, then the meaning of the name, a coming-soon details panel with specifications to be announced, a film and photo section waiting for media, the four-series ladder, a request form and the contact constellation.">
+<meta name="claude:search" content="CAELUM Umbra, series 4, the flagship: the umbra is the darkest part of a shadow. The page opens in a near-black starry sky with the copper UMBRA lettering, then the meaning of the name, a coming-soon details panel with specifications to be announced, a film and photo section waiting for media, the four-series ladder, a request form and the contact constellation. Moving between pages, sections, the menu, the series panel, the photo viewer and the request form's confirmation is recorded in browser history, so the browser or phone Back button, an iPhone edge swipe and the page's own Back and Close buttons all return to the previous view at the same scroll position.">
+<meta name="theme-color" content="#030a1c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CAELUM">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 </head>
-<body data-series="umbra">
-<main id="series"></main>
-
-<section class="contact" id="kontak">
-  <div class="wrap cgrid">
-    <div>
-      <img class="em copper" src="img/emblem.webp" alt="">
-      <h2>Which series is right for you?</h2>
-      <p>Leave your name and city. We will help you choose from Astrum to Umbra and point you to your nearest installer.</p>
-    </div>
-    <form id="form" novalidate>
-      <label>Name<input id="f-nama" autocomplete="name"></label>
-      <label>City<input id="f-kota" autocomplete="address-level2"></label>
-      <label>WhatsApp number<input id="f-wa" inputmode="tel" autocomplete="tel"></label>
-      <label>Series of interest<select id="f-seri"><option>Astrum</option><option>Aurora</option><option>Nox</option><option>Umbra</option><option>Not sure yet</option></select></label>
-      <label class="w">Your car and current audio system<textarea id="f-pesan" placeholder="For example: Toyota Fortuner 2022, stock head unit, looking to upgrade the front speakers"></textarea></label>
-      <button class="btn solid" type="submit">Send request</button>
-      <p class="ok" id="ok" role="status"></p>
-    </form>
-  </div>
-</section>
-
-<section class="reach" id="contact">
-  <div class="wrap">
-   <div id="constellation"></div>
-  </div>
-</section>
-
-<div id="site-foot"></div>
-
+<body data-view="umbra">
+<div id="app"></div>
+<noscript><p style="padding:24px">The CAELUM site needs JavaScript to show its pages.</p></noscript>
 <script src="shared.js"></script>
-<script src="site.js"></script>
 <script src="media.js"></script>
+<script src="site.js"></script>
+<script src="home.js"></script>
 <script src="series.js"></script>
+<script src="router.js"></script>
 </body>
 </html>

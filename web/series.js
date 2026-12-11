@@ -1,9 +1,12 @@
-// Builds a series page (astrum.html, aurora.html, nox.html, umbra.html) from
-// <body data-series="...">. Needs shared.js and site.js loaded first.
+// Series views (astrum.html, aurora.html, nox.html, umbra.html), registered
+// in C.views for router.js. Needs shared.js and media.js loaded first.
 (() => {
   const C = window.CAELUM, T = C.tiers;
-  const k = document.body.dataset.series;
-  const i = T.findIndex(t => t.k === k), t = T[i];
+  C.views = C.views || {};
+  T.forEach((t, i) => { C.views[t.k] = {title: `CAELUM ${t.name}: ${t.mean}`, render: el => build(el, t.k, i, t)}; });
+
+function build(el, k, i, t) {
+  const $ = id => el.querySelector('#' + id);
 
   // The story behind each name. Only Astrum has product data so far.
   const story = {
@@ -109,8 +112,7 @@
   ${next ? `<a class="btn" href="${next.k}.html">Up to ${next.name} →</a>` : `<a class="btn" href="${T[0].k}.html">Back to ${T[0].name}, the first series</a>`}
 </div></section>`;
 
-  document.getElementById('series').innerHTML = hero + storyHtml + detail + media + line;
-  document.title = `CAELUM ${t.name}: ${t.mean}`;
+  el.innerHTML = hero + storyHtml + detail + media + line;
 
   if (k === 'astrum') {
     const pins = [
@@ -119,65 +121,79 @@
       {x: 28.4, y: 66, t: 'Speaker terminals', d: 'Two screw terminal blocks, (+) and (−) for every channel.'},
       {x: 51, y: 74.3, t: 'CAELUM ASTRUM badge', d: 'The diamond emblem and series name, printed at the center of the front panel.'}
     ];
-    const panel = document.getElementById('panel'), keys = document.getElementById('keys');
+    const panel = $('panel'), keys = $('keys');
     panel.insertAdjacentHTML('beforeend', pins.map((p, n) => `<button class="pin" type="button" data-i="${n}" style="left:${p.x}%;top:${p.y}%" aria-label="${p.t}">${n + 1}</button>`).join(''));
     keys.innerHTML = pins.map((p, n) => `<li data-i="${n}"><b>${n + 1}</b><span><strong>${p.t}</strong>${p.d}</span></li>`).join('');
-    const pick = n => document.querySelectorAll('.pin,.keys li').forEach(el => el.classList.toggle('on', el.dataset.i == n));
+    const pick = n => el.querySelectorAll('.pin,.keys li').forEach(el => el.classList.toggle('on', el.dataset.i == n));
     panel.addEventListener('click', e => { const b = e.target.closest('.pin'); if (b) pick(b.dataset.i); });
     keys.addEventListener('click', e => { const l = e.target.closest('li'); if (l) pick(l.dataset.i); });
     keys.addEventListener('mouseover', e => { const l = e.target.closest('li'); if (l) pick(l.dataset.i); });
     pick(0);
-    document.getElementById('figs').innerHTML = C.figs.map(f => `<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
-    document.getElementById('spec').innerHTML = C.spec.map(r => `<tr><th scope="row">${r[0]}</th><td>${r[1]}</td></tr>`).join('');
-    document.getElementById('note').textContent = C.specNote;
+    $('figs').innerHTML = C.figs.map(f => `<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+    $('spec').innerHTML = C.spec.map(r => `<tr><th scope="row">${r[0]}</th><td>${r[1]}</td></tr>`).join('');
+    $('note').textContent = C.specNote;
   }
 
   const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const overlays = {};
   // film: poster with a play button; plays with sound and native controls
-  const fv = document.getElementById('sfv');
+  const fv = $('sfv');
   if (fv) {
-    const box = document.getElementById('sfilm'), play = document.getElementById('sfplay');
+    const box = $('sfilm'), play = $('sfplay');
     play.addEventListener('click', () => { box.classList.add('on'); fv.controls = true; fv.play(); });
-    const reel = document.getElementById('reel');
+    const reel = $('reel');
     if (reel) reel.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
       const f = films[+b.dataset.n];
       fv.pause(); fv.src = f.src; fv.poster = f.poster;
-      document.getElementById('sfcap').textContent = f.c || '';
+      $('sfcap').textContent = f.c || '';
       reel.querySelectorAll('button').forEach(x => x.toggleAttribute('aria-current', x === b));
       box.classList.add('on'); fv.controls = true; fv.play();
       box.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'center'});
     });
   }
   // photos: a sliding strip; each photo opens the full-screen viewer
-  const strip = document.getElementById('strip');
+  const strip = $('strip');
   if (strip && photos.length) {
     const step = d => { const f = strip.querySelector('figure'); strip.scrollBy({left: d * (f.getBoundingClientRect().width + 16), behavior: reduce ? 'auto' : 'smooth'}); };
-    const pb = document.getElementById('prev'), nb = document.getElementById('next');
+    const pb = $('prev'), nb = $('next');
     if (pb) { pb.addEventListener('click', () => step(-1)); nb.addEventListener('click', () => step(1)); }
     strip.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } });
-    const lb = document.getElementById('lb'), img = document.getElementById('lbimg');
+    const lb = $('lb'), img = $('lbimg');
     let cur = 0;
     const show = n => {
       cur = (n + photos.length) % photos.length;
       const p = photos[cur];
       img.src = p.src; img.alt = p.c || `${t.name} photo ${cur + 1}`;
       lb.classList.toggle('scene', !!p.scene);
-      document.getElementById('lbcap').textContent = p.c || '';
-      document.getElementById('lbn').textContent = `${cur + 1} / ${photos.length}`;
+      $('lbcap').textContent = p.c || '';
+      $('lbn').textContent = `${cur + 1} / ${photos.length}`;
     };
-    strip.addEventListener('click', e => { const b = e.target.closest('button[data-n]'); if (!b) return; show(+b.dataset.n); lb.showModal(); });
-    document.getElementById('lbx').addEventListener('click', () => lb.close());
-    document.getElementById('lbp').addEventListener('click', () => show(cur - 1));
-    document.getElementById('lbnx').addEventListener('click', () => show(cur + 1));
-    lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
-    lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
+    // the viewer is a history step: Close, Esc, a tap outside and Back all go back
+    overlays.lb = {
+      open(n) { show(+n || 0); if (!lb.open) lb.showModal(); },
+      update(n) { show(+n || 0); },
+      close(refocus) { if (lb.open) lb.close(); const b = strip.querySelector(`button[data-n="${cur}"]`); if (refocus && b) b.focus({preventScroll: true}); }
+    };
+    const go = n => C.router.update((n + photos.length) % photos.length);
+    strip.addEventListener('click', e => { const b = e.target.closest('button[data-n]'); if (b) C.router.open('lb', +b.dataset.n); });
+    $('lbx').addEventListener('click', () => C.router.close());
+    $('lbp').addEventListener('click', () => go(cur - 1));
+    $('lbnx').addEventListener('click', () => go(cur + 1));
+    lb.addEventListener('click', e => { if (e.target === lb) C.router.close(); });
+    lb.addEventListener('cancel', e => { e.preventDefault(); C.router.close(); });
+    lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(cur - 1); if (e.key === 'ArrowRight') go(cur + 1); });
     const one = photos.length < 2;
-    document.getElementById('lbp').hidden = one; document.getElementById('lbnx').hidden = one;
+    $('lbp').hidden = one; $('lbnx').hidden = one;
   }
 
-  C.site({here: k, labels: {
-    hero: `${t.name} <small>· ${t.mean}</small>`, story: 'The name',
-    detail: k === 'astrum' ? 'Up close' : 'Details', media: 'Film and photos', line: 'The CAELUM line'
-  }});
+  return {
+    labels: {
+      hero: `${t.name} <small>· ${t.mean}</small>`, story: 'The name',
+      detail: k === 'astrum' ? 'Up close' : 'Details', media: 'Film and photos', line: 'The CAELUM line'
+    },
+    overlays,
+    hide() { const v = $('sfv'); if (v) v.pause(); }
+  };
+}
 })();
