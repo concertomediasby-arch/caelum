@@ -395,3 +395,4 @@ a.node:focus-visible{outline:2px solid var(--hi);outline-offset:4px}
 /* constellation nodes hang from their icon, so a node with an extra line stays level with the others */
 .node{padding:6px 4px;transform:translate(-50%,-30px)}
 @media(max-width:760px){.sky{align-items:start}.node{transform:none}}
+@media(min-width:761px){.reach .sample{margin-top:100px}}

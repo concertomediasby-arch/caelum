@@ -8,9 +8,15 @@
   const T = C.tiers;
   const reduce = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-  // Contact details. WhatsApp and the contact person are real; Instagram,
-  // email and showroom are still sample data until the real ones arrive.
-  C.contact = {person: 'David J. Baek', wa: '+82 10-2369-1511', waLink: 'https://wa.me/821023691511', ig: '@caelum.sample', em: 'hello@caelum.example', addr: 'Jl. Langit Biru No. 1, Jakarta'};
+  // Contact details from the brand's factory, MOTION CO., LTD. Instagram is
+  // still sample data until the real account arrives.
+  C.contact = {
+    person: 'David J. Baek', wa: '+82 10-2369-1511', waLink: 'https://wa.me/821023691511',
+    em: 'bjhpolo@naver.com',
+    company: 'MOTION CO., LTD',
+    addr: 'B-1002, Guwol-Dong 1550-2, Namdong-Gu, Incheon City, 21582, Korea',
+    ig: '@caelum.sample'
+  };
 
   const ICONS = {
     wa: '<path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/>',
@@ -86,15 +92,21 @@
   <div class="wrap">
     <a class="brand" href="index.html"><img class="em" src="img/emblem.webp" alt="" style="width:22px"><img src="img/wordmark.webp" alt="CAELUM home" style="width:130px"></a>
     <nav>${T.map(t => `<a href="${t.k}.html">${t.name}</a>`).join('')}<a href="#kontak">Request info</a><a href="#contact">Contact</a></nav>
-    <span>© 2026 CAELUM. Caelum: the sky, the heavens.</span>
+    <span>© 2026 CAELUM by MOTION CO., LTD, Incheon, Korea. Caelum: the sky, the heavens.</span>
   </div>
 </footer>`);
 
       // contact constellation
       const D = C.contact;
-      const nodes = [['wa', 'WhatsApp', `${D.person}<br>${D.wa}`, 18, 22, D.waLink, `Chat with ${D.person} on WhatsApp, ${D.wa}`], ['ig', 'Instagram', D.ig, 82, 22], ['em', 'Email', D.em, 18, 80], ['pin', 'Showroom', D.addr, 82, 80]];
+      const maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(D.addr);
+      const nodes = [
+        ['wa', 'WhatsApp', `${D.person}<br>${D.wa}`, 18, 22, D.waLink, `Chat with ${D.person} on WhatsApp, ${D.wa}`],
+        ['ig', 'Instagram', D.ig, 82, 22],
+        ['em', 'Email', D.em, 18, 80, `mailto:${D.em}`, `Email ${D.em}`],
+        ['pin', 'Factory', `${D.company}<br>${D.addr}`, 82, 80, maps, `Factory: ${D.company}, ${D.addr}, open in Google Maps`]
+      ];
       document.getElementById('constellation').innerHTML = `<h2>Reach the sky</h2><div class="sky"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${nodes.map(n => `<line x1="50" y1="50" x2="${n[3]}" y2="${n[4]}" vector-effect="non-scaling-stroke"/>`).join('')}</svg>
-<img class="core copper" src="img/emblem.webp" alt="">${nodes.map(n => n[5] ? `<a class="node" href="${n[5]}" target="_blank" rel="noopener" aria-label="${n[6]}" style="left:${n[3]}%;top:${n[4]}%">${ic(n[0], 22)}<b>${n[1]}</b><span>${n[2]}</span></a>` : `<div class="node" style="left:${n[3]}%;top:${n[4]}%">${ic(n[0], 22)}<b>${n[1]}</b><span>${n[2]}</span></div>`).join('')}</div><p class="sample">Instagram, email and showroom are sample data for this preview.</p>`;
+<img class="core copper" src="img/emblem.webp" alt="">${nodes.map(n => n[5] ? `<a class="node" href="${n[5]}" target="_blank" rel="noopener" aria-label="${n[6]}" style="left:${n[3]}%;top:${n[4]}%">${ic(n[0], 22)}<b>${n[1]}</b><span>${n[2]}</span></a>` : `<div class="node" style="left:${n[3]}%;top:${n[4]}%">${ic(n[0], 22)}<b>${n[1]}</b><span>${n[2]}</span></div>`).join('')}</div><p class="sample">Instagram is sample data for this preview.</p>`;
 
       // menu and series panel: router.js opens and closes them so each one is a history step
       const overlay = document.getElementById('overlay'), menubtn = document.getElementById('menubtn');
