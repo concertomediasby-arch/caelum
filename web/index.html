@@ -21,6 +21,7 @@
 html{scroll-behavior:smooth;scroll-snap-type:y proximity;scroll-padding-top:0;background:#030a1a}
 body{margin:0;color:var(--ink);font:300 17px/1.6 Jost,"Century Gothic",Futura,system-ui,sans-serif;overflow-x:clip}
 img{max-width:100%;display:block}
+body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 h1,h2,h3{font-weight:300;line-height:1.06;letter-spacing:-.01em;text-wrap:balance;margin:0}
 p{margin:0}
 .wrap{max-width:1240px;margin:0 auto}
@@ -47,7 +48,7 @@ p{margin:0}
 .fctl{position:absolute;z-index:1;right:max(5vw,16px);bottom:20px;display:flex;gap:8px}
 .fctl button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(247,199,162,.55);background:rgba(10,6,4,.55);color:var(--ink);font:400 15px Jost,sans-serif;cursor:pointer;backdrop-filter:blur(6px)}
 .fctl button:hover{border-color:var(--hi);color:var(--hi)}
-.credits{background:linear-gradient(180deg,#050302,#0b1f40 55%,#2f7fcf);padding:clamp(36px,5vw,72px) max(5vw,16px) clamp(56px,7vw,104px)}
+.credits{background:linear-gradient(180deg,#050302 0%,#05060a 25%,#070c18 50%,#0a1630 75%,#0d2244 100%);padding:clamp(36px,5vw,72px) max(5vw,16px) clamp(56px,7vw,104px)}
 .credits .over{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 64px;align-items:end}
 .credits h1{font-size:clamp(36px,5vw,68px)}
 .credits p{color:var(--mute);max-width:52ch;margin:0 0 22px}
@@ -55,10 +56,13 @@ p{margin:0}
 
 /* one series per screen */
 .screen{position:relative;min-height:100svh;display:grid;place-items:center;padding:96px max(5vw,16px) 72px;scroll-snap-align:start;overflow:hidden}
-.s1{background:radial-gradient(ellipse 70% 60% at 50% 20%,rgba(255,255,255,.18),transparent 70%),linear-gradient(180deg,#3a8ad6,#2a72c0)}
-.s2{background:radial-gradient(ellipse 80% 55% at 50% 112%,rgba(242,160,100,.5),rgba(242,160,100,.12) 55%,transparent 75%),linear-gradient(180deg,#2a72c0,#1a4d8c)}
-.s3{background:var(--stars),linear-gradient(180deg,#1a4d8c,#0a1f45 70%,#071631)}
-.s4{background:var(--stars),linear-gradient(180deg,#071631,#02050c 55%,#000)}
+.s1{background:radial-gradient(ellipse 55% 28% at 50% 58%,rgba(255,255,255,.10),transparent),linear-gradient(180deg,#0d2244 0%,#11305c 8%,#1a4a85 20%,#2563a8 33%,#2f78c4 46%,#3786d2 58%,#3683d0 78%,#3480cd 100%)}
+.s2{background:radial-gradient(ellipse 60% 26% at 50% 70%,rgba(242,160,100,.38),rgba(242,160,100,.14) 50%,transparent),linear-gradient(180deg,#3480cd 0%,#2f75c2 20%,#2967b2 45%,#225a9f 70%,#1d4f8f 100%)}
+.s3{background:linear-gradient(180deg,#1d4f8f 0%,#18447e 18%,#123869 38%,#0d2b54 60%,#0a2144 80%,#081a3a 100%)}
+.s3::before,.s4::before{content:"";position:absolute;inset:0;background:var(--stars);pointer-events:none}
+.s3::before{-webkit-mask:linear-gradient(transparent,rgba(0,0,0,.6) 45%,#000);mask:linear-gradient(transparent,rgba(0,0,0,.6) 45%,#000)}
+.screen>*{position:relative}
+.s4{background:linear-gradient(180deg,#081a3a 0%,#06132b 20%,#040d1e 40%,#020812 60%,#010409 80%,#000 100%)}
 .s4 .word{background:radial-gradient(circle closest-side,#000 0 66%,rgba(247,199,162,.6) 67.5%,rgba(211,151,117,.2) 72%,rgba(211,151,117,.06) 85%,transparent 100%)}
 .s4 .mean{text-shadow:0 2px 20px #000}
 .in{width:100%;max-width:1100px;text-align:center}
@@ -72,7 +76,7 @@ p{margin:0}
 .split .ph{border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(2,12,30,.7)}
 .split .ph img{width:100%;aspect-ratio:1280/524;object-fit:cover}
 .split .btn{margin-top:24px}
-.next{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:var(--mute);font-size:14px;text-decoration:none;white-space:nowrap}
+.screen>.next{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:var(--mute);font-size:14px;text-decoration:none;white-space:nowrap}
 .next:hover{color:var(--hi)}
 
 
