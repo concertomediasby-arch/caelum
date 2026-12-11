@@ -111,7 +111,7 @@ p{margin:0}
 
 /* astrum detail */
 .detail{background:linear-gradient(180deg,var(--mid,#030a1c) 0,#030a1c min(520px,60%)) #030a1c;padding:clamp(56px,8vw,112px) max(5vw,16px)}
-.detail h2,.contact h2{font-size:clamp(30px,4vw,46px)}
+.detail h2{font-size:clamp(30px,4vw,46px)}
 .dgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);margin-top:36px;align-items:start}
 .panel{position:relative;background:radial-gradient(closest-side,rgba(247,199,162,.10),transparent)}
 .panel img{width:100%;height:auto;filter:drop-shadow(0 26px 28px rgba(0,0,0,.8))}
@@ -140,22 +140,10 @@ th{font-weight:400;color:var(--hi);width:38%;padding-right:14px}
 .strip figcaption{margin-top:8px;color:var(--mute);font-size:15px}
 
 /* contact */
-.contact{background:linear-gradient(180deg,#000 0%,#020611 25%,#04102a 60%,#071733 100%);padding:clamp(56px,8vw,112px) max(5vw,16px)}
-.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px)}
-.cgrid .em{width:96px;margin-bottom:20px}
-.cgrid p{color:var(--mute);margin-top:14px}
-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px)}
-label{display:grid;gap:6px;font-size:15px;color:var(--mute)}
-label.w,form .btn,.ok{grid-column:1/-1}
-form .btn{justify-self:start}
-input,select,textarea{font:400 16px Jost,sans-serif;color:#0b2a4a;background:#fbfdff;border:1px solid transparent;border-radius:10px;padding:12px 14px;min-height:48px;width:100%;color-scheme:light}
-textarea{min-height:90px;resize:vertical}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--hi);outline-offset:0}
-.ok{color:var(--hi);font-size:15px;min-height:1.5em}
 /* contact: the emblem at the centre, the four contacts around it like a constellation */
-.reach{position:relative;isolation:isolate;background:radial-gradient(ellipse 60% 50% at 50% 55%,rgba(16,44,94,.85),transparent 100%),linear-gradient(180deg,#071733 0%,#05112a 45%,#030a1c 100%);padding:clamp(48px,7vw,96px) max(5vw,16px);text-align:center}
+.reach{position:relative;isolation:isolate;background:radial-gradient(ellipse 60% 50% at 50% 55%,rgba(16,44,94,.85),transparent 100%),linear-gradient(180deg,#000 0%,#020611 18%,#05112a 50%,#030a1c 100%);padding:clamp(56px,8vw,112px) max(5vw,16px);text-align:center}
 .reach h2{font-size:clamp(30px,4vw,46px)}
-.reach,.contact,.detail{scroll-margin-top:28px}
+.reach,.detail{scroll-margin-top:28px}
 .sample{display:inline-block;margin-top:18px;font-size:13px;color:var(--mute)}
 .ico{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;color:var(--hi);background:rgba(247,199,162,.1);box-shadow:inset 0 0 0 1px rgba(247,199,162,.3)}
 .sky{position:relative;max-width:900px;margin:28px auto 0;aspect-ratio:16/9}
@@ -174,9 +162,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
 footer a{color:var(--mute);text-decoration:none}
 footer a:hover{color:var(--hi)}
 
-@media(max-width:860px){.split,.dgrid,.cgrid,.credits .over{grid-template-columns:minmax(0,1fr)}.split{text-align:center}.split .word,.split .desc{margin-inline:auto}}
+@media(max-width:860px){.split,.dgrid,.credits .over{grid-template-columns:minmax(0,1fr)}.split{text-align:center}.split .word,.split .desc{margin-inline:auto}}
 @media(max-width:600px){.hero{margin-top:calc(68px + env(safe-area-inset-top));scroll-margin-top:calc(68px + env(safe-area-inset-top))}.keys{grid-template-columns:minmax(0,1fr)}.strip figure{flex-basis:88%}.pin{width:24px;height:24px;font-size:12px}}
-@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cur,.topics a,.topics button,.topics a::after,.topics button::after,.topics button span{transition:none}.s1::after{animation:none}}
 
 /* series pages: hero in the series' own sky, the meaning of the name, details, the line of four */
@@ -254,17 +241,13 @@ body{animation:page-in .7s cubic-bezier(.4,0,.2,1) both}
 .lb .prev{left:16px}.lb .nextp{right:16px}
 @media(max-width:600px){.lb figure{width:92vw}.film{border-radius:12px}.film .play span{width:64px;height:64px;background-size:26px}.lb .lbnav{top:auto;bottom:16px;transform:none}}
 
-/* in-site history: back button, view swap, form step 2, iPhone edge swipe, home-screen app */
+/* in-site history: back button, view swap, iPhone edge swipe, home-screen app */
 .back{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;margin-left:-12px;padding:0 14px 0 10px;border:0;border-radius:999px;background:rgba(247,199,162,.12);color:var(--ink);font:400 15px Jost,system-ui,sans-serif;cursor:pointer}
 .back span{font-size:22px;line-height:1;margin-top:-3px;color:var(--hi)}
 .back:hover,.back:focus-visible{background:rgba(247,199,162,.22)}
 .back[hidden]{display:none}
 .view.enter{animation:page-in .45s cubic-bezier(.4,0,.2,1) both}
 .overlay .x span{font-size:13px;margin-left:2px}
-.sent{display:grid;align-content:start;gap:10px;padding:28px;border-radius:22px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line);outline:none}
-.sent[hidden]{display:none}
-.sent h3{font-size:clamp(26px,3vw,36px);margin:0}
-.sent p{color:var(--mute);margin:0 0 8px}
 .swipe-hint{position:fixed;left:-44px;top:50%;z-index:60;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(8,22,46,.85);box-shadow:0 0 0 1px var(--hi);color:var(--hi);font-size:26px;opacity:0;transform:translate(0,-50%);pointer-events:none}
 .swipe-hint span{margin-top:-3px}
 .nav{padding-top:calc(16px + env(safe-area-inset-top))}
@@ -289,7 +272,7 @@ body{animation:page-in .7s cubic-bezier(.4,0,.2,1) both}
   .credits h1{font-size:clamp(32px,3.6vw,54px)}
   .story h2{font-size:clamp(28px,3.2vw,44px)}
   .story p{font-size:clamp(16px,1.25vw,18px)}
-  .detail h2,.contact h2,.reach h2,.media h2,.line h2{font-size:clamp(26px,2.8vw,38px)}
+  .detail h2,.reach h2,.media h2,.line h2{font-size:clamp(26px,2.8vw,38px)}
   .gal h3{font-size:clamp(21px,2vw,26px)}
   .btn{min-height:44px;padding:0 22px;font-size:15px}
   .hv{min-height:40px}
@@ -307,15 +290,11 @@ body{animation:page-in .7s cubic-bezier(.4,0,.2,1) both}
   .film{max-width:1040px;margin-inline:auto}
   .fcap,.reel{max-width:1040px;margin-inline:auto}
   .strip figure{flex-basis:min(70%,540px)}
-  .cgrid .em{width:80px}
-  label{font-size:14.5px}
-  input,select,textarea{font-size:15px;min-height:44px;padding:10px 13px}
   .sky{max-width:820px}
   .node b{font-size:16px}.node span{font-size:14px}
   .node .ico{width:44px;height:44px}
   .ladder li:nth-child(1) a{min-height:150px}.ladder li:nth-child(2) a{min-height:175px}.ladder li:nth-child(3) a{min-height:200px}.ladder li:nth-child(4) a{min-height:225px}
   .ladder{max-width:1000px;margin-inline:auto}
-  .sent h3{font-size:clamp(24px,2.4vw,32px)}
 }
 /* large monitors at 100% scaling (1920px and up): a touch larger again */
 @media(min-width:1800px){
@@ -349,12 +328,12 @@ body{animation:page-in .7s cubic-bezier(.4,0,.2,1) both}
   .credits .over{gap:16px}
   .credits h1{font-size:clamp(28px,8vw,38px)}
   .credits p{margin-bottom:18px}
-  .story,.detail,.media,.line,.contact{padding:56px 20px}
+  .story,.detail,.media,.line{padding:56px 20px}
   .reach{padding:52px 20px}
   .story h2{font-size:clamp(28px,7.6vw,36px)}
   .story p{font-size:inherit;margin-bottom:12px}
   .sgrid{gap:14px}
-  .detail h2,.contact h2,.reach h2,.media h2,.line h2{font-size:clamp(26px,7vw,34px)}
+  .detail h2,.reach h2,.media h2,.line h2{font-size:clamp(26px,7vw,34px)}
   .media h2{margin-bottom:18px}
   .gal{margin-top:36px}
   .gal h3{font-size:clamp(20px,5.6vw,24px)}
@@ -365,16 +344,7 @@ body{animation:page-in .7s cubic-bezier(.4,0,.2,1) both}
   .figs div{padding:14px}
   table{font-size:15px;margin-top:20px}
   th,td{padding:10px 0}
-  .cgrid{gap:24px}
-  .cgrid .em{width:60px;margin-bottom:14px}
-  .cgrid p{margin-top:10px}
-  form{gap:12px;padding:18px}
-  label{font-size:14px;gap:5px}
-  input,select,textarea{font-size:16px;min-height:46px;padding:10px 13px}
-  textarea{min-height:104px}
-  .ok{min-height:0}
-  .ok:empty{display:none}
-  .sent{padding:20px}
+
   .ladder{margin:24px 0 22px;gap:10px}
   .ladder a{padding:16px 12px;gap:8px}
   .film{border-radius:12px}

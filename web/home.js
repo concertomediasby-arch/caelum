@@ -16,12 +16,12 @@
     <h1>The sky, in four amplifier series</h1>
     <div>
       <p>Caelum is Latin for the sky, the heavens: the umbrella over every series, each one a body or phase of the sky. Scroll to rise from the star to the core shadow. The higher the series, the darker the sky.</p>
-      <div class="cta"><a class="btn solid" href="#astrum">Start with Astrum</a><a class="btn" href="#kontak">Request info</a></div>
+      <div class="cta"><a class="btn solid" href="#astrum">Start with Astrum</a><a class="btn ask" href="${C.ask()}" target="_blank" rel="noopener">Request info</a></div>
     </div>
   </div>
 </section>
 ${T.map((t, i) => {
-  const nx = T[i + 1] ? `<a class="next" href="#${T[i + 1].k}">↓ Up to ${T[i + 1].name}</a>` : '<a class="next" href="#kontak">↓ Request info</a>';
+  const nx = T[i + 1] ? `<a class="next" href="#${T[i + 1].k}">↓ Up to ${T[i + 1].name}</a>` : '<a class="next" href="#contact">↓ Contact</a>';
   const go = `<a class="btn solid" href="${t.k}.html">Explore ${t.name}</a>`;
   // the home page shows only the series' name and sky; product photos live on each series page
   return `

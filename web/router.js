@@ -4,10 +4,10 @@
 //   - a view (home, astrum, aurora, nox, umbra) is swapped inside #app without
 //     reloading; views already seen are kept, so going back shows them exactly
 //     as they were, at the same scroll position;
-//   - jumping to a section (#kontak, #astrum, ...) is a step;
+//   - jumping to a section (#contact, #astrum, ...) is a step;
 //   - opening the menu, the series panel or the photo viewer is a step, and
 //     every way of closing them (Close, ✕, Esc, a tap outside) is history.back();
-//   - the request form's confirmation is a step.
+//   - a multi-step form, if one is added, can use step()/onStep().
 // On iPhone, where Safari's own edge swipe is missing (home-screen app,
 // Instagram / WhatsApp / Facebook in-app browsers), a left-edge swipe goes back.
 (() => {

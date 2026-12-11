@@ -8,6 +8,10 @@
   const T = C.tiers;
   const reduce = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
 
+  // "Request info" opens a WhatsApp chat with a prefilled message
+  C.ask = series => C.contact.waLink + '?text=' + encodeURIComponent(
+    series ? `Hello CAELUM, I would like information about the ${series} series.` : 'Hello CAELUM, I would like information about your amplifiers.');
+
   // Contact details from the brand's factory, MOTION CO., LTD. Instagram is
   // still sample data until the real account arrives.
   C.contact = {
@@ -49,7 +53,7 @@
     <button class="back" type="button" id="backbtn" hidden><span aria-hidden="true">‹</span> Back</button>
     ${brand()}
     <nav class="topics" aria-label="Sections"><button type="button" id="serbtn" aria-expanded="false" aria-controls="sermenu">Series <span aria-hidden="true">▾</span></button><a href="index.html#about" data-k="about">About</a><a href="#contact" data-k="contact">Contact</a></nav>
-    <a class="btn solid ask" href="#kontak">Request info</a>
+    <a class="btn solid ask" href="${C.ask()}" target="_blank" rel="noopener">Request info</a>
     <p class="cur off" id="cur" aria-live="polite"></p>
     <button class="menu" type="button" id="menubtn" aria-controls="overlay" aria-expanded="false"><i></i><span>Menu</span></button>
   </div>
@@ -58,40 +62,14 @@
 <div class="overlay" id="overlay" hidden role="dialog" aria-modal="true" aria-label="Menu">
   <div class="top">${brand()}<button class="menu x" type="button" id="closemenu">Close <span aria-hidden="true">✕</span></button></div>
   <ol id="olist">${T.map(t => `<li><a href="${t.k}.html" data-v="${t.k}"><b>${t.n}</b><span>${t.name}</span><small>${t.mean}</small></a></li>`).join('')}</ol>
-  <div class="foot"><a class="btn" href="index.html">Home</a><a class="btn" href="#contact">Contact</a><a class="btn solid" href="#kontak">Request info</a></div>
+  <div class="foot"><a class="btn" href="index.html">Home</a><a class="btn" href="#contact">Contact</a><a class="btn solid ask" href="${C.ask()}" target="_blank" rel="noopener">Request info</a></div>
 </div>`);
       app.insertAdjacentHTML('afterend', `
-<section class="contact" id="kontak">
-  <div class="wrap cgrid">
-    <div>
-      <img class="em copper" src="img/emblem.webp" alt="">
-      <h2>Which series is right for you?</h2>
-      <p>Leave your name and city. We will help you choose from Astrum to Umbra and point you to your nearest installer.</p>
-    </div>
-    <div class="steps">
-      <form id="form" novalidate>
-        <label>Name<input id="f-nama" autocomplete="name"></label>
-        <label>City<input id="f-kota" autocomplete="address-level2"></label>
-        <label>WhatsApp number<input id="f-wa" inputmode="tel" autocomplete="tel"></label>
-        <label>Series of interest<select id="f-seri">${T.map(t => `<option>${t.name}</option>`).join('')}<option>Not sure yet</option></select></label>
-        <label class="w">Your car and current audio system<textarea id="f-pesan" placeholder="For example: Toyota Fortuner 2022, stock head unit, looking to upgrade the front speakers"></textarea></label>
-        <button class="btn solid" type="submit">Send request</button>
-        <p class="ok" id="ok" role="status"></p>
-      </form>
-      <div class="sent" id="sent" hidden tabindex="-1">
-        <span class="tag">Step 2 of 2</span>
-        <h3 id="sent-h">Thank you</h3>
-        <p id="sent-p"></p>
-        <div class="cta"><button class="btn" type="button" id="sent-back"><span aria-hidden="true">‹</span> Back to the form</button><a class="btn solid" href="#contact">Contact us directly</a></div>
-      </div>
-    </div>
-  </div>
-</section>
 <section class="reach" id="contact"><div class="wrap"><div id="constellation"></div></div></section>
 <footer>
   <div class="wrap">
     <a class="brand" href="index.html"><img class="em" src="img/emblem.webp" alt="" style="width:22px"><img src="img/wordmark.webp" alt="CAELUM home" style="width:130px"></a>
-    <nav>${T.map(t => `<a href="${t.k}.html">${t.name}</a>`).join('')}<a href="#kontak">Request info</a><a href="#contact">Contact</a></nav>
+    <nav>${T.map(t => `<a href="${t.k}.html">${t.name}</a>`).join('')}<a href="#contact">Contact</a></nav>
     <span>© 2026 CAELUM by MOTION CO., LTD, Incheon, Korea. Caelum: the sky, the heavens.</span>
   </div>
 </footer>`);
@@ -124,26 +102,6 @@
       serbtn.addEventListener('click', e => { e.stopPropagation(); sermenu.hidden ? C.router.open('series') : C.router.close(); });
       document.addEventListener('click', e => { if (!sermenu.hidden && !e.target.closest('#sermenu,#serbtn')) C.router.close(); });
       document.getElementById('backbtn').addEventListener('click', () => C.router.back());
-
-      // request form: step 1 is the form, step 2 the confirmation; each is a history step
-      const form = document.getElementById('form'), ok = document.getElementById('ok'), sent = document.getElementById('sent');
-      const sel = document.getElementById('f-seri');
-      sel.addEventListener('change', () => { sel.dataset.touched = '1'; });
-      form.addEventListener('submit', e => {
-        e.preventDefault();
-        const nama = document.getElementById('f-nama').value.trim();
-        if (!nama) { ok.textContent = 'Please enter your name.'; document.getElementById('f-nama').focus(); return; }
-        ok.textContent = '';
-        document.getElementById('sent-h').textContent = `Thank you, ${nama}`;
-        document.getElementById('sent-p').textContent = `Your request about ${sel.value} is noted. This is still a preview, so nothing has actually been sent.`;
-        C.router.step('sent');
-      });
-      C.router.onStep(s => {
-        const done = s === 'sent';
-        form.hidden = done; sent.hidden = !done;
-        if (done) sent.focus({preventScroll: true});
-      });
-      document.getElementById('sent-back').addEventListener('click', () => C.router.back());
     },
 
     // Called by the router each time a view is shown. canBack: there is an
@@ -157,9 +115,9 @@
         on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
       });
       document.getElementById('serbtn').classList.toggle('on', !onHome);
-      const sel = document.getElementById('f-seri'), t = T.find(x => x.k === k);
-      if (t && !sel.dataset.touched) sel.value = t.name;
-      this.watch(onHome, Object.assign({kontak: 'Request info', contact: 'Contact'}, labels || {}));
+      const t = T.find(x => x.k === k);
+      document.querySelectorAll('a.ask').forEach(a => { a.href = C.ask(t && t.name); });
+      this.watch(onHome, Object.assign({contact: 'Contact'}, labels || {}));
     },
 
     // Label of the section in view, and the lit header link.
