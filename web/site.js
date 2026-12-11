@@ -23,8 +23,19 @@
   // Section builders used by the About, Distribution and Contact pages (pages.js)
   // Official distributors, grouped by region. Add a row here for each new partner.
   C.distributors = [
-    {region: 'Asia', country: 'Indonesia', company: 'CV Concerto Audio Indonesia'}
+    {region: 'Asia', code: 'ID', country: 'Indonesia', company: 'CV Concerto Audio Indonesia'}
   ];
+  // Flags drawn as small SVGs (flag emoji do not show on Windows), 3:2, keyed
+  // by ISO country code. A country without one here shows its code instead.
+  const FLAGS = {
+    ID: '<rect width="30" height="10" fill="#ce1126"/><rect y="10" width="30" height="10" fill="#fff"/>',
+    JP: '<rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#bc002d"/>',
+    TH: '<rect width="30" height="20" fill="#a51931"/><rect y="3.33" width="30" height="13.34" fill="#f4f5f8"/><rect y="6.67" width="30" height="6.66" fill="#2d2a4a"/>',
+    VN: '<rect width="30" height="20" fill="#da251d"/><path d="M15 4l1.76 5.42h5.7l-4.61 3.35 1.76 5.42L15 14.84l-4.61 3.35 1.76-5.42-4.61-3.35h5.7z" fill="#ff0"/>'
+  };
+  const flag = code => FLAGS[code]
+    ? `<svg class="flag" viewBox="0 0 30 20" role="img" aria-hidden="true">${FLAGS[code]}</svg>`
+    : `<span class="flag code" aria-hidden="true">${code || ''}</span>`;
   C.distHTML = () => {
     const esc = v => String(v).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
     const regions = [...new Set(C.distributors.map(d => d.region))];
@@ -37,7 +48,7 @@
     <div class="region">
       <h2>${esc(r)}</h2>
       <ul class="dlist">${C.distributors.filter(d => d.region === r).map(d => `
-        <li><span class="country">${esc(d.country)}</span><span class="company">${esc(d.company)}</span><span class="role">Official distributor</span></li>`).join('')}
+        <li>${flag(d.code)}<span class="country">${esc(d.country)}</span><span class="company">${esc(d.company)}</span><span class="role">Official distributor</span></li>`).join('')}
       </ul>
     </div>`).join('')}
     <div class="join">

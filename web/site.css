@@ -411,3 +411,7 @@ body[data-view=index]{overflow-x:hidden}
 .join p{margin:10px 0 0}
 .join .cta{margin:0}
 @media(max-width:760px){.dlist li{grid-template-columns:minmax(0,1fr);gap:4px;padding:18px 2px}.join{grid-template-columns:minmax(0,1fr)}}
+.dlist li{grid-template-columns:auto minmax(0,1fr) minmax(0,1.4fr) auto;align-items:center}
+.flag{width:42px;height:28px;border-radius:4px;box-shadow:0 0 0 1px rgba(247,199,162,.35),0 4px 12px rgba(0,0,0,.35)}
+.flag.code{display:grid;place-items:center;font-size:13px;color:var(--hi);background:rgba(255,255,255,.05)}
+@media(max-width:760px){.dlist li{grid-template-columns:auto minmax(0,1fr);gap:4px 14px}.dlist li .flag{grid-row:span 3;align-self:start;margin-top:6px}}
