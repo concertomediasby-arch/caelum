@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CAELUM amplifier</title>
-<meta name="claude:search" content="Website for CAELUM car amplifiers: it opens with a full-width brand film, then each series fills one full screen, Astrum, Aurora, Nox and Umbra, with a sky that darkens as you scroll, from stars and sunrise to night and an eclipse. It also has an annotated Astrum front panel, gallery, specifications and an info request form. Sky blue to black with embossed copper lettering.">
+<meta name="claude:search" content="Website for CAELUM car amplifiers: it opens with a full-width brand film, then each series fills one full screen, Astrum, Aurora, Nox and Umbra, with a sky that darkens as you scroll, from stars and sunrise to night and a near-black core shadow. It also has transparent, relit product photos: an annotated Astrum front panel, gallery, specifications and an info request form. Sky blue to black with embossed copper lettering.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -12,7 +12,7 @@
 /* VOICE occasion, cinematic then immersive: a brand film that opens onto the sky
    IDEA a film opening, then an altimeter climb: each screen is one layer of sky, from star to shadow
    PICTURE the opening film full width; then each series word huge in its own full-screen sky, Astrum beside the real unit
-   COLOUR Astrum blue hour with stars and one bright star, Aurora sunrise band, Nox night with crescent moon, Umbra eclipse black; copper accent
+   COLOUR Astrum blue hour with stars and one bright star, Aurora sunrise band, Nox night with crescent moon, Umbra near-black; copper accent
    TYPE Jost light; the meaning of each name is the display line
    LAYOUT film full width, title band under it; one screen per series; detail, contact, footer */
 :root{color-scheme:dark;--ink:#f4f7fc;--mute:#cdd9ec;--cu:#d39775;--hi:#f7c7a2;--line:rgba(255,255,255,.18);--surf:rgba(255,255,255,.08)}
@@ -109,18 +109,18 @@ p{margin:0}
 .s3::after{content:"";position:absolute;top:14%;right:14%;width:clamp(56px,7vw,96px);aspect-ratio:1;border-radius:50%;pointer-events:none;box-shadow:inset clamp(14px,1.8vw,24px) clamp(-8px,-.8vw,-5px) 0 0 #f1e2c6,0 0 40px rgba(241,226,198,.12)}
 .s4{background:linear-gradient(180deg,#081a3a 0%,#06132b 20%,#040d1e 40%,#020812 60%,#010409 80%,#000 100%)}
 .screen>*{position:relative}
-.s4 .word{background:radial-gradient(circle closest-side,#000 0 66%,rgba(247,199,162,.6) 67.5%,rgba(211,151,117,.2) 72%,rgba(211,151,117,.06) 85%,transparent 100%)}
 .s4 .mean{text-shadow:0 2px 20px #000}
 .in{width:100%;max-width:1100px;text-align:center}
 .tag{display:inline-block;color:var(--hi);font-size:15px;margin-bottom:10px}
-.word{width:min(900px,100%);margin:0 auto;aspect-ratio:1200/320}
+.word{width:min(820px,100%);margin:0 auto;aspect-ratio:1440/240}
 .mean{font-size:clamp(40px,6vw,80px);margin-top:8px}
 .desc{color:var(--mute);max-width:52ch;margin:18px auto 0}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;text-align:left}
 .split .word{margin:0}
 .split .desc{margin-left:0}
-.split .ph{border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(2,12,30,.7)}
-.split .ph img{width:100%;aspect-ratio:1280/524;object-fit:cover}
+.split .ph{position:relative}
+.split .ph::before{content:"";position:absolute;inset:8% 6%;background:radial-gradient(closest-side,rgba(190,220,255,.22),transparent);pointer-events:none}
+.split .ph img{position:relative;width:100%;aspect-ratio:834/380;object-fit:contain;filter:drop-shadow(0 26px 26px rgba(2,10,28,.55))}
 .split .btn{margin-top:24px}
 .screen>.next{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:var(--mute);font-size:14px;text-decoration:none;white-space:nowrap}
 .next:hover{color:var(--hi)}
@@ -130,8 +130,8 @@ p{margin:0}
 .detail{background:#000;padding:clamp(56px,8vw,112px) max(5vw,16px)}
 .detail h2,.contact h2{font-size:clamp(30px,4vw,46px)}
 .dgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);margin-top:36px;align-items:start}
-.panel{position:relative;border-radius:16px;overflow:hidden;background:#e9e7e4}
-.panel img{width:100%;aspect-ratio:1280/524;object-fit:cover}
+.panel{position:relative;background:radial-gradient(closest-side,rgba(247,199,162,.10),transparent)}
+.panel img{width:100%;height:auto;filter:drop-shadow(0 26px 28px rgba(0,0,0,.8))}
 .pin{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:linear-gradient(180deg,var(--hi),var(--cu));color:#2a160b;font:500 14px Jost,sans-serif;display:grid;place-items:center;box-shadow:0 0 0 4px rgba(3,10,26,.4);border:0;cursor:pointer}
 .pin.on{box-shadow:0 0 0 4px rgba(247,199,162,.6)}
 .keys{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px}
@@ -153,7 +153,7 @@ th{font-weight:400;color:var(--hi);width:38%;padding-right:14px}
 .ctrl button{width:48px;height:48px;padding:0;font-size:20px}
 .strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:20px;padding-bottom:10px;scrollbar-width:thin;scrollbar-color:var(--cu) transparent}
 .strip figure{flex:0 0 min(78%,620px);margin:0;scroll-snap-align:start}
-.strip img{width:100%;aspect-ratio:1280/524;object-fit:cover;border-radius:12px;background:#ddd}
+.strip img{width:100%;aspect-ratio:16/9;object-fit:contain;padding:4%;border-radius:12px;background:radial-gradient(closest-side,rgba(247,199,162,.10),transparent);filter:drop-shadow(0 20px 22px rgba(0,0,0,.75))}
 .strip figcaption{margin-top:8px;color:var(--mute);font-size:15px}
 
 /* contact */
@@ -303,10 +303,10 @@ document.getElementById('screens').innerHTML=T.map((t,i)=>{
 </div>${nx}</section>`}).join('');
 
 const pins=[
-  {x:33.4,y:35,t:'LEVEL controls',d:'Set the gain from MIN to MAX. Left for CH1 and CH2, right for CH3 and CH4.'},
-  {x:48.5,y:36,t:'RCA inputs CH1 to CH4',d:'Four gold-plated RCA sockets for the signal from a head unit or processor.'},
-  {x:36.5,y:66,t:'Speaker terminals',d:'Two screw terminal blocks, (+) and (−) for every channel.'},
-  {x:51.2,y:72,t:'CAELUM ASTRUM badge',d:'The diamond emblem and series name, printed at the center of the front panel.'}
+  {x:23.7,y:23.3,t:'LEVEL controls',d:'Set the gain from MIN to MAX. Left for CH1 and CH2, right for CH3 and CH4.'},
+  {x:46.9,y:24.6,t:'RCA inputs CH1 to CH4',d:'Four gold-plated RCA sockets for the signal from a head unit or processor.'},
+  {x:28.4,y:66,t:'Speaker terminals',d:'Two screw terminal blocks, (+) and (−) for every channel.'},
+  {x:51,y:74.3,t:'CAELUM ASTRUM badge',d:'The diamond emblem and series name, printed at the center of the front panel.'}
 ];
 const panel=document.getElementById('panel'),keys=document.getElementById('keys');
 panel.insertAdjacentHTML('beforeend',pins.map((p,i)=>`<button class="pin" type="button" data-i="${i}" style="left:${p.x}%;top:${p.y}%" aria-label="${p.t}">${i+1}</button>`).join(''));
