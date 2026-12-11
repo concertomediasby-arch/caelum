@@ -67,7 +67,7 @@ p{margin:0}
 .overlay .foot{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 
 /* cinematic opening */
-.hero{position:relative;height:min(100svh,56.25vw);min-height:300px;background:#050302;overflow:hidden;scroll-snap-align:start}
+.hero{position:relative;width:100%;aspect-ratio:16/9;background:#050302;overflow:hidden;scroll-snap-align:start}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .credits{background:linear-gradient(180deg,#050302 0%,#05060a 25%,#070c18 50%,#0a1630 75%,#0d2244 100%);padding:clamp(36px,5vw,72px) max(5vw,16px) clamp(56px,7vw,104px)}
 .credits .over{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 64px;align-items:end}
@@ -175,7 +175,7 @@ footer a{color:var(--mute);text-decoration:none}
 footer a:hover{color:var(--hi)}
 
 @media(max-width:860px){.split,.dgrid,.cgrid,.credits .over{grid-template-columns:minmax(0,1fr)}.split{text-align:center}.split .word,.split .desc{margin-inline:auto}}
-@media(max-width:600px){main{padding-top:68px;background:#050302}.hero{scroll-margin-top:68px}.keys{grid-template-columns:minmax(0,1fr)}.strip figure{flex-basis:88%}.pin{width:24px;height:24px;font-size:12px}}
+@media(max-width:600px){.hero{margin-top:calc(68px + env(safe-area-inset-top));scroll-margin-top:calc(68px + env(safe-area-inset-top))}.keys{grid-template-columns:minmax(0,1fr)}.strip figure{flex-basis:88%}.pin{width:24px;height:24px;font-size:12px}}
 @media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cur,.topics a,.topics button,.topics a::after,.topics button::after,.topics button span{transition:none}.s1::after{animation:none}}
 
