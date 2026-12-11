@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAELUM layout satu seri satu layar</title>
+<meta name="claude:search" content="Preview layout website amplifier CAELUM di mana setiap seri mengisi satu layar penuh: Astrum, Aurora, Nox lalu Umbra, langitnya makin gelap saat digulir. Ada penunjuk ketinggian di sisi kanan, video merek dalam jendela, detail Astrum dan formulir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, slow and immersive: scrolling is climbing the sky
+   IDEA an altimeter: each screen is one layer of sky, the gauge on the right shows where you are
+   PICTURE each series word huge in its own full-screen sky, Astrum with the real unit beside it
+   COLOUR one blue that deepens screen by screen, stars from Nox upward, copper accent
+   TYPE Jost light; the meaning of each name is the display line
+   LAYOUT one screen per series, centred; Astrum split word and photo; gauge fixed right, hidden on phones */
+:root{color-scheme:dark;--ink:#f4f7fc;--mute:#cdd9ec;--cu:#d39775;--hi:#f7c7a2;--line:rgba(255,255,255,.18);--surf:rgba(255,255,255,.08)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity;background:#06122a}
+body{margin:0;color:var(--ink);font:300 17px/1.6 Jost,"Century Gothic",Futura,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-weight:300;line-height:1.06;letter-spacing:-.01em;text-wrap:balance;margin:0}
+p{margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;border:1px solid var(--hi);color:var(--ink);text-decoration:none;font:400 16px Jost,sans-serif;background:rgba(0,0,0,.15);cursor:pointer}
+.btn:hover{background:var(--cu);border-color:var(--cu);color:#2a160b}
+.btn.solid{background:linear-gradient(180deg,var(--hi),var(--cu));color:#2a160b;border-color:transparent}
+:focus-visible{outline:2px solid var(--hi);outline-offset:3px}
+.copper{filter:drop-shadow(0 3px 10px rgba(2,12,30,.45))}
+
+.nav{position:fixed;inset:0 0 auto;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand .em{width:26px}.brand .wm{width:150px}
+.nav .btn{min-height:40px;padding:0 18px}
+
+.screen{position:relative;min-height:100svh;display:grid;place-items:center;padding:96px max(5vw,16px) 72px;scroll-snap-align:start;overflow:hidden}
+.s0{background:radial-gradient(ellipse 60% 50% at 50% 40%,rgba(255,255,255,.18),transparent 70%),linear-gradient(180deg,#5aa6e4,#2f7fcf)}
+.s1{background:linear-gradient(180deg,#2f7fcf,#2266b4)}
+.s2{background:linear-gradient(180deg,#2266b4,#164a8a)}
+.s3{background:var(--stars),linear-gradient(180deg,#164a8a,#0c2c5c)}
+.s4{background:var(--stars),linear-gradient(180deg,#0c2c5c,#030a1a)}
+.in{width:100%;max-width:1100px;text-align:center}
+.s0 .logo{width:min(760px,100%);margin:0 auto}
+.s0 h1{font-size:clamp(30px,3.6vw,46px);margin-top:28px}
+.s0 p{color:var(--mute);max-width:54ch;margin:14px auto 26px}
+.s0 .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.down{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:var(--mute);font-size:14px;text-decoration:none}
+.tag{display:inline-block;color:var(--hi);font-size:15px;margin-bottom:10px}
+.word{width:min(900px,100%);margin:0 auto;aspect-ratio:1200/320}
+.mean{font-size:clamp(40px,6vw,80px);margin-top:8px}
+.desc{color:var(--mute);max-width:52ch;margin:18px auto 0}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;text-align:left}
+.split .word{margin:0}
+.split .desc{margin-left:0}
+.split .ph{border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(2,12,30,.7)}
+.split .ph img{width:100%;aspect-ratio:1280/524;object-fit:cover}
+.split .btn{margin-top:24px}
+
+.gauge{position:fixed;z-index:9;right:max(2vw,14px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;list-style:none;margin:0;padding:0}
+.gauge::before{content:"";position:absolute;right:7px;top:6px;bottom:6px;width:1px;background:linear-gradient(var(--hi),var(--cu));opacity:.6}
+.gauge a{position:relative;display:flex;align-items:center;justify-content:flex-end;gap:12px;min-height:28px;color:var(--mute);text-decoration:none;font-size:14px}
+.gauge a i{width:15px;height:15px;border-radius:50%;border:1px solid var(--hi);background:#06122a;flex:none}
+.gauge a span{opacity:0;transition:opacity .25s}
+.gauge a:hover span,.gauge a.on span{opacity:1}
+.gauge a.on{color:var(--ink)}
+.gauge a.on i{background:linear-gradient(180deg,var(--hi),var(--cu));border:0}
+
+.detail{background:#030a1a;padding:clamp(56px,8vw,112px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.detail h2,.contact h2{font-size:clamp(30px,4vw,46px)}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:36px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.figs div{background:#081530;padding:18px}
+.figs b{display:block;font:300 42px/1 Jost,sans-serif;color:var(--hi)}
+.figs span{color:var(--mute);font-size:15px}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:24px;padding-bottom:8px;scrollbar-width:thin;scrollbar-color:var(--cu) transparent}
+.strip img{flex:0 0 min(70%,380px);aspect-ratio:1280/524;object-fit:cover;border-radius:12px;scroll-snap-align:start;background:#ddd}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:12px 0;border-bottom:1px solid var(--line)}
+th{font-weight:400;color:var(--hi);width:36%;padding-right:14px}
+.note{margin-top:14px;font-size:14px;color:var(--mute)}
+.contact{background:linear-gradient(180deg,#030a1a,#0c2c5c);padding:clamp(56px,8vw,112px) max(5vw,16px) 96px}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px)}
+.cgrid p{color:var(--mute);margin-top:14px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px)}
+label{display:grid;gap:6px;font-size:15px;color:var(--mute)}
+form .btn,.ok{grid-column:1/-1}
+form .btn{justify-self:start}
+input,select{font:400 16px Jost,sans-serif;color:#0b2a4a;background:#fbfdff;border:1px solid transparent;border-radius:10px;padding:12px 14px;min-height:48px;width:100%;color-scheme:light}
+.ok{color:var(--hi);font-size:15px;min-height:1.5em}
+footer{text-align:center;color:var(--mute);font-size:14px;padding:24px 16px 88px;background:#0c2c5c}
+
+dialog{width:min(1100px,94vw);padding:0;border:0;border-radius:16px;background:#000;overflow:hidden}
+dialog::backdrop{background:rgba(2,8,20,.8)}
+dialog video{display:block;width:100%;aspect-ratio:16/9}
+dialog .x{position:absolute;top:10px;right:10px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(247,199,162,.6);background:rgba(0,0,0,.55);color:#fff;font:400 15px Jost,sans-serif;cursor:pointer}
+
+@media(max-width:860px){.split,.dgrid,.cgrid{grid-template-columns:minmax(0,1fr)}.split{text-align:center}.split .word,.split .desc{margin-inline:auto}.gauge{display:none}}
+@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#s0"><img class="em copper" src="img/emblem.webp" alt=""><img class="wm copper" src="img/wordmark.webp" alt="CAELUM"></a>
+  <a class="btn" href="#kontak">Minta info</a>
+</header>
+
+<ul class="gauge" id="gauge" aria-label="Ketinggian langit"></ul>
+
+<main>
+<section class="screen s0" id="s0">
+  <div class="in">
+    <img class="logo copper" src="img/logo.webp" alt="Logo CAELUM">
+    <h1>Gulir untuk naik dari bintang ke bayangan</h1>
+    <p>Caelum berarti langit. Empat seri, empat bagian langit. Makin tinggi serinya, makin dalam langitnya.</p>
+    <div class="cta"><button class="btn solid" id="openfilm" type="button">▶ Tonton video pembuka</button><a class="btn" href="#astrum">Mulai dari Astrum</a></div>
+  </div>
+  <a class="down" href="#astrum">↓ Seri 1</a>
+</section>
+<div id="screens"></div>
+</main>
+
+<section class="detail" id="detail">
+  <div class="wrap">
+    <h2>Astrum, dari dekat</h2>
+    <div class="dgrid">
+      <div><div class="figs" id="figs"></div><div class="strip" id="strip" tabindex="0" aria-label="Foto Astrum"></div></div>
+      <div><table><tbody id="spec"></tbody></table><p class="note" id="note"></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontak">
+  <div class="wrap cgrid">
+    <div><h2>Seri mana yang pas untukmu?</h2><p>Tinggalkan nama dan kotamu. Kami bantu pilih dari Astrum sampai Umbra dan arahkan ke pemasang terdekat.</p></div>
+    <form id="form" novalidate>
+      <label>Nama<input id="c-nama" autocomplete="name"></label>
+      <label>Kota<input id="c-kota" autocomplete="address-level2"></label>
+      <label>No. WhatsApp<input id="c-wa" inputmode="tel" autocomplete="tel"></label>
+      <label>Seri yang diminati<select id="c-seri"><option>Astrum</option><option>Aurora</option><option>Nox</option><option>Umbra</option><option>Belum tahu</option></select></label>
+      <button class="btn solid" type="submit">Kirim permintaan</button>
+      <p class="ok" id="ok" role="status"></p>
+    </form>
+  </div>
+</section>
+<footer>© 2026 CAELUM. Caelum: langit.</footer>
+
+<dialog id="dlg" aria-label="Video pembuka CAELUM">
+  <video id="dvid" src="media/caelum-opening.mp4" poster="media/caelum-opening-poster.webp" controls playsinline preload="none"></video>
+  <button class="x" id="closefilm" type="button">Tutup</button>
+</dialog>
+
+<script src="shared.js"></script>
+<script>
+{
+const C=window.CAELUM,root=document.documentElement;
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+let st='';for(let i=0;i<140;i++){const r=rnd()<.9?.6+rnd()*.7:1.4+rnd()*.8;st+=`<circle cx="${(rnd()*600).toFixed(1)}" cy="${(rnd()*600).toFixed(1)}" r="${r.toFixed(2)}" fill="#fff" fill-opacity="${(.3+rnd()*.6).toFixed(2)}"/>`}
+root.style.setProperty('--stars',`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'>${st}</svg>`)}")`);
+
+document.getElementById('screens').innerHTML=C.tiers.map((t,i)=>t.k==='astrum'?`
+<section class="screen s${i+1}" id="${t.k}"><div class="in split">
+  <div><span class="tag">${t.lvl}</span><img class="word copper" src="img/word-${t.k}.webp" alt="${t.name.toUpperCase()}"><h2 class="mean">${t.mean}</h2><p class="desc">${t.d}</p><a class="btn solid" href="#detail">Detail Astrum</a></div>
+  <div class="ph"><img src="img/astrum-front.webp" alt="Panel depan CAELUM Astrum"></div>
+</div></section>`:`
+<section class="screen s${i+1}" id="${t.k}"><div class="in">
+  <span class="tag">${t.lvl}</span><img class="word copper" src="img/word-${t.k}.webp" alt="${t.name.toUpperCase()}" loading="lazy"><h2 class="mean">${t.mean}</h2><p class="desc">${t.d}</p>
+</div></section>`).join('');
+
+const marks=[['s0','Caelum'],...C.tiers.map(t=>[t.k,t.name])].reverse();
+document.getElementById('gauge').innerHTML=marks.map(m=>`<li><a href="#${m[0]}" data-id="${m[0]}"><span>${m[1]}</span><i></i></a></li>`).join('');
+const links=[...document.querySelectorAll('.gauge a')];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.dataset.id===e.target.id))})},{threshold:.55});
+marks.forEach(m=>io.observe(document.getElementById(m[0])));
+
+document.getElementById('figs').innerHTML=C.figs.map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+document.getElementById('strip').innerHTML=C.shots.map(s=>`<img src="img/astrum-${s.f}.webp" alt="${s.c}" loading="lazy">`).join('');
+document.getElementById('spec').innerHTML=C.spec.map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]}</td></tr>`).join('');
+document.getElementById('note').textContent=C.specNote;
+C.form('form','ok','c');
+
+const dlg=document.getElementById('dlg'),dvid=document.getElementById('dvid');
+document.getElementById('openfilm').addEventListener('click',()=>{dlg.showModal();dvid.currentTime=0;dvid.play().catch(()=>{})});
+document.getElementById('closefilm').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('close',()=>dvid.pause());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+}
+</script>
+</body>
+</html>
