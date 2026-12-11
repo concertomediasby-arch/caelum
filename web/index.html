@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAELUM amplifier</title>
+<meta name="claude:search" content="Website preview untuk merek amplifier mobil CAELUM, dengan empat seri dari Astrum hingga Umbra. Pengunjung melihat tangga seri, panel depan Astrum yang diberi keterangan, galeri foto, daftar fitur dan formulir minta info. Tampilan gelap cokelat-hitam dengan huruf tembaga timbul, seperti katalog produk audio mewah.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed and elegant: a luxury audio brand's product site
+   IDEA the sky itself, layered: the higher the series, the darker and deeper the sky band
+   PICTURE the embossed copper CAELUM logo, then a stacked sky ladder of the four series and an annotated Astrum front panel
+   COLOUR Caelum brown-black ground, copper ink, each series keeps its own sky tone; one fixed night palette
+   TYPE Jost light for display and text, the brand lettering itself comes from the source PNGs
+   LAYOUT logo full width, title row under it; ladder as full-width bands; Astrum photo + facts side by side, stacking below 760px */
+:root{color-scheme:dark;--bg:#110b09;--surf:#1b130f;--line:#3a2a20;--ink:#f3e7dc;--mute:#b8a594;--cu:#d39775;--hi:#f7c7a2;--sh:#8c6750;--astrum:#23282b;--aurora:#311f17;--nox:#232e47;--umbra:#2c1b10}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 Jost,"Century Gothic",Futura,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--hi)}
+h1,h2,h3{font-weight:300;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,46px)}
+h3{font-size:22px;font-weight:400}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.mute{color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;border:1px solid var(--cu);color:var(--ink);text-decoration:none;font:400 16px Jost,sans-serif;background:transparent;cursor:pointer;transition:background .25s,color .25s}
+.btn:hover,.btn:focus-visible{background:var(--cu);color:#1b120d}
+.btn.solid{background:linear-gradient(180deg,var(--hi),var(--cu));color:#1b120d;border-color:transparent}
+.btn.solid:hover{filter:brightness(1.08)}
+:focus-visible{outline:2px solid var(--hi);outline-offset:3px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:24px;padding:10px max(5vw,16px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
+.brand .em{width:26px;mix-blend-mode:lighten}
+.brand .wm{width:150px;mix-blend-mode:lighten}
+.nav ul{display:flex;flex-wrap:wrap;gap:4px 22px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{color:var(--mute);text-decoration:none;font-size:15px;padding:12px 0;display:inline-block}
+.nav ul a:hover{color:var(--hi)}
+@media(max-width:760px){.nav ul li:not(.k){display:none}}
+
+/* hero */
+.hero{background:radial-gradient(ellipse 70% 60% at 50% 30%,#22150f 0%,#1a110c 45%,var(--bg) 100%);padding-top:clamp(16px,3vw,40px)}
+.logo{position:relative;max-width:980px;margin:0 auto;overflow:hidden}
+.logo img{width:100%;aspect-ratio:1600/780;mix-blend-mode:lighten;-webkit-mask:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent),linear-gradient(transparent,#000 4%,#000 96%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent),linear-gradient(transparent,#000 4%,#000 96%,transparent);mask-composite:intersect}
+.logo::after{content:"";position:absolute;inset:-20% -40%;background:linear-gradient(105deg,transparent 42%,rgba(255,241,222,.10) 50%,transparent 58%);transform:translateX(-60%);animation:sweep 9s ease-in-out 1.2s infinite}
+@keyframes sweep{0%{transform:translateX(-60%)}45%,100%{transform:translateX(60%)}}
+@media(prefers-reduced-motion:reduce){.logo::after{animation:none;display:none}html{scroll-behavior:auto}}
+.lead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end;margin-top:clamp(16px,3vw,40px)}
+.lead h1{font-size:clamp(34px,4.6vw,56px)}
+.lead p{color:var(--mute);margin-bottom:24px;max-width:56ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+
+/* sky ladder */
+.ladder-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 72px;align-items:end;margin-bottom:40px}
+.ladder{position:relative;display:grid;gap:0;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.tier{position:relative;display:grid;grid-template-columns:72px minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:24px;padding:22px clamp(16px,3vw,40px) 22px 0;text-decoration:none;color:inherit;border-top:1px solid rgba(255,255,255,.05)}
+.tier:first-child{border-top:0}
+.tier .alt{align-self:stretch;position:relative;display:grid;place-items:center}
+.tier .alt::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;background:linear-gradient(var(--sh),var(--cu))}
+.tier .alt b{position:relative;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1px solid var(--cu);color:var(--hi);font:400 15px Jost,sans-serif}
+.tier img{width:100%;max-width:520px;aspect-ratio:1200/320;mix-blend-mode:lighten;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(transparent,#000 26%,#000 74%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(transparent,#000 26%,#000 74%,transparent);mask-composite:intersect}
+.tier .tx small{display:block;color:var(--cu);font-size:14px;margin-bottom:4px}
+.tier .tx p{color:var(--mute);font-size:16px}
+.t-umbra{background:radial-gradient(ellipse 60% 140% at 40% 50%,#2f1b0d,#0a0503)}
+.t-nox{background:radial-gradient(ellipse 60% 140% at 60% 30%,#29334c,#0e1424)}
+.t-aurora{background:radial-gradient(ellipse 60% 140% at 60% 30%,#342218,#120c0a)}
+.t-astrum{background:radial-gradient(ellipse 60% 140% at 60% 30%,#2a2c2f,#0d0e0f)}
+.t-astrum .alt b{background:linear-gradient(180deg,var(--hi),var(--cu));color:#1b120d;border:0}
+.here{display:inline-block;margin-top:10px;font-size:14px;color:var(--hi);border-bottom:1px solid var(--cu)}
+.tier:hover .here{color:#fff}
+
+/* astrum */
+.astrum{background:linear-gradient(180deg,var(--bg),#15100d 40%,var(--bg))}
+.a-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start;margin-top:36px}
+.panel{position:relative;border-radius:16px;overflow:hidden;background:#e9e7e4;box-shadow:0 0 0 1px var(--line)}
+.panel img{width:100%;aspect-ratio:1280/524;object-fit:cover}
+.pin{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:linear-gradient(180deg,var(--hi),var(--cu));color:#1b120d;font:500 14px Jost,sans-serif;display:grid;place-items:center;box-shadow:0 0 0 4px rgba(17,11,9,.45);border:0;cursor:pointer}
+.pin.on{box-shadow:0 0 0 4px rgba(247,199,162,.55)}
+.keys{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px}
+.keys li{display:flex;gap:12px;padding:10px 8px;border-radius:10px;cursor:pointer;color:var(--mute);font-size:15px;line-height:1.45}
+.keys li b{flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--cu);display:grid;place-items:center;font-weight:400;font-size:13px;color:var(--hi)}
+.keys li.on{background:var(--surf);color:var(--ink)}
+.keys li strong{display:block;color:var(--ink);font-weight:400}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:24px 0}
+.figs div{background:var(--bg);padding:18px 18px 16px}
+.figs b{display:block;font:300 clamp(34px,4vw,44px)/1 Jost,sans-serif;color:var(--hi)}
+.figs span{color:var(--mute);font-size:15px}
+.a-copy p+p{margin-top:14px}
+
+/* gallery */
+.gal-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px}
+.ctrl{display:flex;gap:10px}
+.ctrl button{width:48px;height:48px;padding:0;font-size:20px}
+.strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:var(--sh) transparent}
+.strip figure{flex:0 0 min(78%,760px);margin:0;scroll-snap-align:start}
+.strip img{width:100%;aspect-ratio:1280/524;object-fit:cover;border-radius:14px;background:#ddd}
+.strip figcaption{margin-top:10px;color:var(--mute);font-size:15px}
+
+/* specs */
+.spec{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(24px,5vw,72px)}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:14px 0;border-bottom:1px solid var(--line)}
+th{font-weight:400;color:var(--cu);width:34%;padding-right:16px}
+.note{margin-top:16px;font-size:14px;color:var(--mute)}
+.spec .side img{width:100%;border-radius:14px;margin-top:28px;aspect-ratio:1280/524;object-fit:cover}
+
+/* contact */
+.contact{background:radial-gradient(ellipse 60% 80% at 50% 100%,#2c1b10,var(--bg) 70%);border-top:1px solid var(--line)}
+.c-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.c-grid .em{width:110px;mix-blend-mode:lighten;margin-bottom:24px;-webkit-mask:radial-gradient(closest-side,#000 70%,transparent);mask:radial-gradient(closest-side,#000 70%,transparent)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px)}
+label{display:grid;gap:6px;font-size:15px;color:var(--mute)}
+label.w{grid-column:1/-1}
+input,select,textarea{font:400 16px Jost,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--cu);outline:none}
+form .btn{grid-column:1/-1;justify-self:start}
+.ok{grid-column:1/-1;color:var(--hi);font-size:15px;min-height:1.5em}
+
+footer{padding:36px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+footer a{color:var(--mute);text-decoration:none}
+footer a:hover{color:var(--hi)}
+
+@media(max-width:900px){.a-grid,.spec,.c-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+.lead,.ladder-head{grid-template-columns:minmax(0,1fr)}
+.tier{grid-template-columns:52px minmax(0,1fr);gap:4px 14px;padding-block:18px}
+.tier .alt{grid-row:1/3}
+.tier img{max-width:320px}
+.keys{grid-template-columns:minmax(0,1fr)}
+.strip figure{flex-basis:88%}
+}
+@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}.pin{width:24px;height:24px;font-size:12px}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top" aria-label="CAELUM, ke atas"><img class="em" src="img/emblem.webp" alt=""><img class="wm" src="img/wordmark.webp" alt="CAELUM"></a>
+  <ul>
+    <li><a href="#seri">Seri</a></li>
+    <li><a href="#astrum">Astrum</a></li>
+    <li><a href="#galeri">Galeri</a></li>
+    <li><a href="#spesifikasi">Spesifikasi</a></li>
+    <li class="k"><a class="btn" href="#kontak" style="min-height:40px;padding:0 18px;color:var(--ink)">Minta info</a></li>
+  </ul>
+</header>
+
+<main id="top">
+<section class="hero band" style="padding-top:clamp(16px,3vw,40px)">
+  <div class="wrap">
+    <div class="logo"><img src="img/logo.webp" alt="Logo CAELUM: emblem berlian tembaga di atas garis tipis dan tulisan CAELUM"></div>
+    <div class="lead">
+      <h1>Amplifier CAELUM, empat seri dari Astrum hingga Umbra</h1>
+      <div>
+        <p>Caelum adalah bahasa Latin untuk langit. Seperti langit yang makin pekat saat kita menengadah, setiap seri naik satu lapis: Astrum, Aurora, Nox, lalu Umbra di puncak.</p>
+        <div class="cta"><a class="btn solid" href="#astrum">Lihat Astrum</a><a class="btn" href="#seri">Kenali keempat seri</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="seri">
+  <div class="wrap">
+    <div class="ladder-head">
+      <h2>Empat seri, dibaca dari bawah ke atas</h2>
+      <p class="mute">Setiap seri mengambil nama dari lapisan langit. Astrum adalah pintu masuk ke CAELUM, Umbra adalah seri tertinggi.</p>
+    </div>
+    <div class="ladder" id="ladder"></div>
+  </div>
+</section>
+
+<section class="band astrum" id="astrum">
+  <div class="wrap">
+    <h2>Astrum, seri pertama CAELUM</h2>
+    <div class="a-grid">
+      <div>
+        <div class="panel" id="panel"><img src="img/astrum-front.webp" alt="Panel depan CAELUM Astrum: dua kontrol LEVEL, empat input RCA, dua blok terminal speaker dan logo CAELUM ASTRUM"></div>
+        <ul class="keys" id="keys"></ul>
+      </div>
+      <div class="a-copy">
+        <p>Astrum, bintang, adalah titik awal lini CAELUM. Amplifier empat kanal dengan panel depan yang ringkas: semua koneksi sinyal, pengatur level dan terminal speaker ada di satu sisi, sehingga pemasangan dan penyetelan bisa dilakukan tanpa membongkar unit.</p>
+        <div class="figs">
+          <div><b>4</b><span>kanal, CH1 sampai CH4</span></div>
+          <div><b>4</b><span>input RCA berlapis emas</span></div>
+          <div><b>2</b><span>kontrol LEVEL, satu per pasang kanal</span></div>
+          <div><b>8</b><span>terminal speaker sekrup, (+) dan (−)</span></div>
+        </div>
+        <p class="mute">Tutup atas berwarna hijau gelap dengan plakat CAELUM berwarna emas, bodi hitam, dan sekrup berlapis emas di setiap sudut. Detail yang sama dengan logo tembaga di video pembuka merek.</p>
+        <div class="cta" style="margin-top:24px"><a class="btn solid" href="#kontak">Tanya soal Astrum</a><a class="btn" href="#spesifikasi">Spesifikasi</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="galeri" style="padding-top:0">
+  <div class="wrap">
+    <div class="gal-head">
+      <h2>Astrum dari setiap sisi</h2>
+      <div class="ctrl"><button class="btn" id="prev" aria-label="Foto sebelumnya">‹</button><button class="btn" id="next" aria-label="Foto berikutnya">›</button></div>
+    </div>
+    <div class="strip" id="strip" tabindex="0" aria-label="Galeri foto Astrum"></div>
+  </div>
+</section>
+
+<section class="band" id="spesifikasi" style="background:#0d0907;border-block:1px solid var(--line)">
+  <div class="wrap spec">
+    <div class="side">
+      <h2>Spesifikasi Astrum</h2>
+      <p class="mute" style="margin-top:14px">Yang ada di unit, dari panel depan sampai pemasangan.</p>
+      <img src="img/astrum-angle.webp" alt="Astrum dilihat dari sudut depan">
+    </div>
+    <div>
+      <table>
+        <tbody id="spec"></tbody>
+      </table>
+      <p class="note">Daftar ini disusun dari foto unit. Data daya, impedansi minimum dan dimensi belum dimasukkan di preview ini.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="kontak">
+  <div class="wrap c-grid">
+    <div>
+      <img class="em" src="img/emblem.webp" alt="">
+      <h2>Ingin mendengar Astrum di mobilmu?</h2>
+      <p class="mute" style="margin-top:14px;max-width:46ch">Tinggalkan nama dan kotamu. Kami bantu pilih seri yang pas, dari Astrum sampai Umbra, dan arahkan ke pemasang terdekat.</p>
+    </div>
+    <form id="form" novalidate>
+      <label>Nama<input id="f-nama" name="nama" autocomplete="name" required></label>
+      <label>Kota<input id="f-kota" name="kota" autocomplete="address-level2"></label>
+      <label>No. WhatsApp<input id="f-wa" name="wa" inputmode="tel" autocomplete="tel"></label>
+      <label>Seri yang diminati<select id="f-seri" name="seri"><option>Astrum</option><option>Aurora</option><option>Nox</option><option>Umbra</option><option>Belum tahu</option></select></label>
+      <label class="w">Mobil dan sistem audio sekarang<textarea id="f-pesan" name="pesan" placeholder="Contoh: Toyota Fortuner 2022, head unit bawaan, ingin upgrade speaker depan"></textarea></label>
+      <button class="btn solid" type="submit">Kirim permintaan</button>
+      <p class="ok" id="ok" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><img class="em" src="img/emblem.webp" alt="" style="width:22px;mix-blend-mode:lighten"><img src="img/wordmark.webp" alt="CAELUM" style="width:130px;mix-blend-mode:lighten"></a>
+    <nav><a href="#seri">Umbra</a><a href="#seri">Nox</a><a href="#seri">Aurora</a><a href="#astrum">Astrum</a><a href="#kontak">Kontak</a></nav>
+    <span>© 2026 CAELUM. Caelum: langit.</span>
+  </div>
+</footer>
+
+<script>
+{
+const tiers=[
+  {k:'umbra',n:4,lvl:'Seri 4, tertinggi',mean:'Umbra, bayangan',d:'Puncak lini CAELUM, untuk sistem yang menuntut kendali penuh atas setiap detail.'},
+  {k:'nox',n:3,lvl:'Seri 3',mean:'Nox, malam',d:'Langit malam yang tenang. Satu tingkat di bawah puncak.'},
+  {k:'aurora',n:2,lvl:'Seri 2',mean:'Aurora, fajar',d:'Cahaya pertama setelah bintang. Langkah naik dari Astrum.'},
+  {k:'astrum',n:1,lvl:'Seri 1, titik awal',mean:'Astrum, bintang',d:'Pintu masuk ke CAELUM: amplifier empat kanal dengan panel depan ringkas.',here:true}
+];
+document.getElementById('ladder').innerHTML=tiers.map(t=>`
+  <a class="tier t-${t.k}" href="${t.here?'#astrum':'#seri'}">
+    <span class="alt"><b>${t.n}</b></span>
+    <img src="img/word-${t.k}.webp" alt="${t.k.toUpperCase()}" loading="lazy">
+    <span class="tx"><small>${t.lvl}</small><h3>${t.mean}</h3><p>${t.d}</p>${t.here?'<span class="here">Mulai dari sini, lihat Astrum ↓</span>':''}</span>
+  </a>`).join('');
+
+const pins=[
+  {x:33.4,y:35,t:'Kontrol LEVEL',d:'Atur gain dari MIN ke MAX. Kiri untuk CH1 dan CH2, kanan untuk CH3 dan CH4.'},
+  {x:48.5,y:36,t:'Input RCA CH1 sampai CH4',d:'Empat soket RCA berlapis emas untuk sinyal dari head unit atau prosesor.'},
+  {x:36.5,y:66,t:'Terminal speaker',d:'Dua blok terminal sekrup, (+) dan (−) untuk setiap kanal.'},
+  {x:51.2,y:72,t:'Plakat CAELUM ASTRUM',d:'Emblem berlian dan nama seri tercetak di tengah panel depan.'}
+];
+const panel=document.getElementById('panel'),keys=document.getElementById('keys');
+panel.insertAdjacentHTML('beforeend',pins.map((p,i)=>`<button class="pin" data-i="${i}" style="left:${p.x}%;top:${p.y}%" aria-label="${p.t}">${i+1}</button>`).join(''));
+keys.innerHTML=pins.map((p,i)=>`<li data-i="${i}"><b>${i+1}</b><span><strong>${p.t}</strong>${p.d}</span></li>`).join('');
+const pick=i=>{document.querySelectorAll('.pin,.keys li').forEach(el=>el.classList.toggle('on',el.dataset.i==i))};
+panel.addEventListener('click',e=>{const b=e.target.closest('.pin');if(b)pick(b.dataset.i)});
+keys.addEventListener('click',e=>{const l=e.target.closest('li');if(l)pick(l.dataset.i)});
+keys.addEventListener('mouseover',e=>{const l=e.target.closest('li');if(l)pick(l.dataset.i)});
+pick(0);
+
+const shots=[
+  {f:'front',c:'Panel depan: semua koneksi di satu sisi.'},
+  {f:'angle',c:'Sudut depan: soket RCA dan terminal berlapis emas.'},
+  {f:'top',c:'Tampak atas: tutup hijau gelap dengan plakat CAELUM.'},
+  {f:'side-left',c:'Tampak atas dari sudut, panel depan di ujung kanan.'},
+  {f:'side-right',c:'Sisi terminal daya, dengan braket pemasangan di kedua ujung.'}
+];
+const strip=document.getElementById('strip');
+strip.innerHTML=shots.map(s=>`<figure><img src="img/astrum-${s.f}.webp" alt="${s.c}" loading="lazy"><figcaption>${s.c}</figcaption></figure>`).join('');
+const step=d=>{const f=strip.querySelector('figure');const w=f.getBoundingClientRect().width+18;strip.scrollBy({left:d*w,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+strip.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}if(e.key==='ArrowRight'){e.preventDefault();step(1)}});
+
+const spec=[
+  ['Seri','Astrum, seri 1 dari 4 (Astrum, Aurora, Nox, Umbra)'],
+  ['Kanal','4, berlabel CH1, CH2, CH3, CH4'],
+  ['Input sinyal','4 × RCA berlapis emas'],
+  ['Pengatur gain','2 × LEVEL (MIN sampai MAX): CH1/CH2 dan CH3/CH4'],
+  ['Output speaker','2 blok terminal sekrup, (+) dan (−) untuk setiap kanal'],
+  ['Terminal daya','Di sisi samping unit'],
+  ['Finishing','Tutup hijau gelap, bodi hitam, plakat dan sekrup berwarna emas'],
+  ['Pemasangan','Braket kaki berlubang di keempat sudut']
+];
+document.getElementById('spec').innerHTML=spec.map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]}</td></tr>`).join('');
+
+const form=document.getElementById('form'),ok=document.getElementById('ok');
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const nama=document.getElementById('f-nama').value.trim();
+  if(!nama){ok.textContent='Isi nama dulu, ya.';document.getElementById('f-nama').focus();return}
+  ok.textContent=`Terima kasih, ${nama}. Ini masih preview, jadi permintaan untuk seri ${document.getElementById('f-seri').value} belum benar-benar terkirim.`;
+});
+}
+</script>
+</body>
+</html>
