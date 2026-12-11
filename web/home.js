@@ -23,13 +23,10 @@
 ${T.map((t, i) => {
   const nx = T[i + 1] ? `<a class="next" href="#${T[i + 1].k}">↓ Up to ${T[i + 1].name}</a>` : '<a class="next" href="#kontak">↓ Request info</a>';
   const go = `<a class="btn solid" href="${t.k}.html">Explore ${t.name}</a>`;
-  return t.k === 'astrum' ? `
-<section class="screen s${i + 1}" id="${t.k}"><div class="in split">
-  <div><span class="tag">${t.lvl}</span><a class="wl" href="astrum.html"><img class="word copper" src="img/word-${t.k}.webp" alt="${t.name.toUpperCase()}"></a><h2 class="mean">${t.mean}</h2><p class="desc">${t.d}</p>${go}</div>
-  <a class="ph" href="astrum.html"><img src="img/astrum-front.webp" alt="CAELUM Astrum front panel"></a>
-</div>${nx}</section>` : `
+  // the home page shows only the series' name and sky; product photos live on each series page
+  return `
 <section class="screen s${i + 1}" id="${t.k}"><div class="in">
-  <span class="tag">${t.lvl}</span><a class="wl" href="${t.k}.html"><img class="word copper" src="img/word-${t.k}.webp" alt="${t.name.toUpperCase()}" loading="lazy"></a><h2 class="mean">${t.mean}</h2><p class="desc">${t.d}</p>${go}
+  <span class="tag">${t.lvl}</span><a class="wl" href="${t.k}.html"><img class="word copper" src="img/word-${t.k}.webp" alt="${t.name.toUpperCase()}"${i ? ' loading="lazy"' : ''}></a><h2 class="mean">${t.mean}</h2><p class="desc">${t.d}</p>${go}
 </div>${nx}</section>`;
 }).join('')}`;
       const v = el.querySelector('#film');
