@@ -51,14 +51,16 @@ window.CAELUM = {
 
 // Layout picker: a small floating button bottom-left that links the layout pages.
 (() => {
+  if (document.documentElement.hasAttribute('data-nopicker')) return;
   const pages = [
-    ['index.html', 'A', 'Klasik'],
+    ['index.html', '★', 'Final: sinematik + satu seri satu layar'],
+    ['layout-klasik.html', 'A', 'Klasik'],
     ['layout-sinematik.html', 'B', 'Sinematik'],
     ['layout-seri.html', 'C', 'Satu seri satu layar'],
     ['layout-katalog.html', 'D', 'Katalog']
   ];
   const here = (location.pathname.split('/').pop() || 'index.html');
-  const cur = pages.find(p => p[0] === here) || pages[0];
+  const cur = pages.find(p => p[0] === here) || pages[1];
   const css = `.lp{position:fixed;z-index:30;left:16px;bottom:16px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;font:400 15px Jost,system-ui,sans-serif}
 .lp>button,.lp nav{background:rgba(8,12,24,.88);backdrop-filter:blur(12px);box-shadow:0 0 0 1px rgba(255,255,255,.14),0 16px 40px -16px rgba(0,0,0,.6);color:#fff}
 .lp>button{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px 0 8px;border:0;border-radius:999px;font:inherit;cursor:pointer}
