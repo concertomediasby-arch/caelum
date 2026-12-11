@@ -45,7 +45,7 @@ p{margin:0}
 .topics .on::after{opacity:1;transform:none}
 .topics button span{font-size:11px;transition:transform .3s}
 .topics button[aria-expanded=true] span{transform:rotate(180deg)}
-.ask.btn{min-height:40px;padding:0 20px;font-size:15px}
+.hcta.btn{min-height:40px;padding:0 20px;font-size:15px}
 .sermenu{pointer-events:auto;width:min(760px,100%);margin:10px auto 0;padding:10px;border-radius:24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;background:rgba(8,22,46,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 0 0 1px rgba(247,199,162,.22),0 24px 50px -20px rgba(0,0,0,.8)}
 .sermenu[hidden]{display:none}
 .sermenu a{display:grid;gap:8px;padding:18px 14px 14px;border-radius:16px;color:var(--ink);text-decoration:none;text-align:center}
@@ -53,7 +53,7 @@ p{margin:0}
 .sermenu img{width:100%;aspect-ratio:1440/240}
 .sermenu small{color:var(--mute);font-size:14px}
 @media(min-width:961px){.cur,.hv>.menu{display:none}.hv{gap:10px;padding-right:4px}}
-@media(max-width:960px){.hv .topics,.hv .ask,.sermenu{display:none}}
+@media(max-width:960px){.hv .topics,.hv .hcta,.sermenu{display:none}}
 @media(max-width:760px){.hv{gap:12px;padding-left:16px}.cur{padding-left:12px;font-size:14px}.cur small,.hv .menu span{display:none}}
 .overlay{position:fixed;inset:0;z-index:40;display:grid;grid-template-rows:auto 1fr auto;padding:14px max(5vw,16px) 32px;background:var(--stars),linear-gradient(180deg,#0d2244,#081a3a 50%,#000);overflow-y:auto}
 .overlay[hidden]{display:none}
@@ -278,7 +278,7 @@ body{animation:page-in .7s cubic-bezier(.4,0,.2,1) both}
   .hv{min-height:40px}
   .brand .wm{width:104px}
   .topics a,.topics button{min-height:40px;font-size:14.5px;padding:0 12px}
-  .ask.btn{min-height:36px;padding:0 18px;font-size:14.5px}
+  .hcta.btn{min-height:36px;padding:0 18px;font-size:14.5px}
   .back{min-height:32px;font-size:14px}
   .sermenu{width:min(680px,100%)}
   .overlay ol a span{font-size:clamp(28px,3.8vw,46px)}

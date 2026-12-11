@@ -52,8 +52,8 @@
   <div class="hv">
     <button class="back" type="button" id="backbtn" hidden><span aria-hidden="true">‹</span> Back</button>
     ${brand()}
-    <nav class="topics" aria-label="Sections"><button type="button" id="serbtn" aria-expanded="false" aria-controls="sermenu">Series <span aria-hidden="true">▾</span></button><a href="index.html#about" data-k="about">About</a><a href="#contact" data-k="contact">Contact</a></nav>
-    <a class="btn solid ask" href="${C.ask()}" target="_blank" rel="noopener">Request info</a>
+    <nav class="topics" aria-label="Sections"><button type="button" id="serbtn" aria-expanded="false" aria-controls="sermenu">Series <span aria-hidden="true">▾</span></button><a href="index.html#about" data-k="about">About</a></nav>
+    <a class="btn solid hcta" href="#contact">Contact</a>
     <p class="cur off" id="cur" aria-live="polite"></p>
     <button class="menu" type="button" id="menubtn" aria-controls="overlay" aria-expanded="false"><i></i><span>Menu</span></button>
   </div>
@@ -62,7 +62,7 @@
 <div class="overlay" id="overlay" hidden role="dialog" aria-modal="true" aria-label="Menu">
   <div class="top">${brand()}<button class="menu x" type="button" id="closemenu">Close <span aria-hidden="true">✕</span></button></div>
   <ol id="olist">${T.map(t => `<li><a href="${t.k}.html" data-v="${t.k}"><b>${t.n}</b><span>${t.name}</span><small>${t.mean}</small></a></li>`).join('')}</ol>
-  <div class="foot"><a class="btn" href="index.html">Home</a><a class="btn" href="#contact">Contact</a><a class="btn solid ask" href="${C.ask()}" target="_blank" rel="noopener">Request info</a></div>
+  <div class="foot"><a class="btn" href="index.html">Home</a><a class="btn solid" href="#contact">Contact</a></div>
 </div>`);
       app.insertAdjacentHTML('afterend', `
 <section class="reach" id="contact"><div class="wrap"><div id="constellation"></div></div></section>
