@@ -4,24 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CAELUM amplifier</title>
-<meta name="claude:search" content="Website preview untuk merek amplifier mobil CAELUM, dengan empat seri dari Astrum hingga Umbra, masing-masing dinamai dari bagian langit: bintang, cahaya fajar, malam dan bayangan. Pengunjung melihat tangga seri, panel depan Astrum yang diberi keterangan, galeri foto, daftar fitur dan formulir minta info. Tampilan gelap cokelat-hitam dengan huruf tembaga timbul, seperti katalog produk audio mewah.">
+<meta name="claude:search" content="Website preview untuk merek amplifier mobil CAELUM, dengan empat seri dari Astrum hingga Umbra, masing-masing dinamai dari bagian langit: bintang, cahaya fajar, malam dan bayangan. Pengunjung melihat tangga seri, panel depan Astrum yang diberi keterangan, galeri foto, daftar fitur dan formulir minta info. Tampilan biru langit dengan huruf tembaga timbul, dari biru muda hingga biru tua, seperti katalog produk audio premium.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion, hushed and elegant: a luxury audio brand's product site
-   IDEA the sky itself, layered: the higher the series, the darker and deeper the sky band
-   PICTURE the embossed copper CAELUM logo, then a stacked sky ladder of the four series and an annotated Astrum front panel
-   COLOUR Caelum brown-black ground, copper ink, each series keeps its own sky tone; one fixed night palette
+/* VOICE occasion, calm and elegant: a premium amplifier brand named after the sky
+   IDEA the sky itself, layered: the higher the series, the deeper the blue
+   PICTURE copper CAELUM logo floating in a clear sky, then a ladder of four sky bands from light Astrum up to deep Umbra
+   COLOUR sky blue leads (hero, ladder, contact), pale sky ground for reading, copper as the one accent; one fixed palette
    TYPE Jost light for display and text, the brand lettering itself comes from the source PNGs
-   LAYOUT logo full width, title row under it; ladder as full-width bands; Astrum photo + facts side by side, stacking below 760px */
-:root{color-scheme:dark;--bg:#110b09;--surf:#1b130f;--line:#3a2a20;--ink:#f3e7dc;--mute:#b8a594;--cu:#d39775;--hi:#f7c7a2;--sh:#8c6750;--astrum:#23282b;--aurora:#311f17;--nox:#232e47;--umbra:#2c1b10}
-:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+   LAYOUT logo full width, title row under it; ladder as full-width bands; Astrum photo + facts side by side, stacking below 900px */
+:root{color-scheme:light;--ice:#eef6fd;--white:#fbfdff;--line:#cfe2f4;--ink:#0b2a4a;--mute:#46647f;--sky:#2f7fcf;--sky2:#1d63b0;--deep:#0d3366;--night:#0a2547;--cu:#d39775;--hi:#f7c7a2;--sh:#8c6750;--cud:#9a5833;--on:#ffffff;--onm:#d9eafa}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 Jost,"Century Gothic",Futura,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--ice);color:var(--ink);font:300 17px/1.6 Jost,"Century Gothic",Futura,system-ui,sans-serif;overflow-x:clip}
 img{max-width:100%;display:block}
-a{color:var(--hi)}
+a{color:var(--cud)}
 h1,h2,h3{font-weight:300;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
 h2{font-size:clamp(30px,4vw,46px)}
 h3{font-size:22px;font-weight:400}
@@ -29,106 +29,112 @@ p{margin:0}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
 .mute{color:var(--mute)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;border:1px solid var(--cu);color:var(--ink);text-decoration:none;font:400 16px Jost,sans-serif;background:transparent;cursor:pointer;transition:background .25s,color .25s}
-.btn:hover,.btn:focus-visible{background:var(--cu);color:#1b120d}
-.btn.solid{background:linear-gradient(180deg,var(--hi),var(--cu));color:#1b120d;border-color:transparent}
-.btn.solid:hover{filter:brightness(1.08)}
-:focus-visible{outline:2px solid var(--hi);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;border:1px solid var(--cud);color:var(--ink);text-decoration:none;font:400 16px Jost,sans-serif;background:transparent;cursor:pointer;transition:background .25s,color .25s}
+.btn:hover,.btn:focus-visible{background:var(--cu);border-color:var(--cu);color:#2a160b}
+.btn.solid{background:linear-gradient(180deg,var(--hi),var(--cu));color:#2a160b;border-color:transparent}
+.btn.solid:hover{filter:brightness(1.06)}
+.onsky .btn:not(.solid){border-color:var(--hi);color:var(--on)}
+.onsky .btn:not(.solid):hover{color:#2a160b}
+:focus-visible{outline:2px solid var(--cud);outline-offset:3px}
+.onsky :focus-visible{outline-color:var(--hi)}
+.copper{filter:drop-shadow(0 2px 6px rgba(6,30,62,.35))}
 
 /* nav */
-.nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:24px;padding:10px max(5vw,16px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:24px;padding:10px max(5vw,16px);background:color-mix(in srgb,#164f92 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.12)}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
-.brand .em{width:26px;mix-blend-mode:lighten}
-.brand .wm{width:150px;mix-blend-mode:lighten}
-.nav ul{display:flex;flex-wrap:wrap;gap:4px 22px;list-style:none;margin:0 0 0 auto;padding:0}
-.nav ul a{color:var(--mute);text-decoration:none;font-size:15px;padding:12px 0;display:inline-block}
-.nav ul a:hover{color:var(--hi)}
+.brand .em{width:26px}
+.brand .wm{width:150px}
+.nav ul{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{color:var(--onm);text-decoration:none;font-size:15px;padding:12px 0;display:inline-block}
+.nav ul a:hover{color:var(--on)}
+.nav ul a.btn{padding:0 18px;min-height:40px;display:inline-flex;color:var(--on);border-color:var(--hi)}
+.nav ul a.btn:hover{color:#2a160b}
 @media(max-width:760px){.nav ul li:not(.k){display:none}}
 
 /* hero */
-.hero{background:radial-gradient(ellipse 70% 60% at 50% 30%,#22150f 0%,#1a110c 45%,var(--bg) 100%);padding-top:clamp(16px,3vw,40px)}
+.hero{color:var(--on);background:radial-gradient(ellipse 60% 50% at 50% 28%,rgba(255,255,255,.16),transparent 70%),linear-gradient(180deg,#134a8c 0%,#1f66b4 55%,#2a78c8 100%)}
 .logo{position:relative;max-width:980px;margin:0 auto;overflow:hidden}
-.logo img{width:100%;aspect-ratio:1600/780;mix-blend-mode:lighten;-webkit-mask:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent),linear-gradient(transparent,#000 4%,#000 96%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent),linear-gradient(transparent,#000 4%,#000 96%,transparent);mask-composite:intersect}
-.logo::after{content:"";position:absolute;inset:-20% -40%;background:linear-gradient(105deg,transparent 42%,rgba(255,241,222,.10) 50%,transparent 58%);transform:translateX(-60%);animation:sweep 9s ease-in-out 1.2s infinite}
+.logo img{width:100%;aspect-ratio:1600/780}
+.logo::after{content:"";position:absolute;inset:-20% -40%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.12) 50%,transparent 58%);transform:translateX(-60%);animation:sweep 9s ease-in-out 1.2s infinite;pointer-events:none}
 @keyframes sweep{0%{transform:translateX(-60%)}45%,100%{transform:translateX(60%)}}
 @media(prefers-reduced-motion:reduce){.logo::after{animation:none;display:none}html{scroll-behavior:auto}}
 .lead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end;margin-top:clamp(16px,3vw,40px)}
 .lead h1{font-size:clamp(34px,4.6vw,56px)}
-.lead p{color:var(--mute);margin-bottom:24px;max-width:56ch}
+.lead p{color:var(--on);margin-bottom:24px;max-width:56ch}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
+.horizon{height:72px;background:linear-gradient(180deg,#2a78c8,#8cc6f0 55%,var(--ice))}
 
 /* sky ladder */
 .ladder-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 72px;align-items:end;margin-bottom:40px}
-.ladder{position:relative;display:grid;gap:0;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
-.tier{position:relative;display:grid;grid-template-columns:72px minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:24px;padding:22px clamp(16px,3vw,40px) 22px 0;text-decoration:none;color:inherit;border-top:1px solid rgba(255,255,255,.05)}
-.tier:first-child{border-top:0}
+.ladder{position:relative;display:grid;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line)}
+.tier{position:relative;display:grid;grid-template-columns:72px minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:24px;padding:22px clamp(16px,3vw,40px) 22px 0;text-decoration:none;color:var(--on)}
 .tier .alt{align-self:stretch;position:relative;display:grid;place-items:center}
-.tier .alt::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;background:linear-gradient(var(--sh),var(--cu))}
-.tier .alt b{position:relative;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1px solid var(--cu);color:var(--hi);font:400 15px Jost,sans-serif}
-.tier img{width:100%;max-width:520px;aspect-ratio:1200/320;mix-blend-mode:lighten;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(transparent,#000 26%,#000 74%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(transparent,#000 26%,#000 74%,transparent);mask-composite:intersect}
-.tier .tx small{display:block;color:var(--cu);font-size:14px;margin-bottom:2px}
-.tier .tx h3{font-size:clamp(24px,2.6vw,32px);color:var(--hi);margin-bottom:6px}
-.tier .tx p{color:var(--mute);font-size:16px}
-.t-umbra{background:radial-gradient(ellipse 60% 140% at 40% 50%,#2f1b0d,#0a0503)}
-.t-nox{background:radial-gradient(ellipse 60% 140% at 60% 30%,#29334c,#0e1424)}
-.t-aurora{background:radial-gradient(ellipse 60% 140% at 60% 30%,#342218,#120c0a)}
-.t-astrum{background:radial-gradient(ellipse 60% 140% at 60% 30%,#2a2c2f,#0d0e0f)}
-.t-astrum .alt b{background:linear-gradient(180deg,var(--hi),var(--cu));color:#1b120d;border:0}
-.here{display:inline-block;margin-top:10px;font-size:14px;color:var(--hi);border-bottom:1px solid var(--cu)}
-.tier:hover .here{color:#fff}
+.tier .alt::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;background:linear-gradient(var(--hi),var(--cu))}
+.tier .alt b{position:relative;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--night);border:1px solid var(--hi);color:var(--hi);font:400 15px Jost,sans-serif}
+.tier img{width:100%;max-width:520px;aspect-ratio:1200/320}
+.tier .tx small{display:block;color:var(--hi);font-size:14px;margin-bottom:2px}
+.tier .tx h3{font-size:clamp(24px,2.6vw,32px);color:var(--on);margin-bottom:6px}
+.tier .tx p{color:var(--onm);font-size:16px}
+.t-umbra{background:radial-gradient(ellipse 50% 120% at 35% 50%,#163f75,#081d3a)}
+.t-nox{background:radial-gradient(ellipse 50% 120% at 35% 50%,#1f57a0,#103466)}
+.t-aurora{background:radial-gradient(ellipse 50% 120% at 35% 50%,#2c72c2,#1a4f92)}
+.t-astrum{background:radial-gradient(ellipse 50% 120% at 35% 50%,#4592da,#2766ae)}
+.t-astrum .alt b{background:linear-gradient(180deg,var(--hi),var(--cu));color:#2a160b;border:0}
+.here{display:inline-block;margin-top:10px;font-size:14px;color:var(--hi);border-bottom:1px solid var(--hi)}
+.tier:hover .here{color:var(--on)}
 
 /* astrum */
-.astrum{background:linear-gradient(180deg,var(--bg),#15100d 40%,var(--bg))}
 .a-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start;margin-top:36px}
 .panel{position:relative;border-radius:16px;overflow:hidden;background:#e9e7e4;box-shadow:0 0 0 1px var(--line)}
 .panel img{width:100%;aspect-ratio:1280/524;object-fit:cover}
-.pin{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:linear-gradient(180deg,var(--hi),var(--cu));color:#1b120d;font:500 14px Jost,sans-serif;display:grid;place-items:center;box-shadow:0 0 0 4px rgba(17,11,9,.45);border:0;cursor:pointer}
-.pin.on{box-shadow:0 0 0 4px rgba(247,199,162,.55)}
+.pin{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:linear-gradient(180deg,var(--hi),var(--cu));color:#2a160b;font:500 14px Jost,sans-serif;display:grid;place-items:center;box-shadow:0 0 0 4px rgba(13,51,102,.35);border:0;cursor:pointer}
+.pin.on{box-shadow:0 0 0 4px rgba(47,127,207,.75)}
 .keys{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px}
 .keys li{display:flex;gap:12px;padding:10px 8px;border-radius:10px;cursor:pointer;color:var(--mute);font-size:15px;line-height:1.45}
-.keys li b{flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--cu);display:grid;place-items:center;font-weight:400;font-size:13px;color:var(--hi)}
-.keys li.on{background:var(--surf);color:var(--ink)}
+.keys li b{flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--cud);display:grid;place-items:center;font-weight:400;font-size:13px;color:var(--cud)}
+.keys li.on{background:var(--white);box-shadow:0 0 0 1px var(--line);color:var(--ink)}
 .keys li strong{display:block;color:var(--ink);font-weight:400}
 .figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:24px 0}
-.figs div{background:var(--bg);padding:18px 18px 16px}
-.figs b{display:block;font:300 clamp(34px,4vw,44px)/1 Jost,sans-serif;color:var(--hi)}
+.figs div{background:var(--white);padding:18px 18px 16px}
+.figs b{display:block;font:300 clamp(34px,4vw,44px)/1 Jost,sans-serif;color:var(--sky2)}
 .figs span{color:var(--mute);font-size:15px}
-.a-copy p+p{margin-top:14px}
 
 /* gallery */
 .gal-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px}
 .ctrl{display:flex;gap:10px}
 .ctrl button{width:48px;height:48px;padding:0;font-size:20px}
-.strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:var(--sh) transparent}
+.strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:var(--sky) transparent}
 .strip figure{flex:0 0 min(78%,760px);margin:0;scroll-snap-align:start}
 .strip img{width:100%;aspect-ratio:1280/524;object-fit:cover;border-radius:14px;background:#ddd}
 .strip figcaption{margin-top:10px;color:var(--mute);font-size:15px}
 
 /* specs */
+.specband{background:var(--white);border-block:1px solid var(--line)}
 .spec{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(24px,5vw,72px)}
 table{width:100%;border-collapse:collapse;font-size:16px}
 th,td{text-align:left;vertical-align:top;padding:14px 0;border-bottom:1px solid var(--line)}
-th{font-weight:400;color:var(--cu);width:34%;padding-right:16px}
+th{font-weight:400;color:var(--cud);width:34%;padding-right:16px}
 .note{margin-top:16px;font-size:14px;color:var(--mute)}
 .spec .side img{width:100%;border-radius:14px;margin-top:28px;aspect-ratio:1280/524;object-fit:cover}
 
 /* contact */
-.contact{background:radial-gradient(ellipse 60% 80% at 50% 100%,#2c1b10,var(--bg) 70%);border-top:1px solid var(--line)}
+.contact{color:var(--on);background:radial-gradient(ellipse 60% 70% at 20% 0%,rgba(255,255,255,.14),transparent 70%),linear-gradient(180deg,#2a78c8,#174f92 60%,var(--deep))}
+.contact .mute{color:var(--onm)}
 .c-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
-.c-grid .em{width:110px;mix-blend-mode:lighten;margin-bottom:24px;-webkit-mask:radial-gradient(closest-side,#000 70%,transparent);mask:radial-gradient(closest-side,#000 70%,transparent)}
-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px)}
-label{display:grid;gap:6px;font-size:15px;color:var(--mute)}
+.c-grid .em{width:110px;margin-bottom:24px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:clamp(18px,3vw,32px)}
+label{display:grid;gap:6px;font-size:15px;color:var(--onm)}
 label.w{grid-column:1/-1}
-input,select,textarea{font:400 16px Jost,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px;width:100%}
+input,select,textarea{font:400 16px Jost,sans-serif;color:var(--ink);background:var(--white);border:1px solid transparent;border-radius:10px;padding:12px 14px;min-height:48px;width:100%}
 textarea{min-height:96px;resize:vertical}
-input:focus,select:focus,textarea:focus{border-color:var(--cu);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--cu);outline:2px solid var(--hi);outline-offset:0}
 form .btn{grid-column:1/-1;justify-self:start}
 .ok{grid-column:1/-1;color:var(--hi);font-size:15px;min-height:1.5em}
 
-footer{padding:36px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer{padding:36px max(5vw,16px);background:var(--night);color:var(--onm);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between}
 footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
-footer a{color:var(--mute);text-decoration:none}
+footer a{color:var(--onm);text-decoration:none}
 footer a:hover{color:var(--hi)}
 
 @media(max-width:900px){.a-grid,.spec,.c-grid{grid-template-columns:minmax(0,1fr)}}
@@ -145,20 +151,20 @@ footer a:hover{color:var(--hi)}
 </head>
 <body>
 <header class="nav">
-  <a class="brand" href="#top" aria-label="CAELUM, ke atas"><img class="em" src="img/emblem.webp" alt=""><img class="wm" src="img/wordmark.webp" alt="CAELUM"></a>
+  <a class="brand" href="#top" aria-label="CAELUM, ke atas"><img class="em copper" src="img/emblem.webp" alt=""><img class="wm copper" src="img/wordmark.webp" alt="CAELUM"></a>
   <ul>
     <li><a href="#seri">Seri</a></li>
     <li><a href="#astrum">Astrum</a></li>
     <li><a href="#galeri">Galeri</a></li>
     <li><a href="#spesifikasi">Spesifikasi</a></li>
-    <li class="k"><a class="btn" href="#kontak" style="min-height:40px;padding:0 18px;color:var(--ink)">Minta info</a></li>
+    <li class="k"><a class="btn" href="#kontak">Minta info</a></li>
   </ul>
 </header>
 
 <main id="top">
-<section class="hero band" style="padding-top:clamp(16px,3vw,40px)">
+<section class="hero band onsky" style="padding-top:clamp(16px,3vw,40px);padding-bottom:clamp(40px,5vw,72px)">
   <div class="wrap">
-    <div class="logo"><img src="img/logo.webp" alt="Logo CAELUM: emblem berlian tembaga di atas garis tipis dan tulisan CAELUM"></div>
+    <div class="logo"><img class="copper" src="img/logo.webp" alt="Logo CAELUM: emblem berlian tembaga di atas garis tipis dan tulisan CAELUM"></div>
     <div class="lead">
       <h1>CAELUM, langit dalam empat seri amplifier</h1>
       <div>
@@ -168,8 +174,9 @@ footer a:hover{color:var(--hi)}
     </div>
   </div>
 </section>
+<div class="horizon" aria-hidden="true"></div>
 
-<section class="band" id="seri">
+<section class="band" id="seri" style="padding-top:clamp(24px,3vw,48px)">
   <div class="wrap">
     <div class="ladder-head">
       <h2>Empat seri, empat bagian langit</h2>
@@ -179,7 +186,7 @@ footer a:hover{color:var(--hi)}
   </div>
 </section>
 
-<section class="band astrum" id="astrum">
+<section class="band" id="astrum">
   <div class="wrap">
     <h2>Astrum, seri pertama CAELUM</h2>
     <div class="a-grid">
@@ -212,7 +219,7 @@ footer a:hover{color:var(--hi)}
   </div>
 </section>
 
-<section class="band" id="spesifikasi" style="background:#0d0907;border-block:1px solid var(--line)">
+<section class="band specband" id="spesifikasi">
   <div class="wrap spec">
     <div class="side">
       <h2>Spesifikasi Astrum</h2>
@@ -228,10 +235,10 @@ footer a:hover{color:var(--hi)}
   </div>
 </section>
 
-<section class="band contact" id="kontak">
+<section class="band contact onsky" id="kontak">
   <div class="wrap c-grid">
     <div>
-      <img class="em" src="img/emblem.webp" alt="">
+      <img class="em copper" src="img/emblem.webp" alt="">
       <h2>Ingin mendengar Astrum di mobilmu?</h2>
       <p class="mute" style="margin-top:14px;max-width:46ch">Tinggalkan nama dan kotamu. Kami bantu pilih seri yang pas, dari Astrum sampai Umbra, dan arahkan ke pemasang terdekat.</p>
     </div>
@@ -250,7 +257,7 @@ footer a:hover{color:var(--hi)}
 
 <footer>
   <div class="wrap">
-    <a class="brand" href="#top"><img class="em" src="img/emblem.webp" alt="" style="width:22px;mix-blend-mode:lighten"><img src="img/wordmark.webp" alt="CAELUM" style="width:130px;mix-blend-mode:lighten"></a>
+    <a class="brand" href="#top"><img class="em" src="img/emblem.webp" alt="" style="width:22px"><img src="img/wordmark.webp" alt="CAELUM" style="width:130px"></a>
     <nav><a href="#seri">Umbra</a><a href="#seri">Nox</a><a href="#seri">Aurora</a><a href="#astrum">Astrum</a><a href="#kontak">Kontak</a></nav>
     <span>© 2026 CAELUM. Caelum: langit. Astrum: bintang. Aurora: cahaya fajar. Nox: malam. Umbra: bayangan.</span>
   </div>
@@ -267,7 +274,7 @@ const tiers=[
 document.getElementById('ladder').innerHTML=tiers.map(t=>`
   <a class="tier t-${t.k}" href="${t.here?'#astrum':'#seri'}">
     <span class="alt"><b>${t.n}</b></span>
-    <img src="img/word-${t.k}.webp" alt="${t.k.toUpperCase()}" loading="lazy">
+    <img class="copper" src="img/word-${t.k}.webp" alt="${t.k.toUpperCase()}" loading="lazy">
     <span class="tx"><small>${t.lvl}</small><h3>${t.mean}</h3><p>${t.d}</p>${t.here?'<span class="here">Mulai dari sini, lihat Astrum ↓</span>':''}</span>
   </a>`).join('');
 
