@@ -110,7 +110,7 @@ p{margin:0}
 
 
 /* astrum detail */
-.detail{background:#000;padding:clamp(56px,8vw,112px) max(5vw,16px)}
+.detail{background:linear-gradient(180deg,var(--mid,#030a1c) 0,#030a1c min(520px,60%)) #030a1c;padding:clamp(56px,8vw,112px) max(5vw,16px)}
 .detail h2,.contact h2{font-size:clamp(30px,4vw,46px)}
 .dgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);margin-top:36px;align-items:start}
 .panel{position:relative;background:radial-gradient(closest-side,rgba(247,199,162,.10),transparent)}
@@ -140,7 +140,7 @@ th{font-weight:400;color:var(--hi);width:38%;padding-right:14px}
 .strip figcaption{margin-top:8px;color:var(--mute);font-size:15px}
 
 /* contact */
-.contact{background:linear-gradient(180deg,#000,#0a1f45);padding:clamp(56px,8vw,112px) max(5vw,16px)}
+.contact{background:linear-gradient(180deg,#000 0%,#020611 25%,#04102a 60%,#071733 100%);padding:clamp(56px,8vw,112px) max(5vw,16px)}
 .cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px)}
 .cgrid .em{width:96px;margin-bottom:20px}
 .cgrid p{color:var(--mute);margin-top:14px}
@@ -153,7 +153,7 @@ textarea{min-height:90px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--hi);outline-offset:0}
 .ok{color:var(--hi);font-size:15px;min-height:1.5em}
 /* contact: the emblem at the centre, the four contacts around it like a constellation */
-.reach{background:var(--stars),radial-gradient(ellipse at 50% 55%,#0d2550,#030a1c 70%);padding:clamp(48px,7vw,96px) max(5vw,16px);border-top:1px solid var(--line);text-align:center}
+.reach{position:relative;isolation:isolate;background:radial-gradient(ellipse 60% 50% at 50% 55%,rgba(16,44,94,.85),transparent 100%),linear-gradient(180deg,#071733 0%,#05112a 45%,#030a1c 100%);padding:clamp(48px,7vw,96px) max(5vw,16px);text-align:center}
 .reach h2{font-size:clamp(30px,4vw,46px)}
 .reach,.contact,.detail{scroll-margin-top:28px}
 .sample{display:inline-block;margin-top:18px;font-size:13px;color:var(--mute)}
@@ -168,7 +168,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--hi);outline-offs
 .node span{color:var(--hi);font-size:15px}
 @media(max-width:760px){.sky{aspect-ratio:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 8px;padding-top:150px}.sky>svg{display:none}.sky .core{top:0;width:80px;transform:translateX(-50%)}.node{position:static;transform:none;width:auto}.node span{font-size:14px;overflow-wrap:anywhere}}
 
-footer{padding:32px max(5vw,16px);background:#0a1f45;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+footer{padding:32px max(5vw,16px);background:linear-gradient(90deg,transparent,rgba(247,199,162,.16),transparent) top/100% 1px no-repeat,#030a1c;color:var(--mute);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between}
 footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
 footer a{color:var(--mute);text-decoration:none}
@@ -183,18 +183,20 @@ footer a:hover{color:var(--hi)}
 :root{--sky1:#2b66ae;--sky2:#d29d85;--sky3:#123869;--sky4:#000}
 .cta.center{justify-content:center;margin-top:28px}
 .shero .cta{margin-top:26px}
-.story{padding:clamp(56px,8vw,112px) max(5vw,16px);background:linear-gradient(180deg,var(--from),#050b18)}
-.s-astrum{--from:#2b66ae}.s-aurora{--from:#1d3f75}.s-nox{--from:#081a3a}.s-umbra{--from:#000}
+.story{padding:clamp(56px,8vw,112px) max(5vw,16px);background:linear-gradient(180deg,var(--from) 0%,color-mix(in srgb,var(--from) 78%,var(--mid)) 35%,color-mix(in srgb,var(--from) 40%,var(--mid)) 70%,var(--mid) 100%)}
+.s-astrum{--from:#2b66ae;--mid:#163b70}.s-aurora{--from:#1d3f75;--mid:#10274f}.s-nox{--from:#081a3a;--mid:#06142e}.s-umbra{--from:#000;--mid:#02060f}
+body[data-series=astrum]{--mid:#163b70}body[data-series=aurora]{--mid:#10274f}body[data-series=nox]{--mid:#06142e}body[data-series=umbra]{--mid:#02060f}
 .sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px);align-items:start}
 .story h2{font-size:clamp(32px,4.4vw,56px)}
 .story p{margin:0 0 16px;color:var(--mute);font-size:clamp(17px,1.6vw,20px);max-width:56ch}
 .story p:first-child{color:var(--ink)}
 .story em{font-style:normal;color:var(--hi)}
-.soon{background:#050b18;border-top:1px solid var(--line)}
+.soon{}
 .soon .dgrid{margin-top:0;align-items:center}
 .soon p{color:var(--mute);max-width:46ch;margin:14px 0 24px}
 .soon td{color:var(--mute)}
-.line{padding:clamp(56px,8vw,112px) max(5vw,16px);background:var(--stars),linear-gradient(180deg,#050b18,#030a1c);text-align:center}
+.line{position:relative;isolation:isolate;padding:clamp(56px,8vw,112px) max(5vw,16px);background:linear-gradient(180deg,#030a1c 0%,#020713 60%,#000 100%);text-align:center}
+.line::before,.reach::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--stars);pointer-events:none;-webkit-mask:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
 .line h2{font-size:clamp(30px,4vw,46px)}
 .ladder{list-style:none;margin:36px 0 32px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end}
 .ladder li:nth-child(1) a{min-height:170px}.ladder li:nth-child(2) a{min-height:200px}.ladder li:nth-child(3) a{min-height:230px}.ladder li:nth-child(4) a{min-height:260px}
@@ -207,3 +209,10 @@ footer a:hover{color:var(--hi)}
 .ladder small{color:var(--mute);font-size:14px}
 @media(max-width:860px){.sgrid{grid-template-columns:minmax(0,1fr)}.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}.ladder li a{min-height:150px!important}.soon .dgrid{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.ladder a{transition:none}.ladder a:hover{transform:none}}
+
+/* moving between pages: a slow cross-fade instead of a hard cut */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.6s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
+@keyframes page-in{from{opacity:0}to{opacity:1}}
+body{animation:page-in .7s cubic-bezier(.4,0,.2,1) both}
+@media(prefers-reduced-motion:reduce){body{animation:none}::view-transition-old(root),::view-transition-new(root){animation:none}}
