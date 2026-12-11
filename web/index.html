@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CAELUM amplifier</title>
-<meta name="claude:search" content="Website amplifier mobil CAELUM: dibuka dengan video merek selebar layar, lalu setiap seri mengisi satu layar penuh, Astrum, Aurora, Nox dan Umbra, dengan langit yang makin gelap saat digulir. Ada penunjuk ketinggian, panel depan Astrum berketerangan, galeri, spesifikasi dan formulir minta info. Biru langit dengan huruf tembaga timbul.">
+<meta name="claude:search" content="Website amplifier mobil CAELUM: dibuka dengan video merek selebar layar, lalu setiap seri mengisi satu layar penuh, Astrum, Aurora, Nox dan Umbra, dengan langit yang makin gelap saat digulir. Ada panel depan Astrum berketerangan, galeri, spesifikasi dan formulir minta info. Biru langit dengan huruf tembaga timbul.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -14,7 +14,7 @@
    PICTURE the opening film full width; then each series word huge in its own full-screen sky, Astrum beside the real unit
    COLOUR film black into sky blue, deepening screen by screen to night with stars; copper is the one accent
    TYPE Jost light; the meaning of each name is the display line
-   LAYOUT film full width, title band under it; one screen per series with a gauge on the right; detail, contact, footer */
+   LAYOUT film full width, title band under it; one screen per series; detail, contact, footer */
 :root{color-scheme:dark;--ink:#f4f7fc;--mute:#cdd9ec;--cu:#d39775;--hi:#f7c7a2;--line:rgba(255,255,255,.18);--surf:rgba(255,255,255,.08)}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -73,15 +73,6 @@ p{margin:0}
 .next{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:var(--mute);font-size:14px;text-decoration:none;white-space:nowrap}
 .next:hover{color:var(--hi)}
 
-.gauge{position:fixed;z-index:9;right:max(2vw,14px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;list-style:none;margin:0;padding:0;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
-.gauge.show{opacity:1;visibility:visible}
-.gauge::before{content:"";position:absolute;right:7px;top:6px;bottom:6px;width:1px;background:linear-gradient(var(--hi),var(--cu));opacity:.6}
-.gauge a{position:relative;display:flex;align-items:center;justify-content:flex-end;gap:12px;min-height:28px;color:var(--mute);text-decoration:none;font-size:14px}
-.gauge a i{width:15px;height:15px;border-radius:50%;border:1px solid var(--hi);background:#06122a;flex:none}
-.gauge a span{opacity:0;transition:opacity .25s}
-.gauge a:hover span,.gauge a.on span{opacity:1}
-.gauge a.on{color:var(--ink)}
-.gauge a.on i{background:linear-gradient(180deg,var(--hi),var(--cu));border:0}
 
 /* astrum detail */
 .detail{background:#030a1a;padding:clamp(56px,8vw,112px) max(5vw,16px)}
@@ -132,10 +123,10 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
 footer a{color:var(--mute);text-decoration:none}
 footer a:hover{color:var(--hi)}
 
-@media(max-width:860px){.split,.dgrid,.cgrid,.credits .over{grid-template-columns:minmax(0,1fr)}.split{text-align:center}.split .word,.split .desc{margin-inline:auto}.gauge{display:none}}
+@media(max-width:860px){.split,.dgrid,.cgrid,.credits .over{grid-template-columns:minmax(0,1fr)}.split{text-align:center}.split .word,.split .desc{margin-inline:auto}}
 @media(max-width:600px){main{padding-top:68px;background:#050302}.nav{background:rgba(5,3,2,.92)}.fctl{right:8px;bottom:8px}.fctl button{min-height:40px;padding:0 12px;font-size:14px}.keys{grid-template-columns:minmax(0,1fr)}.strip figure{flex-basis:88%}.pin{width:24px;height:24px;font-size:12px}}
 @media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.gauge,.nav{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.nav{transition:none}}
 </style>
 </head>
 <body>
@@ -143,8 +134,6 @@ footer a:hover{color:var(--hi)}
   <a class="brand" href="#top"><img class="em copper" src="img/emblem.webp" alt=""><img class="wm copper" src="img/wordmark.webp" alt="CAELUM"></a>
   <ul><li><a href="#astrum">Seri</a></li><li><a href="#detail">Astrum</a></li><li><a href="#detail">Spesifikasi</a></li><li class="k"><a class="btn" href="#kontak">Minta info</a></li></ul>
 </header>
-
-<ul class="gauge" id="gauge" aria-label="Ketinggian langit"></ul>
 
 <main id="top">
 <section class="hero">
@@ -231,12 +220,6 @@ document.getElementById('screens').innerHTML=T.map((t,i)=>{
 <section class="screen s${i+1}" id="${t.k}"><div class="in">
   <span class="tag">${t.lvl}</span><img class="word copper" src="img/word-${t.k}.webp" alt="${t.name.toUpperCase()}" loading="lazy"><h2 class="mean">${t.mean}</h2><p class="desc">${t.d}</p>
 </div>${nx}</section>`}).join('');
-
-const gauge=document.getElementById('gauge');
-gauge.innerHTML=[...T].reverse().map(t=>`<li><a href="#${t.k}" data-id="${t.k}"><span>${t.name}</span><i></i></a></li>`).join('');
-const links=[...gauge.querySelectorAll('a')],seen=new Set();
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){seen.add(e.target.id);links.forEach(a=>a.classList.toggle('on',a.dataset.id===e.target.id))}else seen.delete(e.target.id)});gauge.classList.toggle('show',seen.size>0)},{threshold:.5});
-T.forEach(t=>io.observe(document.getElementById(t.k)));
 
 const pins=[
   {x:33.4,y:35,t:'Kontrol LEVEL',d:'Atur gain dari MIN ke MAX. Kiri untuk CH1 dan CH2, kanan untuk CH3 dan CH4.'},
