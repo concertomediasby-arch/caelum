@@ -20,6 +20,37 @@
     addr: 'B-1002, Guwol-Dong 1550-2, Namdong-Gu, Incheon City, 21582, Korea'
   };
 
+  // Section builders used by the About, Distribution and Contact pages (pages.js)
+  C.distHTML = () => `
+<section class="dist pagetop" id="distribution">
+  <div class="wrap dgrid2">
+    <div>
+      <h2>Bring CAELUM to your country</h2>
+      <p class="lead2">CAELUM is looking for distribution partners around the world.</p>
+      <p>All four series, Astrum, Aurora, Nox and Umbra, are made by ${C.contact.company} in Incheon, Korea. Distributors talk directly with ${C.contact.person} at the factory.</p>
+      <div class="cta"><a class="btn solid ask" href="${C.ask()}" target="_blank" rel="noopener">Distribution inquiry</a><a class="btn" href="mailto:${C.contact.em}?subject=${encodeURIComponent('CAELUM distribution inquiry')}" target="_blank" rel="noopener">Email David</a></div>
+    </div>
+    <ul class="points">
+      <li><b>One brand, four series</b><span>A complete line from the first star to the core shadow, Astrum to Umbra.</span></li>
+      <li><b>Direct from the maker</b><span>You deal with the factory in Korea, not a middleman.</span></li>
+      <li><b>Tell us your market</b><span>Your country, your channels and the series you are interested in.</span></li>
+    </ul>
+  </div>
+  <div class="wrap line4" aria-hidden="true">${C.tiers.map(t => `<img class="copper" src="img/word-${t.k}.webp" alt="">`).join('')}</div>
+</section>`;
+  C.renderContact = el => {
+      const D = C.contact;
+      const maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(D.addr);
+      const nodes = [
+        ['wa', 'WhatsApp', `${D.person}<br>${D.wa}<br><i>Distribution inquiries</i>`, 18, 22, D.waLink, `Chat with ${D.person} on WhatsApp, ${D.wa}`],
+        ['em', 'Email', `${D.em}<br><i>Distribution inquiries</i>`, 18, 80, `mailto:${D.em}`, `Email ${D.em}`],
+        ['pin', 'Factory', `${D.company}<br>${D.addr}`, 82, 50, maps, `Factory: ${D.company}, ${D.addr}, open in Google Maps`]
+      ];
+      el.innerHTML = `<h2>Reach the sky</h2><div class="sky"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${nodes.map(n => `<line x1="50" y1="50" x2="${n[3]}" y2="${n[4]}" vector-effect="non-scaling-stroke"/>`).join('')}</svg>
+<img class="core copper" src="img/emblem.webp" alt="">${nodes.map(n => n[5] ? `<a class="node" href="${n[5]}" target="_blank" rel="noopener" aria-label="${n[6]}" style="left:${n[3]}%;top:${n[4]}%">${ic(n[0], 22)}<b>${n[1]}</b><span>${n[2]}</span></a>` : `<div class="node" style="left:${n[3]}%;top:${n[4]}%">${ic(n[0], 22)}<b>${n[1]}</b><span>${n[2]}</span></div>`).join('')}</div>`;
+
+  };
+
   const ICONS = {
     wa: '<path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/>',
     ig: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/>',
@@ -50,8 +81,8 @@
   <div class="hv">
     <button class="back" type="button" id="backbtn" hidden><span aria-hidden="true">‹</span> Back</button>
     ${brand()}
-    <nav class="topics" aria-label="Sections"><button type="button" id="serbtn" aria-expanded="false" aria-controls="sermenu">Series <span aria-hidden="true">▾</span></button><a href="index.html#about" data-k="about">About</a><a href="#distribution" data-k="distribution">Distribution</a></nav>
-    <a class="btn solid hcta" href="#contact">Contact</a>
+    <nav class="topics" aria-label="Sections"><button type="button" id="serbtn" aria-expanded="false" aria-controls="sermenu">Series <span aria-hidden="true">▾</span></button><a href="about.html" data-k="about">About</a><a href="distribution.html" data-k="distribution">Distribution</a></nav>
+    <a class="btn solid hcta" href="contact.html">Contact</a>
     <p class="cur off" id="cur" aria-live="polite"></p>
     <button class="menu" type="button" id="menubtn" aria-controls="overlay" aria-expanded="false"><i></i><span>Menu</span></button>
   </div>
@@ -60,44 +91,16 @@
 <div class="overlay" id="overlay" hidden role="dialog" aria-modal="true" aria-label="Menu">
   <div class="top">${brand()}<button class="menu x" type="button" id="closemenu">Close <span aria-hidden="true">✕</span></button></div>
   <ol id="olist">${T.map(t => `<li><a href="${t.k}.html" data-v="${t.k}"><b>${t.n}</b><span>${t.name}</span><small>${t.mean}</small></a></li>`).join('')}</ol>
-  <div class="foot"><a class="btn" href="index.html">Home</a><a class="btn" href="#distribution">Distribution</a><a class="btn solid" href="#contact">Contact</a></div>
+  <div class="foot"><a class="btn" href="about.html">About</a><a class="btn" href="distribution.html">Distribution</a><a class="btn solid" href="contact.html">Contact</a></div>
 </div>`);
       app.insertAdjacentHTML('afterend', `
-<section class="dist" id="distribution">
-  <div class="wrap dgrid2">
-    <div>
-      <h2>Bring CAELUM to your country</h2>
-      <p class="lead2">CAELUM is looking for distribution partners around the world.</p>
-      <p>All four series, Astrum, Aurora, Nox and Umbra, are made by ${C.contact.company} in Incheon, Korea. Distributors talk directly with ${C.contact.person} at the factory.</p>
-      <div class="cta"><a class="btn solid ask" href="${C.ask()}" target="_blank" rel="noopener">Distribution inquiry</a><a class="btn" href="mailto:${C.contact.em}?subject=${encodeURIComponent('CAELUM distribution inquiry')}" target="_blank" rel="noopener">Email David</a></div>
-    </div>
-    <ul class="points">
-      <li><b>One brand, four series</b><span>A complete line from the first star to the core shadow, Astrum to Umbra.</span></li>
-      <li><b>Direct from the maker</b><span>You deal with the factory in Korea, not a middleman.</span></li>
-      <li><b>Tell us your market</b><span>Your country, your channels and the series you are interested in.</span></li>
-    </ul>
-  </div>
-  <div class="wrap line4" aria-hidden="true">${T.map(t => `<img class="copper" src="img/word-${t.k}.webp" alt="">`).join('')}</div>
-</section>
-<section class="reach" id="contact"><div class="wrap"><div id="constellation"></div></div></section>
 <footer>
   <div class="wrap">
     <a class="brand" href="index.html"><img class="em" src="img/emblem.webp" alt="" style="width:22px"><img src="img/wordmark.webp" alt="CAELUM home" style="width:130px"></a>
-    <nav>${T.map(t => `<a href="${t.k}.html">${t.name}</a>`).join('')}<a href="#distribution">Distribution</a><a href="#contact">Contact</a></nav>
+    <nav>${T.map(t => `<a href="${t.k}.html">${t.name}</a>`).join('')}<a href="about.html">About</a><a href="distribution.html">Distribution</a><a href="contact.html">Contact</a></nav>
     <span>© 2026 CAELUM by MOTION CO., LTD, Incheon, Korea. Caelum: the sky, the heavens.</span>
   </div>
 </footer>`);
-
-      // contact constellation
-      const D = C.contact;
-      const maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(D.addr);
-      const nodes = [
-        ['wa', 'WhatsApp', `${D.person}<br>${D.wa}<br><i>Distribution inquiries</i>`, 18, 22, D.waLink, `Chat with ${D.person} on WhatsApp, ${D.wa}`],
-        ['em', 'Email', `${D.em}<br><i>Distribution inquiries</i>`, 18, 80, `mailto:${D.em}`, `Email ${D.em}`],
-        ['pin', 'Factory', `${D.company}<br>${D.addr}`, 82, 50, maps, `Factory: ${D.company}, ${D.addr}, open in Google Maps`]
-      ];
-      document.getElementById('constellation').innerHTML = `<h2>Reach the sky</h2><div class="sky"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${nodes.map(n => `<line x1="50" y1="50" x2="${n[3]}" y2="${n[4]}" vector-effect="non-scaling-stroke"/>`).join('')}</svg>
-<img class="core copper" src="img/emblem.webp" alt="">${nodes.map(n => n[5] ? `<a class="node" href="${n[5]}" target="_blank" rel="noopener" aria-label="${n[6]}" style="left:${n[3]}%;top:${n[4]}%">${ic(n[0], 22)}<b>${n[1]}</b><span>${n[2]}</span></a>` : `<div class="node" style="left:${n[3]}%;top:${n[4]}%">${ic(n[0], 22)}<b>${n[1]}</b><span>${n[2]}</span></div>`).join('')}</div>`;
 
       // menu and series panel: router.js opens and closes them so each one is a history step
       const overlay = document.getElementById('overlay'), menubtn = document.getElementById('menubtn');
@@ -121,30 +124,31 @@
     // in-site step to go back to (otherwise Back on a series view goes home).
     setView(k, labels, canBack) {
       const onHome = k === 'index';
+      document.body.dataset.view = k;
       document.getElementById('backbtn').hidden = onHome && !canBack;
       document.querySelectorAll('#sermenu a, #olist a').forEach(a => {
         const on = a.dataset.v === k;
         a.classList.toggle('on', on);
         on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
       });
-      document.getElementById('serbtn').classList.toggle('on', !onHome);
+      document.getElementById('serbtn').classList.toggle('on', !!T.find(x => x.k === k));
       const t = T.find(x => x.k === k);
       document.querySelectorAll('a.ask').forEach(a => { a.href = C.ask(t && t.name); });
-      this.watch(onHome, Object.assign({distribution: 'Distribution', contact: 'Contact'}, labels || {}));
+      this.watch(k === 'about', labels || {});
     },
 
     // Label of the section in view, and the lit header link.
-    watch(onHome, labels) {
+    watch(onSky, labels) {
       if (this.io) this.io.disconnect();
       const cur = document.getElementById('cur'), serbtn = document.getElementById('serbtn');
       const lit = [...document.querySelectorAll('.topics [data-k]')];
-      const seriesIds = onHome ? T.map(t => t.k) : [];
+      const seriesIds = onSky ? T.map(t => t.k) : [];
       let shown = null;
       const show = k => {
         if (k === shown) return;
         shown = k;
         lit.forEach(a => { const on = a.dataset.k === k; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
-        if (onHome) {
+        if (onSky) {
           serbtn.classList.toggle('on', seriesIds.includes(k));
           document.querySelectorAll('#sermenu a').forEach(a => a.classList.toggle('on', a.dataset.v === k));
         }

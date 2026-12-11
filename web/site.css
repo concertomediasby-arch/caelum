@@ -384,3 +384,15 @@ a.node:focus-visible{outline:2px solid var(--hi);outline-offset:4px}
 .node span i{font-style:normal;color:var(--mute);font-size:13.5px}
 @media(max-width:860px){.dgrid2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.dist{padding:56px 20px 44px}.node:last-child{grid-column:1/-1}.line4{display:grid;grid-template-columns:repeat(2,auto);justify-content:center;justify-items:center;gap:18px 40px}}
+
+/* home: the film alone, a 16:9 picture centred on a dark stage that fills the window */
+.hero.stage{aspect-ratio:auto;min-height:100svh;margin-top:0;display:grid;place-items:center;background:#050302}
+.hero.stage video{position:static;width:min(100%,calc(100svh * 16 / 9));height:auto;aspect-ratio:16/9;object-fit:cover}
+body[data-view=index] footer{display:none}
+body[data-view=index]{overflow-x:hidden}
+
+/* About, Distribution and Contact open with their section under the floating header */
+.credits.pagetop{padding-top:clamp(120px,12vw,180px)}
+.dist.pagetop,.reach.pagetop{padding-top:clamp(120px,11vw,170px);min-height:calc(100svh - 140px)}
+@media(max-width:760px){.credits.pagetop{padding-top:110px}.dist.pagetop,.reach.pagetop{padding-top:104px;min-height:0}}
+.dist.pagetop{background:linear-gradient(180deg,#000 0%,#030a1c 45%,#020611 75%,#030a1c 100%)}

@@ -1,7 +1,7 @@
 // In-site navigation with the History API, so the browser or phone Back
 // button, the iPhone edge swipe and the page's own Back / Close buttons all
 // walk the same history:
-//   - a view (home, astrum, aurora, nox, umbra) is swapped inside #app without
+//   - a view (home, astrum ... umbra, about, distribution, contact) is swapped inside #app without
 //     reloading; views already seen are kept, so going back shows them exactly
 //     as they were, at the same scroll position;
 //   - jumping to a section (#contact, #astrum, ...) is a step;
@@ -12,7 +12,7 @@
 // Instagram / WhatsApp / Facebook in-app browsers), a left-edge swipe goes back.
 (() => {
   const C = window.CAELUM, T = C.tiers;
-  const VIEWS = ['index', ...T.map(t => t.k)];
+  const VIEWS = ['index', ...T.map(t => t.k), 'about', 'distribution', 'contact'];
   const root = document.documentElement;
   const app = document.getElementById('app');
   const reduce = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
