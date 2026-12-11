@@ -31,7 +31,8 @@ p{margin:0}
 :focus-visible{outline:2px solid var(--hi);outline-offset:3px}
 .copper{filter:drop-shadow(0 3px 10px rgba(2,12,30,.45))}
 
-/* header: a floating pill with the logo, the section you are in, and a menu */
+/* header: a floating pill. Laptop: logo, series links with the one in view lit, request button.
+   Phone and tablet: logo, the section you are in, and a menu */
 .nav{position:fixed;inset:0 0 auto;z-index:10;padding:16px max(5vw,16px) 0;pointer-events:none}
 .hv{pointer-events:auto;display:flex;align-items:center;width:max-content;max-width:100%;margin:0 auto;gap:18px;min-height:44px;padding:4px 6px 4px 20px;border-radius:999px;background:rgba(8,22,46,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 0 0 1px rgba(247,199,162,.22),0 18px 40px -18px rgba(0,0,0,.7)}
 .brand{display:flex;align-items:center;gap:9px;flex:none;text-decoration:none}
@@ -47,6 +48,15 @@ p{margin:0}
 .menu i::after{width:16px;justify-self:end}
 .menu:hover{color:var(--hi)}
 .overlay .menu{background:none;padding:0 6px}
+.links{display:flex;align-items:center;gap:2px;padding-left:14px;border-left:1px solid rgba(247,199,162,.25)}
+.links a{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 13px;color:var(--mute);text-decoration:none;font-size:15px;transition:color .3s}
+.links a::after{content:"";position:absolute;left:50%;bottom:6px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--hi);opacity:0;transform:scale(.4);transition:opacity .3s,transform .3s}
+.links a:hover{color:var(--ink)}
+.links a.on{color:var(--ink)}
+.links a.on::after{opacity:1;transform:none}
+.cta.btn{min-height:40px;padding:0 20px;font-size:15px}
+@media(min-width:961px){.cur,.hv>.menu{display:none}.hv{gap:10px;padding-right:4px}}
+@media(max-width:960px){.hv .links,.hv .cta{display:none}}
 @media(max-width:760px){.hv{gap:12px;padding-left:16px}.cur{padding-left:12px;font-size:14px}.cur small,.hv .menu span{display:none}}
 .overlay{position:fixed;inset:0;z-index:40;display:grid;grid-template-rows:auto 1fr auto;padding:14px max(5vw,16px) 32px;background:var(--stars),linear-gradient(180deg,#0d2244,#081a3a 50%,#000);overflow-y:auto}
 .overlay[hidden]{display:none}
@@ -151,13 +161,15 @@ footer a:hover{color:var(--hi)}
 @media(max-width:860px){.split,.dgrid,.cgrid,.credits .over{grid-template-columns:minmax(0,1fr)}.split{text-align:center}.split .word,.split .desc{margin-inline:auto}}
 @media(max-width:600px){main{padding-top:68px;background:#050302}.hero{scroll-margin-top:68px}.keys{grid-template-columns:minmax(0,1fr)}.strip figure{flex-basis:88%}.pin{width:24px;height:24px;font-size:12px}}
 @media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cur{transition:none}.s1::after{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cur,.links a,.links a::after{transition:none}.s1::after{animation:none}}
 </style>
 </head>
 <body>
 <header class="nav" id="nav">
   <div class="hv">
     <a class="brand" href="#top"><img class="em copper" src="img/emblem.webp" alt=""><img class="wm copper" src="img/wordmark.webp" alt="CAELUM"></a>
+    <nav class="links" aria-label="Sections"><a href="#astrum" data-k="astrum">Astrum</a><a href="#aurora" data-k="aurora">Aurora</a><a href="#nox" data-k="nox">Nox</a><a href="#umbra" data-k="umbra">Umbra</a><a href="#detail" data-k="detail">Details</a></nav>
+    <a class="btn solid cta" href="#kontak">Request info</a>
     <p class="cur off" id="cur" aria-live="polite"></p>
     <button class="menu" type="button" data-open aria-controls="overlay" aria-expanded="false"><i></i><span>Menu</span></button>
   </div>
@@ -297,7 +309,8 @@ const cur=document.getElementById('cur');
 const labels=Object.fromEntries(T.map(t=>[t.k,`${t.name} <small>· ${t.mean}</small>`]));
 labels.detail='Astrum <small>· Up close</small>';labels.kontak='Request info';
 let shown='';
-const show=k=>{if(k===shown)return;shown=k;cur.classList.add('off');setTimeout(()=>{if(shown!==k)return;cur.innerHTML=k?labels[k]:'';cur.classList.toggle('off',!k)},matchMedia('(prefers-reduced-motion:reduce)').matches?0:220)};
+const navLinks=[...document.querySelectorAll('.links a')];
+const show=k=>{if(k===shown)return;shown=k;navLinks.forEach(a=>{const on=a.dataset.k===k;a.classList.toggle('on',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});cur.classList.add('off');setTimeout(()=>{if(shown!==k)return;cur.innerHTML=k?labels[k]:'';cur.classList.toggle('off',!k)},matchMedia('(prefers-reduced-motion:reduce)').matches?0:220)};
 const vis=new Map();
 const cio=new IntersectionObserver(es=>{es.forEach(e=>vis.set(e.target.id,e.intersectionRatio));let best='',r=.35;vis.forEach((v,k)=>{if(v>r){r=v;best=k}});show(best)},{threshold:[0,.2,.35,.5,.65,.8,1]});
 Object.keys(labels).forEach(k=>cio.observe(document.getElementById(k)));
