@@ -103,7 +103,6 @@
       app.insertAdjacentHTML('beforebegin', `
 <header class="nav" id="nav">
   <div class="hv">
-    <button class="back" type="button" id="backbtn" hidden><span aria-hidden="true">‹</span> Back</button>
     ${brand()}
     <nav class="topics" aria-label="Sections"><button type="button" id="serbtn" aria-expanded="false" aria-controls="sermenu">Series <span aria-hidden="true">▾</span></button><a href="about.html" data-k="about">About</a><a href="distribution.html" data-k="distribution">Distribution</a></nav>
     <a class="btn solid hcta" href="contact.html">Contact</a>
@@ -141,15 +140,12 @@
       document.getElementById('closemenu').addEventListener('click', () => C.router.close());
       serbtn.addEventListener('click', e => { e.stopPropagation(); sermenu.hidden ? C.router.open('series') : C.router.close(); });
       document.addEventListener('click', e => { if (!sermenu.hidden && !e.target.closest('#sermenu,#serbtn')) C.router.close(); });
-      document.getElementById('backbtn').addEventListener('click', () => C.router.back());
     },
 
-    // Called by the router each time a view is shown. canBack: there is an
-    // in-site step to go back to (otherwise Back on a series view goes home).
+    // Called by the router each time a view is shown.
     setView(k, labels, canBack) {
       const onHome = k === 'index';
       document.body.dataset.view = k;
-      document.getElementById('backbtn').hidden = onHome && !canBack;
       document.querySelectorAll('#sermenu a, #olist a').forEach(a => {
         const on = a.dataset.v === k;
         a.classList.toggle('on', on);
