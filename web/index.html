@@ -12,7 +12,7 @@
 /* VOICE occasion, cinematic then immersive: a brand film that opens onto the sky
    IDEA a film opening, then an altimeter climb: each screen is one layer of sky, from star to shadow
    PICTURE the opening film full width; then each series word huge in its own full-screen sky, Astrum beside the real unit
-   COLOUR film black into sky blue, deepening screen by screen to night with stars; copper is the one accent
+   COLOUR film black into bright sky, warm dawn, starry night, then eclipse black for Umbra; copper is the one accent
    TYPE Jost light; the meaning of each name is the display line
    LAYOUT film full width, title band under it; one screen per series; detail, contact, footer */
 :root{color-scheme:dark;--ink:#f4f7fc;--mute:#cdd9ec;--cu:#d39775;--hi:#f7c7a2;--line:rgba(255,255,255,.18);--surf:rgba(255,255,255,.08)}
@@ -55,10 +55,12 @@ p{margin:0}
 
 /* one series per screen */
 .screen{position:relative;min-height:100svh;display:grid;place-items:center;padding:96px max(5vw,16px) 72px;scroll-snap-align:start;overflow:hidden}
-.s1{background:linear-gradient(180deg,#2f7fcf,#2266b4)}
-.s2{background:linear-gradient(180deg,#2266b4,#164a8a)}
-.s3{background:var(--stars),linear-gradient(180deg,#164a8a,#0c2c5c)}
-.s4{background:var(--stars),linear-gradient(180deg,#0c2c5c,#030a1a)}
+.s1{background:radial-gradient(ellipse 70% 60% at 50% 20%,rgba(255,255,255,.18),transparent 70%),linear-gradient(180deg,#3a8ad6,#2a72c0)}
+.s2{background:radial-gradient(ellipse 80% 55% at 50% 112%,rgba(242,160,100,.5),rgba(242,160,100,.12) 55%,transparent 75%),linear-gradient(180deg,#2a72c0,#1a4d8c)}
+.s3{background:var(--stars),linear-gradient(180deg,#1a4d8c,#0a1f45 70%,#071631)}
+.s4{background:var(--stars),linear-gradient(180deg,#071631,#02050c 55%,#000)}
+.s4 .word{background:radial-gradient(circle closest-side,#000 0 66%,rgba(247,199,162,.6) 67.5%,rgba(211,151,117,.2) 72%,rgba(211,151,117,.06) 85%,transparent 100%)}
+.s4 .mean{text-shadow:0 2px 20px #000}
 .in{width:100%;max-width:1100px;text-align:center}
 .tag{display:inline-block;color:var(--hi);font-size:15px;margin-bottom:10px}
 .word{width:min(900px,100%);margin:0 auto;aspect-ratio:1200/320}
@@ -75,7 +77,7 @@ p{margin:0}
 
 
 /* astrum detail */
-.detail{background:#030a1a;padding:clamp(56px,8vw,112px) max(5vw,16px)}
+.detail{background:#000;padding:clamp(56px,8vw,112px) max(5vw,16px)}
 .detail h2,.contact h2{font-size:clamp(30px,4vw,46px)}
 .dgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);margin-top:36px;align-items:start}
 .panel{position:relative;border-radius:16px;overflow:hidden;background:#e9e7e4}
@@ -88,7 +90,7 @@ p{margin:0}
 .keys li.on{background:var(--surf);color:var(--ink)}
 .keys li strong{display:block;color:var(--ink);font-weight:400}
 .figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.figs div{background:#081530;padding:18px}
+.figs div{background:#0a1226;padding:18px}
 .figs b{display:block;font:300 42px/1 Jost,sans-serif;color:var(--hi)}
 .figs span{color:var(--mute);font-size:15px}
 table{width:100%;border-collapse:collapse;font-size:16px;margin-top:24px}
@@ -105,7 +107,7 @@ th{font-weight:400;color:var(--hi);width:38%;padding-right:14px}
 .strip figcaption{margin-top:8px;color:var(--mute);font-size:15px}
 
 /* contact */
-.contact{background:linear-gradient(180deg,#030a1a,#0c2c5c);padding:clamp(56px,8vw,112px) max(5vw,16px)}
+.contact{background:linear-gradient(180deg,#000,#0a1f45);padding:clamp(56px,8vw,112px) max(5vw,16px)}
 .cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px)}
 .cgrid .em{width:96px;margin-bottom:20px}
 .cgrid p{color:var(--mute);margin-top:14px}
@@ -117,7 +119,7 @@ input,select,textarea{font:400 16px Jost,sans-serif;color:#0b2a4a;background:#fb
 textarea{min-height:90px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--hi);outline-offset:0}
 .ok{color:var(--hi);font-size:15px;min-height:1.5em}
-footer{padding:32px max(5vw,16px);background:#0c2c5c;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+footer{padding:32px max(5vw,16px);background:#0a1f45;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between}
 footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
 footer a{color:var(--mute);text-decoration:none}
@@ -144,7 +146,7 @@ footer a:hover{color:var(--hi)}
   <div class="over">
     <h1>Langit dalam empat seri amplifier</h1>
     <div>
-      <p>Caelum berarti langit. Astrum sang bintang, Aurora sang cahaya fajar, Nox sang malam, dan Umbra sang bayangan. Gulir untuk naik dari seri pertama sampai yang tertinggi.</p>
+      <p>Caelum berarti langit, angkasa: payung untuk semua seri, karena semuanya adalah benda atau fase di langit. Gulir untuk naik dari bintang sampai bayangan inti. Makin tinggi serinya, makin gelap langitnya.</p>
       <div class="cta"><a class="btn solid" href="#astrum">Mulai dari Astrum</a><a class="btn" href="#kontak">Minta info</a></div>
     </div>
   </div>
@@ -197,7 +199,7 @@ footer a:hover{color:var(--hi)}
   <div class="wrap">
     <a class="brand" href="#top"><img class="em" src="img/emblem.webp" alt="" style="width:22px"><img src="img/wordmark.webp" alt="CAELUM" style="width:130px"></a>
     <nav><a href="#astrum">Astrum</a><a href="#aurora">Aurora</a><a href="#nox">Nox</a><a href="#umbra">Umbra</a><a href="#kontak">Kontak</a></nav>
-    <span>© 2026 CAELUM. Caelum: langit.</span>
+    <span>© 2026 CAELUM. Caelum: langit, angkasa.</span>
   </div>
 </footer>
 

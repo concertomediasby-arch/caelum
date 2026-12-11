@@ -1,10 +1,10 @@
 // Shared data and the layout picker for every CAELUM layout preview page.
 window.CAELUM = {
   tiers: [
-    {k: 'astrum', n: 1, name: 'Astrum', mean: 'Bintang', lvl: 'Seri 1, titik awal', d: 'Titik cahaya pertama yang terlihat di langit. Astrum adalah pintu masuk ke CAELUM: amplifier empat kanal dengan panel depan ringkas.'},
-    {k: 'aurora', n: 2, name: 'Aurora', mean: 'Cahaya fajar', lvl: 'Seri 2', d: 'Cahaya yang menyapu langit setelah bintang. Aurora adalah langkah naik pertama dari Astrum.'},
-    {k: 'nox', n: 3, name: 'Nox', mean: 'Malam', lvl: 'Seri 3', d: 'Saat langit hening dan terasa luas. Nox untuk sistem yang mengejar latar tenang dan panggung suara yang lapang.'},
-    {k: 'umbra', n: 4, name: 'Umbra', mean: 'Bayangan', lvl: 'Seri 4, tertinggi', d: 'Bagian langit yang paling dalam dan paling pekat. Umbra adalah puncak CAELUM, untuk sistem yang menuntut kendali sampai detail terdalam.'}
+    {k: 'astrum', n: 1, name: 'Astrum', mean: 'Bintang', lvl: 'Seri 1, titik awal', d: 'Seri pertama: titik cahaya, awal perjalanan. Amplifier empat kanal dengan panel depan ringkas.'},
+    {k: 'aurora', n: 2, name: 'Aurora', mean: 'Fajar, cahaya pagi', lvl: 'Seri 2', d: 'Naik satu tingkat: cahaya yang lebih luas dan hangat.'},
+    {k: 'nox', n: 3, name: 'Nox', mean: 'Malam', lvl: 'Seri 3', d: 'Masuk ke kedalaman: tenaga yang lebih gelap dan besar.'},
+    {k: 'umbra', n: 4, name: 'Umbra', mean: 'Bayangan inti', lvl: 'Seri 4, tertinggi', d: 'Bagian bayangan yang paling pekat, seperti bayangan tergelap saat gerhana. Seri tertinggi: puncak kedalaman dan tenaga.'}
   ],
   figs: [['4', 'kanal, CH1 sampai CH4'], ['4', 'input RCA berlapis emas'], ['2', 'kontrol LEVEL, satu per pasang kanal'], ['8', 'terminal speaker sekrup, (+) dan (−)']],
   spec: [
