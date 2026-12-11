@@ -329,3 +329,60 @@ body{animation:page-in .7s cubic-bezier(.4,0,.2,1) both}
   .film,.fcap,.reel{max-width:1160px}
   .sky{max-width:900px}
 }
+
+/* phones and small tablets: fluid sizes between a 320px and a 760px wide
+   screen, an even rhythm between sections and a comfortable line height */
+@media(max-width:760px){
+  body{font-size:clamp(15.5px,3.9vw,17px);line-height:1.55}
+  .screen{min-height:80svh;padding:92px 20px 64px}
+  .shero{min-height:92svh}
+  .screen>.next{bottom:18px;font-size:13.5px}
+  .tag{font-size:13.5px;margin-bottom:6px}
+  .word{width:min(100%,460px)}
+  .mean{font-size:clamp(30px,8.6vw,44px);margin-top:6px}
+  .desc{margin-top:12px;line-height:1.55}
+  .screen .in>.btn,.shero .cta{margin-top:20px}
+  .split .ph{margin-top:8px}
+  .btn{min-height:46px;padding:0 20px;font-size:15px}
+  .cta{gap:10px}
+  .credits{padding:32px 20px 48px}
+  .credits .over{gap:16px}
+  .credits h1{font-size:clamp(28px,8vw,38px)}
+  .credits p{margin-bottom:18px}
+  .story,.detail,.media,.line,.contact{padding:56px 20px}
+  .reach{padding:52px 20px}
+  .story h2{font-size:clamp(28px,7.6vw,36px)}
+  .story p{font-size:inherit;margin-bottom:12px}
+  .sgrid{gap:14px}
+  .detail h2,.contact h2,.reach h2,.media h2,.line h2{font-size:clamp(26px,7vw,34px)}
+  .media h2{margin-bottom:18px}
+  .gal{margin-top:36px}
+  .gal h3{font-size:clamp(20px,5.6vw,24px)}
+  .dgrid{margin-top:24px;gap:28px}
+  .keys{margin-top:14px}
+  .keys li{padding:8px;font-size:14.5px}
+  .figs b{font-size:32px}
+  .figs div{padding:14px}
+  table{font-size:15px;margin-top:20px}
+  th,td{padding:10px 0}
+  .cgrid{gap:24px}
+  .cgrid .em{width:60px;margin-bottom:14px}
+  .cgrid p{margin-top:10px}
+  form{gap:12px;padding:18px}
+  label{font-size:14px;gap:5px}
+  input,select,textarea{font-size:16px;min-height:46px;padding:10px 13px}
+  textarea{min-height:104px}
+  .ok{min-height:0}
+  .ok:empty{display:none}
+  .sent{padding:20px}
+  .ladder{margin:24px 0 22px;gap:10px}
+  .ladder a{padding:16px 12px;gap:8px}
+  .film{border-radius:12px}
+  .fcap{font-size:14.5px}
+  footer{padding:28px 20px calc(28px + env(safe-area-inset-bottom))}
+  footer .wrap{display:grid;gap:16px}
+  footer nav{display:grid;grid-template-columns:repeat(3,max-content);gap:10px 24px}
+  .overlay ol a{padding:12px 0;gap:12px}
+  .overlay ol a span{font-size:clamp(28px,8vw,36px)}
+  .overlay ol a small{font-size:14px}
+}
