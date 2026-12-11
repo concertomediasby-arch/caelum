@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="id" data-nopicker>
+<html lang="en" data-nopicker>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CAELUM amplifier</title>
-<meta name="claude:search" content="Website amplifier mobil CAELUM: dibuka dengan video merek selebar layar, lalu setiap seri mengisi satu layar penuh, Astrum, Aurora, Nox dan Umbra, dengan langit yang makin gelap saat digulir. Ada panel depan Astrum berketerangan, galeri, spesifikasi dan formulir minta info. Biru langit dengan huruf tembaga timbul.">
+<meta name="claude:search" content="Website for CAELUM car amplifiers: it opens with a full-width brand film, then each series fills one full screen, Astrum, Aurora, Nox and Umbra, with a sky that darkens as you scroll, from stars and sunrise to night and an eclipse. It also has an annotated Astrum front panel, gallery, specifications and an info request form. Sky blue to black with embossed copper lettering.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -143,20 +143,20 @@ footer a:hover{color:var(--hi)}
 <body>
 <header class="nav" id="nav">
   <a class="brand" href="#top"><img class="em copper" src="img/emblem.webp" alt=""><img class="wm copper" src="img/wordmark.webp" alt="CAELUM"></a>
-  <ul><li><a href="#astrum">Seri</a></li><li><a href="#detail">Astrum</a></li><li><a href="#detail">Spesifikasi</a></li><li class="k"><a class="btn" href="#kontak">Minta info</a></li></ul>
+  <ul><li><a href="#astrum">Series</a></li><li><a href="#detail">Astrum</a></li><li><a href="#detail">Specifications</a></li><li class="k"><a class="btn" href="#kontak">Request info</a></li></ul>
 </header>
 
 <main id="top">
 <section class="hero">
-  <video id="film" src="media/caelum-opening.mp4" poster="media/caelum-opening-poster.webp" muted playsinline loop preload="metadata" aria-label="Video pembuka CAELUM: Astrum, Aurora, Nox, Umbra, lalu logo CAELUM"></video>
-  <div class="fctl"><button id="play" type="button">Putar</button><button id="snd" type="button">Nyalakan suara</button></div>
+  <video id="film" src="media/caelum-opening.mp4" poster="media/caelum-opening-poster.webp" muted playsinline loop preload="metadata" aria-label="CAELUM opening film: Astrum, Aurora, Nox, Umbra, then the CAELUM logo"></video>
+  <div class="fctl"><button id="play" type="button">Play</button><button id="snd" type="button">Sound on</button></div>
 </section>
 <section class="credits">
   <div class="over">
-    <h1>Langit dalam empat seri amplifier</h1>
+    <h1>The sky, in four amplifier series</h1>
     <div>
-      <p>Caelum berarti langit, angkasa: payung untuk semua seri, karena semuanya adalah benda atau fase di langit. Gulir untuk naik dari bintang sampai bayangan inti. Makin tinggi serinya, makin gelap langitnya.</p>
-      <div class="cta"><a class="btn solid" href="#astrum">Mulai dari Astrum</a><a class="btn" href="#kontak">Minta info</a></div>
+      <p>Caelum is Latin for the sky, the heavens: the umbrella over every series, each one a body or phase of the sky. Scroll to rise from the star to the core shadow. The higher the series, the darker the sky.</p>
+      <div class="cta"><a class="btn solid" href="#astrum">Start with Astrum</a><a class="btn" href="#kontak">Request info</a></div>
     </div>
   </div>
 </section>
@@ -165,10 +165,10 @@ footer a:hover{color:var(--hi)}
 
 <section class="detail" id="detail">
   <div class="wrap">
-    <h2>Astrum, dari dekat</h2>
+    <h2>Astrum, up close</h2>
     <div class="dgrid">
       <div>
-        <div class="panel" id="panel"><img src="img/astrum-front.webp" alt="Panel depan CAELUM Astrum: dua kontrol LEVEL, empat input RCA, dua blok terminal speaker dan logo CAELUM ASTRUM"></div>
+        <div class="panel" id="panel"><img src="img/astrum-front.webp" alt="CAELUM Astrum front panel: two LEVEL controls, four RCA inputs, two speaker terminal blocks and the CAELUM ASTRUM logo"></div>
         <ul class="keys" id="keys"></ul>
       </div>
       <div>
@@ -178,10 +178,10 @@ footer a:hover{color:var(--hi)}
       </div>
     </div>
     <div class="gal">
-      <h3>Astrum dari setiap sisi</h3>
-      <div class="ctrl"><button class="btn" id="prev" type="button" aria-label="Foto sebelumnya">‹</button><button class="btn" id="next" type="button" aria-label="Foto berikutnya">›</button></div>
+      <h3>Astrum from every side</h3>
+      <div class="ctrl"><button class="btn" id="prev" type="button" aria-label="Previous photo">‹</button><button class="btn" id="next" type="button" aria-label="Next photo">›</button></div>
     </div>
-    <div class="strip" id="strip" tabindex="0" aria-label="Galeri foto Astrum"></div>
+    <div class="strip" id="strip" tabindex="0" aria-label="Astrum photo gallery"></div>
   </div>
 </section>
 
@@ -189,16 +189,16 @@ footer a:hover{color:var(--hi)}
   <div class="wrap cgrid">
     <div>
       <img class="em copper" src="img/emblem.webp" alt="">
-      <h2>Seri mana yang pas untukmu?</h2>
-      <p>Tinggalkan nama dan kotamu. Kami bantu pilih dari Astrum sampai Umbra dan arahkan ke pemasang terdekat.</p>
+      <h2>Which series is right for you?</h2>
+      <p>Leave your name and city. We will help you choose from Astrum to Umbra and point you to your nearest installer.</p>
     </div>
     <form id="form" novalidate>
-      <label>Nama<input id="f-nama" autocomplete="name"></label>
-      <label>Kota<input id="f-kota" autocomplete="address-level2"></label>
-      <label>No. WhatsApp<input id="f-wa" inputmode="tel" autocomplete="tel"></label>
-      <label>Seri yang diminati<select id="f-seri"><option>Astrum</option><option>Aurora</option><option>Nox</option><option>Umbra</option><option>Belum tahu</option></select></label>
-      <label class="w">Mobil dan sistem audio sekarang<textarea id="f-pesan" placeholder="Contoh: Toyota Fortuner 2022, head unit bawaan, ingin upgrade speaker depan"></textarea></label>
-      <button class="btn solid" type="submit">Kirim permintaan</button>
+      <label>Name<input id="f-nama" autocomplete="name"></label>
+      <label>City<input id="f-kota" autocomplete="address-level2"></label>
+      <label>WhatsApp number<input id="f-wa" inputmode="tel" autocomplete="tel"></label>
+      <label>Series of interest<select id="f-seri"><option>Astrum</option><option>Aurora</option><option>Nox</option><option>Umbra</option><option>Not sure yet</option></select></label>
+      <label class="w">Your car and current audio system<textarea id="f-pesan" placeholder="For example: Toyota Fortuner 2022, stock head unit, looking to upgrade the front speakers"></textarea></label>
+      <button class="btn solid" type="submit">Send request</button>
       <p class="ok" id="ok" role="status"></p>
     </form>
   </div>
@@ -207,8 +207,8 @@ footer a:hover{color:var(--hi)}
 <footer>
   <div class="wrap">
     <a class="brand" href="#top"><img class="em" src="img/emblem.webp" alt="" style="width:22px"><img src="img/wordmark.webp" alt="CAELUM" style="width:130px"></a>
-    <nav><a href="#astrum">Astrum</a><a href="#aurora">Aurora</a><a href="#nox">Nox</a><a href="#umbra">Umbra</a><a href="#kontak">Kontak</a></nav>
-    <span>© 2026 CAELUM. Caelum: langit, angkasa.</span>
+    <nav><a href="#astrum">Astrum</a><a href="#aurora">Aurora</a><a href="#nox">Nox</a><a href="#umbra">Umbra</a><a href="#kontak">Contact</a></nav>
+    <span>© 2026 CAELUM. Caelum: the sky, the heavens.</span>
   </div>
 </footer>
 
@@ -222,21 +222,21 @@ root.style.setProperty('--stars',`url("data:image/svg+xml,${encodeURIComponent(`
 
 const T=C.tiers;
 document.getElementById('screens').innerHTML=T.map((t,i)=>{
-  const nx=T[i+1]?`<a class="next" href="#${T[i+1].k}">↓ Naik ke ${T[i+1].name}</a>`:'<a class="next" href="#detail">↓ Detail Astrum</a>';
+  const nx=T[i+1]?`<a class="next" href="#${T[i+1].k}">↓ Up to ${T[i+1].name}</a>`:'<a class="next" href="#detail">↓ Astrum details</a>';
   return t.k==='astrum'?`
 <section class="screen s${i+1}" id="${t.k}"><div class="in split">
-  <div><span class="tag">${t.lvl}</span><img class="word copper" src="img/word-${t.k}.webp" alt="${t.name.toUpperCase()}"><h2 class="mean">${t.mean}</h2><p class="desc">${t.d}</p><a class="btn solid" href="#detail">Detail Astrum</a></div>
-  <div class="ph"><img src="img/astrum-front.webp" alt="Panel depan CAELUM Astrum"></div>
+  <div><span class="tag">${t.lvl}</span><img class="word copper" src="img/word-${t.k}.webp" alt="${t.name.toUpperCase()}"><h2 class="mean">${t.mean}</h2><p class="desc">${t.d}</p><a class="btn solid" href="#detail">Astrum details</a></div>
+  <div class="ph"><img src="img/astrum-front.webp" alt="CAELUM Astrum front panel"></div>
 </div>${nx}</section>`:`
 <section class="screen s${i+1}" id="${t.k}"><div class="in">
   <span class="tag">${t.lvl}</span><img class="word copper" src="img/word-${t.k}.webp" alt="${t.name.toUpperCase()}" loading="lazy"><h2 class="mean">${t.mean}</h2><p class="desc">${t.d}</p>
 </div>${nx}</section>`}).join('');
 
 const pins=[
-  {x:33.4,y:35,t:'Kontrol LEVEL',d:'Atur gain dari MIN ke MAX. Kiri untuk CH1 dan CH2, kanan untuk CH3 dan CH4.'},
-  {x:48.5,y:36,t:'Input RCA CH1 sampai CH4',d:'Empat soket RCA berlapis emas untuk sinyal dari head unit atau prosesor.'},
-  {x:36.5,y:66,t:'Terminal speaker',d:'Dua blok terminal sekrup, (+) dan (−) untuk setiap kanal.'},
-  {x:51.2,y:72,t:'Plakat CAELUM ASTRUM',d:'Emblem berlian dan nama seri tercetak di tengah panel depan.'}
+  {x:33.4,y:35,t:'LEVEL controls',d:'Set the gain from MIN to MAX. Left for CH1 and CH2, right for CH3 and CH4.'},
+  {x:48.5,y:36,t:'RCA inputs CH1 to CH4',d:'Four gold-plated RCA sockets for the signal from a head unit or processor.'},
+  {x:36.5,y:66,t:'Speaker terminals',d:'Two screw terminal blocks, (+) and (−) for every channel.'},
+  {x:51.2,y:72,t:'CAELUM ASTRUM badge',d:'The diamond emblem and series name, printed at the center of the front panel.'}
 ];
 const panel=document.getElementById('panel'),keys=document.getElementById('keys');
 panel.insertAdjacentHTML('beforeend',pins.map((p,i)=>`<button class="pin" type="button" data-i="${i}" style="left:${p.x}%;top:${p.y}%" aria-label="${p.t}">${i+1}</button>`).join(''));

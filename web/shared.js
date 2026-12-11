@@ -1,29 +1,29 @@
 // Shared data and the layout picker for every CAELUM layout preview page.
 window.CAELUM = {
   tiers: [
-    {k: 'astrum', n: 1, name: 'Astrum', mean: 'Bintang', lvl: 'Seri 1, titik awal', d: 'Seri pertama: titik cahaya, awal perjalanan. Amplifier empat kanal dengan panel depan ringkas.'},
-    {k: 'aurora', n: 2, name: 'Aurora', mean: 'Fajar, cahaya pagi', lvl: 'Seri 2', d: 'Naik satu tingkat: cahaya yang lebih luas dan hangat.'},
-    {k: 'nox', n: 3, name: 'Nox', mean: 'Malam', lvl: 'Seri 3', d: 'Masuk ke kedalaman: tenaga yang lebih gelap dan besar.'},
-    {k: 'umbra', n: 4, name: 'Umbra', mean: 'Bayangan inti', lvl: 'Seri 4, tertinggi', d: 'Bagian bayangan yang paling pekat, seperti bayangan tergelap saat gerhana. Seri tertinggi: puncak kedalaman dan tenaga.'}
+    {k: 'astrum', n: 1, name: 'Astrum', mean: 'Star', lvl: 'Series 1, the starting point', d: 'The first series: a point of light, the start of the journey. A four-channel amplifier with a compact front panel.'},
+    {k: 'aurora', n: 2, name: 'Aurora', mean: 'Dawn, morning light', lvl: 'Series 2', d: 'One step up: a wider, warmer light.'},
+    {k: 'nox', n: 3, name: 'Nox', mean: 'Night', lvl: 'Series 3', d: 'Into the depths: darker, greater power.'},
+    {k: 'umbra', n: 4, name: 'Umbra', mean: 'The core shadow', lvl: 'Series 4, the flagship', d: 'The deepest part of a shadow, like the darkest shadow of an eclipse. The highest series: the peak of depth and power.'}
   ],
-  figs: [['4', 'kanal, CH1 sampai CH4'], ['4', 'input RCA berlapis emas'], ['2', 'kontrol LEVEL, satu per pasang kanal'], ['8', 'terminal speaker sekrup, (+) dan (−)']],
+  figs: [['4', 'channels, CH1 to CH4'], ['4', 'gold-plated RCA inputs'], ['2', 'LEVEL controls, one per channel pair'], ['8', 'screw speaker terminals, (+) and (−)']],
   spec: [
-    ['Seri', 'Astrum, seri 1 dari 4'],
-    ['Kanal', '4, berlabel CH1, CH2, CH3, CH4'],
-    ['Input sinyal', '4 × RCA berlapis emas'],
-    ['Pengatur gain', '2 × LEVEL (MIN sampai MAX): CH1/CH2 dan CH3/CH4'],
-    ['Output speaker', '2 blok terminal sekrup, (+) dan (−) untuk setiap kanal'],
-    ['Terminal daya', 'Di sisi samping unit'],
-    ['Finishing', 'Tutup hijau gelap, bodi hitam, plakat dan sekrup berwarna emas'],
-    ['Pemasangan', 'Braket kaki berlubang di keempat sudut']
+    ['Series', 'Astrum, series 1 of 4'],
+    ['Channels', '4, labeled CH1, CH2, CH3, CH4'],
+    ['Signal input', '4 × gold-plated RCA'],
+    ['Gain control', '2 × LEVEL (MIN to MAX): CH1/CH2 and CH3/CH4'],
+    ['Speaker output', '2 screw terminal blocks, (+) and (−) for each channel'],
+    ['Power terminal', 'On the side of the unit'],
+    ['Finish', 'Dark green top, black body, gold-colored badge and screws'],
+    ['Mounting', 'Slotted bracket feet at all four corners']
   ],
-  specNote: 'Disusun dari foto unit. Data daya, impedansi minimum dan dimensi belum dimasukkan di preview ini.',
+  specNote: 'Compiled from photos of the unit. Power output, minimum impedance and dimensions are not yet included in this preview.',
   shots: [
-    {f: 'front', c: 'Panel depan: semua koneksi di satu sisi.'},
-    {f: 'angle', c: 'Sudut depan: soket RCA dan terminal berlapis emas.'},
-    {f: 'top', c: 'Tampak atas: tutup hijau gelap dengan plakat CAELUM.'},
-    {f: 'side-left', c: 'Tampak atas dari sudut, panel depan di ujung kanan.'},
-    {f: 'side-right', c: 'Sisi terminal daya, dengan braket pemasangan di kedua ujung.'}
+    {f: 'front', c: 'Front panel: every connection on one side.'},
+    {f: 'angle', c: 'Three-quarter front view: gold-plated RCA sockets and terminals.'},
+    {f: 'top', c: 'Top view: dark green lid with the CAELUM badge.'},
+    {f: 'side-left', c: 'Angled top view, front panel at the right end.'},
+    {f: 'side-right', c: 'Power terminal side, with mounting brackets at both ends.'}
   ],
   // Wire a contact form whose fields carry the ids <prefix>-nama and <prefix>-seri.
   form(formId, okId, prefix) {
@@ -32,15 +32,15 @@ window.CAELUM = {
     form.addEventListener('submit', e => {
       e.preventDefault();
       const nama = document.getElementById(prefix + '-nama').value.trim();
-      if (!nama) { ok.textContent = 'Isi nama dulu, ya.'; document.getElementById(prefix + '-nama').focus(); return; }
-      ok.textContent = `Terima kasih, ${nama}. Ini masih preview, jadi permintaan untuk seri ${document.getElementById(prefix + '-seri').value} belum benar-benar terkirim.`;
+      if (!nama) { ok.textContent = 'Please enter your name.'; document.getElementById(prefix + '-nama').focus(); return; }
+      ok.textContent = `Thank you, ${nama}. This is still a preview, so your request has not actually been sent.`;
     });
   },
   // Play/pause + sound toggle for a muted autoplay film.
   film(videoId, playId, soundId) {
     const v = document.getElementById(videoId), play = document.getElementById(playId), snd = document.getElementById(soundId);
     if (!v) return;
-    const sync = () => { if (play) play.textContent = v.paused ? 'Putar' : 'Jeda'; if (snd) snd.textContent = v.muted ? 'Nyalakan suara' : 'Matikan suara'; };
+    const sync = () => { if (play) play.textContent = v.paused ? 'Play' : 'Pause'; if (snd) snd.textContent = v.muted ? 'Sound on' : 'Sound off'; };
     if (play) play.addEventListener('click', () => { v.paused ? v.play().catch(() => {}) : v.pause(); });
     if (snd) snd.addEventListener('click', () => { if (v.muted) { v.muted = false; v.currentTime = 0; v.play().catch(() => {}); } else v.muted = true; sync(); });
     ['play', 'pause', 'volumechange'].forEach(ev => v.addEventListener(ev, sync));
@@ -53,11 +53,11 @@ window.CAELUM = {
 (() => {
   if (document.documentElement.hasAttribute('data-nopicker')) return;
   const pages = [
-    ['index.html', '★', 'Final: sinematik + satu seri satu layar'],
-    ['layout-klasik.html', 'A', 'Klasik'],
-    ['layout-sinematik.html', 'B', 'Sinematik'],
-    ['layout-seri.html', 'C', 'Satu seri satu layar'],
-    ['layout-katalog.html', 'D', 'Katalog']
+    ['index.html', '★', 'Final: cinematic + one series per screen'],
+    ['layout-klasik.html', 'A', 'Classic'],
+    ['layout-sinematik.html', 'B', 'Cinematic'],
+    ['layout-seri.html', 'C', 'One series per screen'],
+    ['layout-katalog.html', 'D', 'Catalog']
   ];
   const here = (location.pathname.split('/').pop() || 'index.html');
   const cur = pages.find(p => p[0] === here) || pages[1];
@@ -73,7 +73,7 @@ window.CAELUM = {
 .lp nav a:not([aria-current]) b{background:transparent;color:#f7c7a2;box-shadow:inset 0 0 0 1px rgba(247,199,162,.6)}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   const box = document.createElement('div'); box.className = 'lp';
-  box.innerHTML = `<nav id="lp-list" aria-label="Pilih layout" hidden>${pages.map(p => `<a href="${p[0]}"${p === cur ? ' aria-current="page"' : ''}><b>${p[1]}</b>${p[2]}</a>`).join('')}</nav>
+  box.innerHTML = `<nav id="lp-list" aria-label="Choose a layout" hidden>${pages.map(p => `<a href="${p[0]}"${p === cur ? ' aria-current="page"' : ''}><b>${p[1]}</b>${p[2]}</a>`).join('')}</nav>
 <button type="button" aria-expanded="false" aria-controls="lp-list"><b>${cur[1]}</b>Layout: ${cur[2]}</button>`;
   document.body.appendChild(box);
   const list = box.querySelector('nav'), btn = box.querySelector('button');
