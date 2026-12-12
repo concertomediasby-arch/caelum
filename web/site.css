@@ -144,6 +144,7 @@ th{font-weight:400;color:var(--hi);width:38%;padding-right:14px}
 .reach{position:relative;isolation:isolate;background:radial-gradient(ellipse 60% 50% at 50% 55%,rgba(16,44,94,.85),transparent 100%),linear-gradient(180deg,#000 0%,#020611 18%,#05112a 50%,#030a1c 100%);padding:clamp(56px,8vw,112px) max(5vw,16px);text-align:center}
 .reach h2{font-size:clamp(30px,4vw,46px)}
 .reach,.detail{scroll-margin-top:28px}
+#specs{scroll-margin-top:110px}
 .sample{display:inline-block;margin-top:18px;font-size:13px;color:var(--mute)}
 .ico{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;color:var(--hi);background:rgba(247,199,162,.1);box-shadow:inset 0 0 0 1px rgba(247,199,162,.3)}
 .sky{position:relative;max-width:900px;margin:28px auto 0;aspect-ratio:16/9}

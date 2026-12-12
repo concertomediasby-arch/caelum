@@ -24,7 +24,7 @@ function build(el, k, i, t) {
   const hero = k === 'astrum' ? `
 <section class="screen s${i + 1} shero" id="hero"><div class="in split">
   <div><span class="tag">${t.lvl}</span><img class="word copper" src="img/word-${k}.webp" alt="${t.name.toUpperCase()}"><h1 class="mean">${t.mean}</h1><p class="desc">${t.d}</p>
-  <div class="cta"><a class="btn solid" href="#detail">See the front panel</a><a class="btn ask" href="${C.ask(t.name)}" target="_blank" rel="noopener">Distribution inquiry</a></div></div>
+  <div class="cta"><a class="btn solid ask price" href="${C.ask(t.name)}" target="_blank" rel="noopener" aria-label="Price ${t.price}, ask David on WhatsApp">${t.price}</a><a class="btn" href="#specs">Specification</a></div></div>
   <div class="ph"><img src="img/astrum-side-left.webp" alt="CAELUM Astrum seen from above at an angle: dark green lid with the gold CAELUM badge, front panel at the right end"></div>
 </div><a class="next" href="#story">↓ The name</a></section>` : `
 <section class="screen s${i + 1} shero" id="hero"><div class="in">
