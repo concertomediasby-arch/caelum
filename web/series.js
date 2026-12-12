@@ -39,20 +39,28 @@ function build(el, k, i, t) {
 </div></section>`;
 
   const detail = k === 'astrum' ? `
-<section class="detail" id="detail">
-  <div class="wrap">
-    <h2>Astrum, up close</h2>
-    <div class="dgrid">
-      <div>
-        <div class="panel" id="panel"><img src="img/astrum-front.webp" alt="CAELUM Astrum front panel: two LEVEL controls, four RCA inputs, two speaker terminal blocks and the CAELUM ASTRUM logo"></div>
-        <ul class="keys" id="keys"></ul>
+<section class="detail pd" id="detail">
+  <div class="wrap pdgrid">
+    <div class="pdgal">
+      <div class="pdstage" id="pdstage" tabindex="0" aria-roledescription="carousel" aria-label="${t.name} photos">
+        <button class="pdimg" type="button" id="pdopen" aria-label="Open the photo full screen"><img id="pdimg" alt=""></button>
+        <button class="pdnav prev" type="button" id="pdp" aria-label="Previous photo">‹</button>
+        <button class="pdnav nextp" type="button" id="pdn" aria-label="Next photo">›</button>
+        <span class="pdcount" id="pdcount" aria-live="polite"></span>
       </div>
-      <div>
-        <div class="figs" id="figs"></div>
-        <table id="specs"><tbody id="spec"></tbody></table>
-        <p class="note" id="note"></p>
-      </div>
+      <p class="pdcap" id="pdcap"></p>
+      <div class="thumbs" id="thumbs"></div>
     </div>
+    <aside class="pdinfo">
+      <span class="eyebrow">CAELUM · Class AB power amplifier</span>
+      <h2>${t.name}</h2>
+      <p class="pdsub">4-channel amplifier · Series ${t.n} of ${T.length}</p>
+      <div class="pdacts"><a class="btn solid ask" href="${C.ask(t.name)}" target="_blank" rel="noopener">Distribution inquiry</a><a class="btn" href="#line">Compare series</a></div>
+      <div class="sphead"><span>Specifications</span><span class="badge">✓ Official CAELUM data</span></div>
+      <table id="specs" class="spt"><tbody id="spec"></tbody></table>
+      <p class="note" id="note"></p>
+      <p class="maker"><span aria-hidden="true">✓</span> Official CAELUM product · made by ${C.contact.company}, Korea</p>
+    </aside>
   </div>
 </section>` : `
 <section class="detail soon" id="detail">
@@ -115,21 +123,6 @@ function build(el, k, i, t) {
   el.innerHTML = hero + storyHtml + detail + media + line;
 
   if (k === 'astrum') {
-    const pins = [
-      {x: 23.7, y: 23.3, t: 'LEVEL controls', d: 'Set the gain from MIN to MAX. Left for CH1 and CH2, right for CH3 and CH4.'},
-      {x: 46.9, y: 24.6, t: 'RCA inputs CH1 to CH4', d: 'Four gold-plated RCA sockets for the signal from a head unit or processor.'},
-      {x: 28.4, y: 66, t: 'Speaker terminals', d: 'Two screw terminal blocks, (+) and (−) for every channel.'},
-      {x: 51, y: 74.3, t: 'CAELUM ASTRUM badge', d: 'The diamond emblem and series name, printed at the center of the front panel.'}
-    ];
-    const panel = $('panel'), keys = $('keys');
-    panel.insertAdjacentHTML('beforeend', pins.map((p, n) => `<button class="pin" type="button" data-i="${n}" style="left:${p.x}%;top:${p.y}%" aria-label="${p.t}">${n + 1}</button>`).join(''));
-    keys.innerHTML = pins.map((p, n) => `<li data-i="${n}"><b>${n + 1}</b><span><strong>${p.t}</strong>${p.d}</span></li>`).join('');
-    const pick = n => el.querySelectorAll('.pin,.keys li').forEach(el => el.classList.toggle('on', el.dataset.i == n));
-    panel.addEventListener('click', e => { const b = e.target.closest('.pin'); if (b) pick(b.dataset.i); });
-    keys.addEventListener('click', e => { const l = e.target.closest('li'); if (l) pick(l.dataset.i); });
-    keys.addEventListener('mouseover', e => { const l = e.target.closest('li'); if (l) pick(l.dataset.i); });
-    pick(0);
-    $('figs').innerHTML = C.figs.map(f => `<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
     $('spec').innerHTML = C.spec.map(r => `<tr><th scope="row">${r[0]}</th><td>${r[1]}</td></tr>`).join('');
     $('note').textContent = C.specNote;
   }
@@ -185,6 +178,42 @@ function build(el, k, i, t) {
     lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(cur - 1); if (e.key === 'ArrowRight') go(cur + 1); });
     const one = photos.length < 2;
     $('lbp').hidden = one; $('lbnx').hidden = one;
+  }
+
+  // product gallery (Astrum): one large photo, arrows, a counter and thumbnails;
+  // the large photo opens the full-screen viewer
+  const stage = $('pdstage');
+  if (stage && photos.length) {
+    const pimg = $('pdimg'), thumbs = $('thumbs');
+    let pc = 0;
+    thumbs.innerHTML = photos.map((p, n) => `<button type="button" data-n="${n}" aria-label="Photo ${n + 1}: ${(p.c || '').replace(/"/g, '&quot;')}"><img src="${p.src}" alt="" loading="lazy"></button>`).join('');
+    const showP = n => {
+      pc = (n + photos.length) % photos.length;
+      const p = photos[pc];
+      pimg.src = p.src; pimg.alt = p.c || `${t.name} photo ${pc + 1}`;
+      stage.classList.toggle('scene', !!p.scene);
+      $('pdcount').textContent = `${pc + 1} / ${photos.length}`;
+      $('pdcap').textContent = p.c || '';
+      thumbs.querySelectorAll('button').forEach((b, i) => b.toggleAttribute('aria-current', i === pc));
+      const cur = thumbs.children[pc];
+      if (cur) thumbs.scrollTo({left: cur.offsetLeft - (thumbs.clientWidth - cur.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth'});
+    };
+    const one = photos.length < 2;
+    $('pdp').hidden = one; $('pdn').hidden = one; thumbs.hidden = one;
+    $('pdp').addEventListener('click', () => showP(pc - 1));
+    $('pdn').addEventListener('click', () => showP(pc + 1));
+    thumbs.addEventListener('click', e => { const b = e.target.closest('button[data-n]'); if (b) showP(+b.dataset.n); });
+    stage.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); showP(pc - 1); } if (e.key === 'ArrowRight') { e.preventDefault(); showP(pc + 1); } });
+    $('pdopen').addEventListener('click', () => { if (overlays.lb) C.router.open('lb', pc); });
+    // swipe left or right on the photo (not from the screen edge, which means Back)
+    let sx = null, sy = 0;
+    stage.addEventListener('touchstart', e => { const x = e.touches[0].clientX; sx = x < 28 ? null : x; sy = e.touches[0].clientY; }, {passive: true});
+    stage.addEventListener('touchend', e => {
+      if (sx === null) return;
+      const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) showP(pc + (dx < 0 ? 1 : -1));
+    }, {passive: true});
+    showP(0);
   }
 
   return {
