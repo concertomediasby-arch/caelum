@@ -100,7 +100,7 @@ p{margin:0}
 .split .desc{margin-left:0}
 .split .ph{position:relative}
 .split .ph::before{content:"";position:absolute;inset:8% 6%;background:radial-gradient(closest-side,rgba(190,220,255,.22),transparent);pointer-events:none}
-.split .ph img{position:relative;width:100%;aspect-ratio:834/380;object-fit:contain;filter:drop-shadow(0 26px 26px rgba(2,10,28,.55))}
+.split .ph img{position:relative;width:100%;aspect-ratio:708/493;object-fit:contain;filter:drop-shadow(0 26px 26px rgba(2,10,28,.55))}
 .split .btn{margin-top:24px}
 .screen .in>.btn{margin-top:26px}
 .wl,a.ph{display:block}
