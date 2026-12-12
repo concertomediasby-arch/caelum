@@ -477,3 +477,11 @@ th{padding-right:18px}
 .specdlg .pdinfo{top:24px}
 html:has(.specdlg[open]){overflow:hidden}
 @media(max-width:760px){.specdlg .detail{padding-top:72px}}
+
+/* series hero: the copper series word, then the story of its name */
+.hword{margin:0;font-size:inherit;line-height:0}
+.hstory{margin-top:clamp(18px,2vw,26px)}
+.hstory p{margin:0 0 14px;color:var(--mute);font-size:clamp(16px,1.3vw,19px);max-width:52ch}
+.hstory p:first-child{color:var(--ink)}
+.hstory em{font-style:normal;color:var(--hi)}
+.screen .in:not(.split) .hstory p{margin-left:auto;margin-right:auto}

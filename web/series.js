@@ -21,22 +21,19 @@ function build(el, k, i, t) {
   }[k];
 
   const next = T[i + 1], first = i === 0;
+  const heading = `<h1 class="hword"><img class="word copper" src="img/word-${k}.webp" alt="${t.name.toUpperCase()}"></h1>`;
+  const storyP = `<div class="hstory">${story.map(p => `<p>${p}</p>`).join('')}</div>`;
   const hero = k === 'astrum' ? `
 <section class="screen s${i + 1} shero" id="hero"><div class="in split">
-  <div><span class="tag">${t.lvl}</span><img class="word copper" src="img/word-${k}.webp" alt="${t.name.toUpperCase()}"><h1 class="mean">${t.mean}</h1><p class="desc">${t.d}</p>
+  <div>${heading}${storyP}
   <div class="cta"><a class="btn solid ask price" href="${C.ask(t.name)}" target="_blank" rel="noopener" aria-label="Price ${t.price}, ask David on WhatsApp">${t.price}</a><button class="btn" type="button" id="specbtn" aria-haspopup="dialog">Specification</button></div></div>
   <div class="ph"><img src="img/astrum-side-left.webp" alt="CAELUM Astrum seen from above at an angle: dark green lid with the gold CAELUM badge, front panel at the right end"></div>
-</div><a class="next" href="#story">↓ The name</a></section>` : `
+</div></section>` : `
 <section class="screen s${i + 1} shero" id="hero"><div class="in">
-  <span class="tag">${t.lvl}</span><img class="word copper" src="img/word-${k}.webp" alt="${t.name.toUpperCase()}"><h1 class="mean">${t.mean}</h1><p class="desc">${t.d}</p>
-  <div class="cta center"><a class="btn solid ask" href="${C.ask(t.name)}" target="_blank" rel="noopener">Distribution inquiry</a><a class="btn" href="#story">The name</a></div>
-</div><a class="next" href="#story">↓ The name</a></section>`;
+  ${heading}${storyP}
+  <div class="cta center"><a class="btn solid ask" href="${C.ask(t.name)}" target="_blank" rel="noopener">Distribution inquiry</a></div>
+</div><a class="next" href="#detail">↓ Details</a></section>`;
 
-  const storyHtml = `
-<section class="story s-${k}" id="story"><div class="wrap sgrid">
-  <div><span class="tag">The name</span><h2>${t.name}, ${t.mean.toLowerCase()}</h2></div>
-  <div>${story.map(p => `<p>${p}</p>`).join('')}</div>
-</div></section>`;
 
   // Astrum's gallery and specifications live in a full-screen page that only opens
   // from the Specification button; it is a history step, so Back and Close shut it
@@ -126,7 +123,7 @@ function build(el, k, i, t) {
 </div></section>`;
 
   // the film/photo section and the series ladder are no longer shown
-  el.innerHTML = hero + storyHtml + detail + (photos.length ? viewer : '');
+  el.innerHTML = hero + detail + (photos.length ? viewer : '');
 
   if (k === 'astrum') {
     $('spec').innerHTML = C.spec.map(r => `<tr><th scope="row">${r[0]}</th><td>${r[1]}</td></tr>`).join('');
@@ -228,7 +225,7 @@ function build(el, k, i, t) {
 
   return {
     labels: {
-      hero: `${t.name} <small>· ${t.mean}</small>`, story: 'The name',
+      hero: `${t.name} <small>· ${t.mean}</small>`,
       detail: k === 'astrum' ? 'Up close' : 'Details'
     },
     overlays,
