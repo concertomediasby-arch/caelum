@@ -24,7 +24,7 @@ function build(el, k, i, t) {
   const hero = k === 'astrum' ? `
 <section class="screen s${i + 1} shero" id="hero"><div class="in split">
   <div><span class="tag">${t.lvl}</span><img class="word copper" src="img/word-${k}.webp" alt="${t.name.toUpperCase()}"><h1 class="mean">${t.mean}</h1><p class="desc">${t.d}</p>
-  <div class="cta"><a class="btn solid ask price" href="${C.ask(t.name)}" target="_blank" rel="noopener" aria-label="Price ${t.price}, ask David on WhatsApp">${t.price}</a><a class="btn" href="#specs">Specification</a></div></div>
+  <div class="cta"><a class="btn solid ask price" href="${C.ask(t.name)}" target="_blank" rel="noopener" aria-label="Price ${t.price}, ask David on WhatsApp">${t.price}</a><button class="btn" type="button" id="specbtn" aria-haspopup="dialog">Specification</button></div></div>
   <div class="ph"><img src="img/astrum-side-left.webp" alt="CAELUM Astrum seen from above at an angle: dark green lid with the gold CAELUM badge, front panel at the right end"></div>
 </div><a class="next" href="#story">↓ The name</a></section>` : `
 <section class="screen s${i + 1} shero" id="hero"><div class="in">
@@ -38,7 +38,11 @@ function build(el, k, i, t) {
   <div>${story.map(p => `<p>${p}</p>`).join('')}</div>
 </div></section>`;
 
+  // Astrum's gallery and specifications live in a full-screen page that only opens
+  // from the Specification button; it is a history step, so Back and Close shut it
   const detail = k === 'astrum' ? `
+<dialog class="specdlg" id="specdlg" aria-label="${t.name} specifications">
+<button class="btn x" id="specx" type="button">Close</button>
 <section class="detail pd" id="detail">
   <div class="wrap pdgrid">
     <div class="pdgal">
@@ -61,7 +65,8 @@ function build(el, k, i, t) {
       <p class="maker"><span aria-hidden="true">✓</span> Official CAELUM product · made by ${C.contact.company}, Korea</p>
     </aside>
   </div>
-</section>` : `
+</section>
+</dialog>` : `
 <section class="detail soon" id="detail">
   <div class="wrap dgrid">
     <div>
@@ -146,42 +151,43 @@ function build(el, k, i, t) {
       box.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'center'});
     });
   }
-  // photos: a sliding strip; each photo opens the full-screen viewer
-  // full-screen photo viewer, opened from the product gallery
-  const strip = $('strip');
-  if ($('lb') && photos.length) {
-    if (strip) {
-    const step = d => { const f = strip.querySelector('figure'); strip.scrollBy({left: d * (f.getBoundingClientRect().width + 16), behavior: reduce ? 'auto' : 'smooth'}); };
-    const pb = $('prev'), nb = $('next');
-    if (pb) { pb.addEventListener('click', () => step(-1)); nb.addEventListener('click', () => step(1)); }
-    strip.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } });
-    }
-    const lb = $('lb'), img = $('lbimg');
+  // the specification page (Astrum) and, on top of it, the full-screen photo viewer;
+  // overlay 'spec' with no argument is the page, with a number the viewer on that photo
+  const sd = $('specdlg'), lb = $('lb');
+  if (sd) {
     let cur = 0;
     const show = n => {
       cur = (n + photos.length) % photos.length;
       const p = photos[cur];
-      img.src = p.src; img.alt = p.c || `${t.name} photo ${cur + 1}`;
+      $('lbimg').src = p.src; $('lbimg').alt = p.c || `${t.name} photo ${cur + 1}`;
       lb.classList.toggle('scene', !!p.scene);
       $('lbcap').textContent = p.c || '';
       $('lbn').textContent = `${cur + 1} / ${photos.length}`;
     };
-    // the viewer is a history step: Close, Esc, a tap outside and Back all go back
-    overlays.lb = {
-      open(n) { show(+n || 0); if (!lb.open) lb.showModal(); },
-      update(n) { show(+n || 0); },
-      close(refocus) { if (lb.open) lb.close(); const b = $('pdopen'); if (refocus && b) b.focus({preventScroll: true}); }
+    const viewer = n => {
+      if (!lb) return;
+      if (n === null || n === undefined) { if (lb.open) { lb.close(); $('pdopen').focus({preventScroll: true}); } return; }
+      show(+n); if (!lb.open) lb.showModal();
     };
-    const go = n => C.router.update((n + photos.length) % photos.length);
-    if (strip) strip.addEventListener('click', e => { const b = e.target.closest('button[data-n]'); if (b) C.router.open('lb', +b.dataset.n); });
-    $('lbx').addEventListener('click', () => C.router.close());
-    $('lbp').addEventListener('click', () => go(cur - 1));
-    $('lbnx').addEventListener('click', () => go(cur + 1));
-    lb.addEventListener('click', e => { if (e.target === lb) C.router.close(); });
-    lb.addEventListener('cancel', e => { e.preventDefault(); C.router.close(); });
-    lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(cur - 1); if (e.key === 'ArrowRight') go(cur + 1); });
-    const one = photos.length < 2;
-    $('lbp').hidden = one; $('lbnx').hidden = one;
+    overlays.spec = {
+      open(n) { if (!sd.open) { sd.showModal(); sd.scrollTop = 0; } viewer(n); },
+      update(n) { viewer(n); },
+      close(refocus) { viewer(null); if (sd.open) sd.close(); if (refocus) $('specbtn').focus({preventScroll: true}); }
+    };
+    $('specbtn').addEventListener('click', () => C.router.open('spec'));
+    $('specx').addEventListener('click', () => C.router.close());
+    sd.addEventListener('cancel', e => { e.preventDefault(); C.router.close(); });
+    if (lb) {
+      const go = n => C.router.update((n + photos.length) % photos.length);
+      $('lbx').addEventListener('click', () => C.router.close());
+      $('lbp').addEventListener('click', () => go(cur - 1));
+      $('lbnx').addEventListener('click', () => go(cur + 1));
+      lb.addEventListener('click', e => { if (e.target === lb) C.router.close(); });
+      lb.addEventListener('cancel', e => { e.preventDefault(); e.stopPropagation(); C.router.close(); });
+      lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(cur - 1); if (e.key === 'ArrowRight') go(cur + 1); });
+      const one = photos.length < 2;
+      $('lbp').hidden = one; $('lbnx').hidden = one;
+    }
   }
 
   // product gallery (Astrum): one large photo, arrows, a counter and thumbnails;
@@ -208,7 +214,7 @@ function build(el, k, i, t) {
     $('pdn').addEventListener('click', () => showP(pc + 1));
     thumbs.addEventListener('click', e => { const b = e.target.closest('button[data-n]'); if (b) showP(+b.dataset.n); });
     stage.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); showP(pc - 1); } if (e.key === 'ArrowRight') { e.preventDefault(); showP(pc + 1); } });
-    $('pdopen').addEventListener('click', () => { if (overlays.lb) C.router.open('lb', pc); });
+    $('pdopen').addEventListener('click', () => { if (overlays.spec) C.router.open('spec', pc); });
     // swipe left or right on the photo (not from the screen edge, which means Back)
     let sx = null, sy = 0;
     stage.addEventListener('touchstart', e => { const x = e.touches[0].clientX; sx = x < 28 ? null : x; sy = e.touches[0].clientY; }, {passive: true});

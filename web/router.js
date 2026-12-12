@@ -150,7 +150,9 @@
   // ----- public API -----
   C.router = {
     overlay(name, o) { globalOv[name] = o; },
-    open(name, arg) { if (state.ov === name) return; push({ov: name, arg: arg ?? null}, !!state.ov); },
+    // a second open of the same overlay with a new argument is its own history step
+    // (the photo viewer inside the specification page); another overlay replaces it
+    open(name, arg) { arg = arg ?? null; if (state.ov === name && state.arg === arg) return; push({ov: name, arg}, !!state.ov && state.ov !== name); },
     update(arg) { state = {...state, arg}; history.replaceState(state, '', location.href); const o = ov(state.ov); if (o && o.update) o.update(arg); },
     close() { if (state.ov) history.back(); },
     step(name) { push({step: name}); },
