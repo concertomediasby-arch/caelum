@@ -420,3 +420,4 @@ body[data-view=index]{overflow-x:hidden}
 .snd:hover{background:rgba(30,20,14,.7)}
 .snd:focus-visible{outline:2px solid var(--hi);outline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+th{padding-right:18px}

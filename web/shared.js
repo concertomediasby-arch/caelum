@@ -1,15 +1,21 @@
 // Shared data and the layout picker for every CAELUM layout preview page.
 window.CAELUM = {
   tiers: [
-    {k: 'astrum', n: 1, name: 'Astrum', mean: 'Star', lvl: 'Series 1, the starting point', d: 'The first series: a point of light, the start of the journey. A four-channel amplifier with a compact front panel.'},
+    {k: 'astrum', n: 1, name: 'Astrum', mean: 'Star', lvl: 'Series 1, the starting point', d: 'The first series: a point of light, the start of the journey. A four-channel Class AB amplifier: 100 W × 4 at 4 Ω.'},
     {k: 'aurora', n: 2, name: 'Aurora', mean: 'Dawn, morning light', lvl: 'Series 2', d: 'One step up: a wider, warmer light.'},
     {k: 'nox', n: 3, name: 'Nox', mean: 'Night', lvl: 'Series 3', d: 'Into the depths: darker, greater power.'},
     {k: 'umbra', n: 4, name: 'Umbra', mean: 'The core shadow', lvl: 'Series 4, the flagship', d: 'The deepest part of a shadow, like the darkest shadow of an eclipse. The highest series: the peak of depth and power.'}
   ],
-  figs: [['4', 'channels, CH1 to CH4'], ['4', 'gold-plated RCA inputs'], ['2', 'LEVEL controls, one per channel pair'], ['8', 'screw speaker terminals, (+) and (−)']],
+  figs: [['100 W', '× 4 channels at 4 Ω'], ['140 W', '× 4 channels at 2 Ω'], ['280 W', '× 2 channels, 4 Ω bridged'], ['>90 dB', 'signal-to-noise ratio']],
   spec: [
     ['Series', 'Astrum, series 1 of 4'],
-    ['Channels', '4, labeled CH1, CH2, CH3, CH4'],
+    ['Type', '4-channel Class AB amplifier'],
+    ['Output power, 4 Ω', '100 W × 4 channels'],
+    ['Output power, 2 Ω', '140 W × 4 channels'],
+    ['Output power, 4 Ω bridged', '280 W × 2 channels'],
+    ['THD (A-weighted)', '0.03%'],
+    ['S/N ratio', '> 90 dB'],
+    ['Gain', '0.25 V to 7 V'],
     ['Signal input', '4 × gold-plated RCA'],
     ['Gain control', '2 × LEVEL (MIN to MAX): CH1/CH2 and CH3/CH4'],
     ['Speaker output', '2 screw terminal blocks, (+) and (−) for each channel'],
@@ -17,7 +23,7 @@ window.CAELUM = {
     ['Finish', 'Dark green top, black body, gold-colored badge and screws'],
     ['Mounting', 'Slotted bracket feet at all four corners']
   ],
-  specNote: 'Compiled from photos of the unit. Power output, minimum impedance and dimensions are not yet included in this preview.',
+  specNote: 'Electrical figures from the CAELUM specification sheet; connections and finish described from the unit. Dimensions and weight to be added.',
   shots: [
     {f: 'front', c: 'Front panel: every connection on one side.'},
     {f: 'angle', c: 'Three-quarter front view: gold-plated RCA sockets and terminals.'},

@@ -59,7 +59,7 @@ function build(el, k, i, t) {
   <div class="wrap dgrid">
     <div>
       <h2>${t.name} details are coming soon</h2>
-      <p>Photos, specifications and pricing for ${t.name} have not been published yet. Leave your details and we will tell you first when they are.</p>
+      <p>Photos, specifications and pricing for ${t.name} have not been published yet. Distributors can ask David for early details.</p>
       <a class="btn solid ask" href="${C.ask(t.name)}" target="_blank" rel="noopener">Distribution inquiry</a>
     </div>
     <div>
