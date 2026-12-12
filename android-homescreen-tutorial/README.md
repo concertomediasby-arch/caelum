@@ -8,13 +8,15 @@ its icon are placeholders (the real site could not be fetched from this environm
 
 ## Rebuild
 
+Two variants: `full` (~83 s, with recap) and `fast` (~30 s).
+
 ```
 pip install edge-tts numpy
-python3 src/build_audio.py --force       # narration (edge-tts, id-ID-GadisNeural) + build/timeline.json
-node src/render.js stills 15.5,49.1      # optional check frames -> build/stills/
-node src/render.js video                 # build/video_noaudio.mp4
-python3 src/mix.py tutorial_ikon_homescreen_android_v01.mp4   # narration + taps + pad, mux -> out/
+python3 src/build_audio.py fast --force      # narration (edge-tts) + build/fast/timeline.json
+node src/render.js fast stills 5.5,14.3      # optional check frames -> build/fast/stills/
+node src/render.js fast video                # build/fast/video_noaudio.mp4
+python3 src/mix.py fast v01                  # -> out/tutorial_ikon_homescreen_android_cepat_v01.mp4
 ```
 
-Texts, captions and timing live in `src/config.py`; on-screen event times are in the
-`TAPS`, `RINGS` and `CAM` tables of `src/tutorial.html`.
+Texts, captions and timing live in `src/config.py` (`SCENES`, `SCENES_FAST`). Each step's
+animation in `src/tutorial.html` is timed relative to that step's tap (`tap`, `ring`).

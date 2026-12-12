@@ -11,7 +11,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 import config as C  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-BUILD = ROOT / "build"
+VARIANT = sys.argv[1] if len(sys.argv) > 1 else "full"
+BUILD = ROOT / "build" / VARIANT
 SR = 48000
 rng = np.random.default_rng(7)
 
@@ -72,7 +73,8 @@ def main():
         w.writeframes((mix * 32767).astype(np.int16).tobytes())
     print("audio", out, f"{total:.2f}s peak {peak:.2f}")
 
-    final = ROOT / "out" / sys.argv[1] if len(sys.argv) > 1 else ROOT / "out" / "tutorial_ikon_homescreen_android_v01.mp4"
+    ver = sys.argv[2] if len(sys.argv) > 2 else "v01"
+    final = ROOT / "out" / f"{tl['out']}_{ver}.mp4"
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(BUILD / "video_noaudio.mp4"), "-i", str(out),
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ac", "2", "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
                     "-shortest", "-movflags", "+faststart", str(final)], check=True)

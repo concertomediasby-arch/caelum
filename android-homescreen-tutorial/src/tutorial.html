@@ -310,6 +310,9 @@ const show = (id, v) => { $(id).style.display = v ? "" : "none"; };
 const TL = window.TIMELINE;
 const S = Object.fromEntries(TL.scenes.map(s => [s.id, s]));
 const A = (id, rel) => S[id].start + rel;
+// every on-screen event of a step is timed relative to that step's tap (scene.tap, from config)
+const T = (id, d) => S[id].start + S[id].tap + d;
+const RS = id => T(id, -S[id].ring);   // attention ring start
 const URL_TXT = TL.url, NAME = TL.icon_name;
 document.getElementById("introUrl").textContent = URL_TXT;
 document.getElementById("newAppName").textContent = NAME;
@@ -328,7 +331,7 @@ const center = r => [r.x + r.w / 2, r.y + r.h / 2];
 const pad = (r, p, rad) => ({ x: r.x - p, y: r.y - p, w: r.w + 2 * p, h: r.h + 2 * p, r: rad });
 const circ = (p, r) => ({ x: p[0] - r, y: p[1] - r, w: 2 * r, h: 2 * r, r });
 // tap times only depend on the timeline (needed for the audio mix before first render)
-const TAP_TIMES = window.TAP_TIMES = [A("s1", 3.5), A("s2", 4.4), A("s3", 7.1), A("s4", 9.4), A("s5", 6.8), A("s6", 3.8), A("s7", 5.6)];
+const TAP_TIMES = window.TAP_TIMES = ["s1", "s2", "s3", "s4", "s5", "s6", "s7"].map(id => T(id, 0));
 let R, P, TAPS, RINGS, CAM, CAM_C, I;
 // measured lazily on the first render (after web fonts are ready) so text-based targets are exact
 function initTargets() {
@@ -344,22 +347,23 @@ window.TARGETS = R;
 TAPS = [P.waIcon, P.waLink, P.dots, P.menuItem, P.d1Add, P.d2Add, P.newIcon].map((p, i) => [TAP_TIMES[i], p]);
 // attention rings: [start, end, {x,y,w,h,r}, hand point or false]
 RINGS = [
-  [A("s1", 1.9), A("s1", 3.5), circ(P.waIcon, 34), P.waIcon],
-  [A("s2", 1.8), A("s2", 4.4), pad(R.waLink, 5, 10), P.waLink],
-  [A("s3", 4.4), A("s3", 7.1), circ(P.dots, 22), P.dots],
-  [A("s4", 1.6), A("s4", 9.4), pad(R.menuItem, 2, 12), P.menuItem],
-  [A("s5", 1.6), A("s5", 4.8), pad(R.d1Field, 6, 10), false],
-  [A("s5", 5.0), A("s5", 6.8), pad(R.d1Add, 3, 22), P.d1Add],
-  [A("s6", 1.5), A("s6", 3.8), pad(R.d2Add, 3, 22), P.d2Add],
-  [A("s7", 1.0), A("s7", 5.6), circ(P.newIcon, 34), P.newIcon],
+  [RS("s1"), T("s1", 0), circ(P.waIcon, 34), P.waIcon],
+  [RS("s2"), T("s2", 0), pad(R.waLink, 5, 10), P.waLink],
+  [RS("s3"), T("s3", 0), circ(P.dots, 22), P.dots],
+  [RS("s4"), T("s4", 0), pad(R.menuItem, 2, 12), P.menuItem],
+  ...(S.s5.field_ring ? [[T("s5", -5.2), T("s5", -2.0), pad(R.d1Field, 6, 10), false]] : []),
+  [RS("s5"), T("s5", 0), pad(R.d1Add, 3, 22), P.d1Add],
+  [RS("s6"), T("s6", 0), pad(R.d2Add, 3, 22), P.d2Add],
+  [RS("s7"), T("s7", 0), circ(P.newIcon, 34), P.newIcon],
 ];
 
 // camera keyframes: [time, zoom, fx, fy] -> phone-area point (fx,fy) shown at CAM_C, zoomed
 CAM_C = [540, 780], I = [1, 540, 780];
+const menuIn = Math.max(A("s3", 0), T("s3", -3.3));
 CAM = [
-  [A("s1", 4.3), ...I], [A("s1", 5.3), 1.25, 540, 700], [A("s2", 4.5), 1.25, 540, 700], [A("s2", 5.2), ...I],
-  [A("s3", 3.8), ...I], [A("s3", 4.6), 1.3, 650, 680], [A("s4", 9.6), 1.3, 650, 680],
-  [A("s4", 10.2), 1.45, 540, 740], [A("s6", 4.0), 1.45, 540, 740], [A("s6", 4.6), ...I],
+  [T("s1", 0.8), ...I], [T("s1", 1.8), 1.25, 540, 700], [T("s2", 0.1), 1.25, 540, 700], [T("s2", 0.8), ...I],
+  [menuIn, ...I], [menuIn + 0.8, 1.3, 650, 680], [T("s4", 0.2), 1.3, 650, 680],
+  [T("s4", 0.8), 1.45, 540, 740], [T("s6", 0.2), 1.45, 540, 740], [T("s6", 0.8), ...I],
 ];
 
 }
@@ -384,11 +388,7 @@ function render(t) {
     if (t >= s.start - 0.01 && t < s.start + s.dur) {
       box.querySelector(".pill").textContent = s.step;
       box.querySelector(".ctitle").textContent = s.title;
-      let sub = "";
-      if (s.id === "s2" && t > A("s2", 4.9)) sub = "Jika diminta memilih aplikasi, pilih Chrome";
-      if (s.id === "s4" && t > A("s4", 5.0)) sub = "Atau pilih “Instal aplikasi” jika itu yang muncul";
-      if (s.id === "s5" && t > A("s5", 1.4)) sub = "Nama bisa diubah sesuai keinginan";
-      if (s.id === "s7" && t > A("s7", 1.0)) sub = "Ketuk ikonnya untuk membuka website";
+      const sub = s.sub && t > A(s.id, s.sub_at) ? s.sub : "";
       const sb = box.querySelector(".csub"); sb.textContent = sub; sb.style.display = sub ? "" : "none";
       box.style.opacity = v; box.style.transform = `translateY(${(1 - vin) * 24}px)`;
     }
@@ -408,19 +408,19 @@ function render(t) {
   css("phoneWrap", { transform: `translateY(${(1 - pin) * 500}px)`, opacity: pin });
 
   // ---- WhatsApp layer ----
-  const waOpen = ramp(t, A("s1", 3.6), A("s1", 4.2));
-  const close1 = ramp(t, A("s6", 4.4), A("s6", 5.0));
-  const waV = t < A("s6", 4.4) ? waOpen : 1 - close1;
-  css("wa", { opacity: waV, transform: `scale(${t < A("s6", 4.4) ? lerp(0.12, 1, waOpen) : lerp(1, 0.85, close1)})`,
-    transformOrigin: t < A("s6", 4.4) ? `${P.waIcon[0]}px ${P.waIcon[1]}px` : "50% 50%", display: waV > 0.001 ? "" : "none" });
-  $("waLink").style.background = Math.abs(t - A("s2", 4.4)) < 0.2 ? "rgba(2,126,181,.18)" : "";
+  const waOpen = ramp(t, T("s1", 0.1), T("s1", 0.7));
+  const goHome = T("s6", 0.6), close1 = ramp(t, goHome, goHome + 0.6);
+  const waV = t < goHome ? waOpen : 1 - close1;
+  css("wa", { opacity: waV, transform: `scale(${t < goHome ? lerp(0.12, 1, waOpen) : lerp(1, 0.85, close1)})`,
+    transformOrigin: t < goHome ? `${P.waIcon[0]}px ${P.waIcon[1]}px` : "50% 50%", display: waV > 0.001 ? "" : "none" });
+  $("waLink").style.background = Math.abs(t - T("s2", 0)) < 0.2 ? "rgba(2,126,181,.18)" : "";
 
   // ---- chrome layer visibility / transforms ----
-  const open1 = ramp(t, A("s2", 4.5), A("s2", 5.1));
-  const open2 = ramp(t, A("s7", 5.7), A("s7", 6.3));
+  const open1 = ramp(t, T("s2", 0.1), T("s2", 0.7));
+  const open2 = ramp(t, T("s7", 0.1), T("s7", 0.7));
   let cv = 0, cs = 1, ox = 180, oy = 390;
-  if (t < A("s6", 4.4)) { cv = open1; cs = lerp(0.12, 1, open1); [ox, oy] = P.waLink; }
-  else if (t < A("s7", 5.7)) { cv = 1 - close1; cs = lerp(1, 0.85, close1); }
+  if (t < goHome) { cv = open1; cs = lerp(0.12, 1, open1); [ox, oy] = P.waLink; }
+  else if (t < T("s7", 0.1)) { cv = 1 - close1; cs = lerp(1, 0.85, close1); }
   else { cv = open2; cs = lerp(0.12, 1, open2); [ox, oy] = P.newIcon; }
   css("chrome", { opacity: cv, transform: `scale(${cs})`, transformOrigin: `${ox}px ${oy}px`, display: cv > 0.001 ? "" : "none",
     borderRadius: `${(1 - Math.min(cs, 1)) * 60}px` });
@@ -434,30 +434,30 @@ function render(t) {
 
   // progress bar + content
   let prog = -1;
-  if (t >= A("s2", 5.0) && t < A("s2", 6.1)) prog = ramp(t, A("s2", 5.0), A("s2", 5.95), outE);
-  if (t >= A("s7", 6.2) && t < A("s7", 7.2)) prog = ramp(t, A("s7", 6.2), A("s7", 7.05), outE);
+  if (t >= T("s2", 0.6) && t < T("s2", 1.7)) prog = ramp(t, T("s2", 0.6), T("s2", 1.55), outE);
+  if (t >= T("s7", 0.6) && t < T("s7", 1.6)) prog = ramp(t, T("s7", 0.6), T("s7", 1.45), outE);
   css("progress", { width: `${Math.max(0, prog) * 360}px`, display: prog >= 0 && prog < 1 ? "" : "none" });
-  const siteV = t >= A("s7", 5.0) ? ramp(t, A("s7", 6.35), A("s7", 6.9)) : ramp(t, A("s2", 5.4), A("s2", 5.9));
+  const siteV = t >= T("s7", -0.6) ? ramp(t, T("s7", 0.75), T("s7", 1.3)) : ramp(t, T("s2", 1.0), T("s2", 1.5));
   css("site", { opacity: siteV });
 
   // menu
-  const mOpen = ramp(t, A("s3", 7.2), A("s3", 7.5), outE) * (1 - ramp(t, A("s4", 9.55), A("s4", 9.7)));
+  const mOpen = ramp(t, T("s3", 0.1), T("s3", 0.4), outE) * (1 - ramp(t, T("s4", 0.15), T("s4", 0.3)));
   css("menu", { opacity: mOpen, transform: `scale(${lerp(0.85, 1, mOpen)})`, display: mOpen > 0 ? "" : "none" });
-  const hl = (t > A("s4", 9.3) && t < A("s4", 9.7)) ? 1 : 0;
+  const hl = (t > T("s4", -0.1) && t < T("s4", 0.3)) ? 1 : 0;
   css("menuHl", { top: `${48 + 10 * 44}px`, opacity: hl });
 
   // dialog 1 (Chrome)
-  const d1 = ramp(t, A("s4", 9.75), A("s4", 10.05), outE) * (1 - ramp(t, A("s5", 6.9), A("s5", 7.05)));
+  const d1 = ramp(t, T("s4", 0.35), T("s4", 0.65), outE) * (1 - ramp(t, T("s5", 0.1), T("s5", 0.25)));
   css("dlg1", { opacity: d1, transform: `scale(${lerp(0.92, 1, d1)})`, display: d1 > 0 ? "" : "none" });
   css("scrim1", { opacity: d1 * 0.42, display: d1 > 0 ? "" : "none" });
 
   // dialog 2 (launcher)
-  const d2 = ramp(t, A("s5", 7.1), A("s5", 7.4), outE) * (1 - ramp(t, A("s6", 3.9), A("s6", 4.1)));
+  const d2 = ramp(t, T("s5", 0.3), T("s5", 0.6), outE) * (1 - ramp(t, T("s6", 0.1), T("s6", 0.3)));
   css("dlg2", { opacity: d2, transform: `scale(${lerp(0.92, 1, d2)})`, display: d2 > 0 ? "" : "none" });
   css("scrim2", { opacity: d2 * 0.5, display: d2 > 0 ? "" : "none" });
 
   // new home-screen icon
-  const pop = clamp((t - A("s6", 5.5)) / 0.6);
+  const pop = clamp((t - T("s6", 1.7)) / 0.6);
   const popS = pop <= 0 ? 0 : (pop < 0.6 ? outE(pop / 0.6) * 1.12 : lerp(1.12, 1, ease((pop - 0.6) / 0.4)));
   css("newApp", { opacity: clamp(pop * 3), transform: `scale(${popS})`, display: pop > 0 ? "" : "none" });
 
@@ -493,7 +493,7 @@ function render(t) {
 
   // outro
   const o = sc.id === "outro";
-  const rv = ramp(t, A("outro", 0.0), A("outro", 0.7), outE);
+  const rv = S.outro ? ramp(t, A("outro", 0.0), A("outro", 0.7), outE) : 0;
   css("recap", { opacity: rv, transform: `translateY(${(1 - rv) * 40}px)`, display: rv > 0 ? "" : "none" });
   css("screenClip", { filter: rv > 0 ? `blur(${rv * 6}px) brightness(${1 - rv * 0.35})` : "" });
   css("note", { opacity: intro ? ramp(t, 1.0, 1.8) * (1 - introOut) : (o ? rv : 0) });
