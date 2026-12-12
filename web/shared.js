@@ -1,7 +1,7 @@
 // Shared data and the layout picker for every CAELUM layout preview page.
 window.CAELUM = {
   tiers: [
-    {k: 'astrum', n: 1, name: 'Astrum', price: '1300 USD', mean: 'Star', lvl: 'Series 1, the starting point', d: 'The first series: a point of light, the start of the journey. A four-channel Class AB amplifier: 100 W × 4 at 4 Ω.'},
+    {k: 'astrum', n: 1, name: 'Astrum', price: '$1300 USD', mean: 'Star', lvl: 'Series 1, the starting point', d: 'The first series: a point of light, the start of the journey. A four-channel Class AB amplifier: 100 W × 4 at 4 Ω.'},
     {k: 'aurora', n: 2, name: 'Aurora', mean: 'Dawn, morning light', lvl: 'Series 2', d: 'One step up: a wider, warmer light.'},
     {k: 'nox', n: 3, name: 'Nox', mean: 'Night', lvl: 'Series 3', d: 'Into the depths: darker, greater power.'},
     {k: 'umbra', n: 4, name: 'Umbra', mean: 'The core shadow', lvl: 'Series 4, the flagship', d: 'The deepest part of a shadow, like the darkest shadow of an eclipse. The highest series: the peak of depth and power.'}
