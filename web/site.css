@@ -447,7 +447,7 @@ th{padding-right:18px}
 .pdsub{margin:0;color:var(--mute)}
 .pdacts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0 4px}
 .pdacts .btn{justify-content:center;text-align:center}
-.sphead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:22px -32px 0;padding:22px 32px 0;border-top:1px solid var(--line)}
+.sphead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:24px -32px 0;padding:22px 32px 0;border-top:1px solid var(--line)}
 .sphead>span:first-child{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
 .sphead .badge{font-size:12px;padding:3px 10px;border-radius:999px;background:rgba(247,199,162,.12);color:var(--hi);border:1px solid rgba(247,199,162,.3)}
 .spt{margin-top:10px;font-size:15px}

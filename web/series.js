@@ -55,7 +55,6 @@ function build(el, k, i, t) {
       <span class="eyebrow">CAELUM · Class AB power amplifier</span>
       <h2>${t.name}</h2>
       <p class="pdsub">4-channel amplifier · Series ${t.n} of ${T.length}</p>
-      <div class="pdacts"><a class="btn solid ask" href="${C.ask(t.name)}" target="_blank" rel="noopener">Distribution inquiry</a><a class="btn" href="#line">Compare series</a></div>
       <div class="sphead"><span>Specifications</span><span class="badge">✓ Official CAELUM data</span></div>
       <table id="specs" class="spt"><tbody id="spec"></tbody></table>
       <p class="note" id="note"></p>
