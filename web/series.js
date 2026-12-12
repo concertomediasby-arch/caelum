@@ -103,7 +103,8 @@ function build(el, k, i, t) {
     ${photos.length > 1 ? `<div class="ctrl"><button class="btn" id="prev" type="button" aria-label="Previous photo">‹</button><button class="btn" id="next" type="button" aria-label="Next photo">›</button></div>` : ''}
   </div>
   ${photoHtml}
-</div></section>
+</div></section>`;
+  const viewer = `
 <dialog class="lb" id="lb" aria-label="${t.name} photo viewer">
   <button class="btn x" id="lbx" type="button">Close</button>
   <figure><img id="lbimg" alt=""><figcaption><span id="lbcap"></span><small id="lbn"></small></figcaption></figure>
@@ -119,7 +120,8 @@ function build(el, k, i, t) {
   ${next ? `<a class="btn" href="${next.k}.html">Up to ${next.name} →</a>` : `<a class="btn" href="${T[0].k}.html">Back to ${T[0].name}, the first series</a>`}
 </div></section>`;
 
-  el.innerHTML = hero + storyHtml + detail + media + line;
+  // the film/photo section and the series ladder are no longer shown
+  el.innerHTML = hero + storyHtml + detail + (photos.length ? viewer : '');
 
   if (k === 'astrum') {
     $('spec').innerHTML = C.spec.map(r => `<tr><th scope="row">${r[0]}</th><td>${r[1]}</td></tr>`).join('');
@@ -145,12 +147,15 @@ function build(el, k, i, t) {
     });
   }
   // photos: a sliding strip; each photo opens the full-screen viewer
+  // full-screen photo viewer, opened from the product gallery
   const strip = $('strip');
-  if (strip && photos.length) {
+  if ($('lb') && photos.length) {
+    if (strip) {
     const step = d => { const f = strip.querySelector('figure'); strip.scrollBy({left: d * (f.getBoundingClientRect().width + 16), behavior: reduce ? 'auto' : 'smooth'}); };
     const pb = $('prev'), nb = $('next');
     if (pb) { pb.addEventListener('click', () => step(-1)); nb.addEventListener('click', () => step(1)); }
     strip.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } });
+    }
     const lb = $('lb'), img = $('lbimg');
     let cur = 0;
     const show = n => {
@@ -165,10 +170,10 @@ function build(el, k, i, t) {
     overlays.lb = {
       open(n) { show(+n || 0); if (!lb.open) lb.showModal(); },
       update(n) { show(+n || 0); },
-      close(refocus) { if (lb.open) lb.close(); const b = strip.querySelector(`button[data-n="${cur}"]`); if (refocus && b) b.focus({preventScroll: true}); }
+      close(refocus) { if (lb.open) lb.close(); const b = $('pdopen'); if (refocus && b) b.focus({preventScroll: true}); }
     };
     const go = n => C.router.update((n + photos.length) % photos.length);
-    strip.addEventListener('click', e => { const b = e.target.closest('button[data-n]'); if (b) C.router.open('lb', +b.dataset.n); });
+    if (strip) strip.addEventListener('click', e => { const b = e.target.closest('button[data-n]'); if (b) C.router.open('lb', +b.dataset.n); });
     $('lbx').addEventListener('click', () => C.router.close());
     $('lbp').addEventListener('click', () => go(cur - 1));
     $('lbnx').addEventListener('click', () => go(cur + 1));
@@ -218,7 +223,7 @@ function build(el, k, i, t) {
   return {
     labels: {
       hero: `${t.name} <small>· ${t.mean}</small>`, story: 'The name',
-      detail: k === 'astrum' ? 'Up close' : 'Details', media: 'Film and photos', line: 'The CAELUM line'
+      detail: k === 'astrum' ? 'Up close' : 'Details'
     },
     overlays,
     hide() { const v = $('sfv'); if (v) v.pause(); }
