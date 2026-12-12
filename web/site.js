@@ -8,6 +8,8 @@
   const T = C.tiers;
   const reduce = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
 
+
+
   // "Distribution inquiry" opens a WhatsApp chat with David, message prefilled
   C.ask = series => C.contact.waLink + '?text=' + encodeURIComponent(
     `Hello David, I am interested in distributing CAELUM${series ? ' ' + series : ''} in my country.`);
@@ -19,6 +21,19 @@
     company: 'MOTION CO., LTD',
     addr: 'B-1002, Guwol-Dong 1550-2, Namdong-Gu, Incheon City, 21582, Korea'
   };
+
+  // Sharing. Every page or block worth passing on gets a Share button. Links always
+  // point at the public site, not at whatever frame the page is shown in.
+  C.siteUrl = 'https://concertomediasby-arch.github.io/caelum/web/';
+  C.shares = {
+    about: {title: 'CAELUM: the sky, in four amplifier series', text: 'CAELUM amplifiers: Astrum, Aurora, Nox and Umbra. The higher the series, the darker the sky.', path: 'about.html'},
+    distribution: {title: 'Official CAELUM distributors', text: 'Official CAELUM distributors, country by country.', path: 'distribution.html'},
+    contact: {title: 'Contact CAELUM', text: `Contact CAELUM: ${C.contact.person}, ${C.contact.company}, Korea.`, path: 'contact.html'},
+    'astrum-spec': {title: 'CAELUM Astrum specifications', text: 'CAELUM Astrum: 4-channel Class AB amplifier, 100 W × 4 at 4 Ω, 140 W × 4 at 2 Ω, 280 W × 2 bridged.', path: 'astrum.html#specs'}
+  };
+  T.forEach(t => { C.shares[t.k] = {title: `CAELUM ${t.name}: ${t.mean}`, text: t.d, path: `${t.k}.html`}; });
+  const SHARE_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg>';
+  C.shareBtn = (key, cls = '') => `<button class="btn share ${cls}" type="button" data-share="${key}" aria-label="Share: ${C.shares[key].title.replace(/"/g, '&quot;')}">${SHARE_ICON}<span>Share</span></button>`;
 
   // Section builders used by the About, Distribution and Contact pages (pages.js)
   // Official distributors, grouped by region. Add a row here for each new partner.
@@ -44,6 +59,7 @@
   <div class="wrap">
     <h1 class="dtitle">Distributors</h1>
     <p class="lead2">Official CAELUM distributors, country by country.</p>
+    <div class="shrow">${C.shareBtn('distribution')}</div>
     ${regions.map(r => `
     <div class="region">
       <h2>${esc(r)}</h2>
@@ -97,6 +113,58 @@
   const brand = () => `<a class="brand" href="index.html"><img class="em copper" src="img/emblem.webp" alt=""><img class="wm copper" src="img/wordmark.webp" alt="CAELUM home"></a>`;
 
   C.chrome = {
+    // Share: on phones and tablets the system share sheet; elsewhere (or if it is not
+    // allowed) a small sheet with WhatsApp, Facebook, LinkedIn, X, email and copy link.
+    // The sheet is a modal dialog so it also works above the specification page.
+    shareSheet() {
+      document.body.insertAdjacentHTML('beforeend', `
+<dialog class="sharebox" id="sharebox" aria-labelledby="shttl">
+  <div class="shtop"><h2 id="shttl">Share</h2><button class="menu x" type="button" id="shx">Close <span aria-hidden="true">✕</span></button></div>
+  <p class="shwhat" id="shwhat"></p>
+  <div class="shgrid" id="shgrid"></div>
+  <div class="shcopy"><input id="shurl" readonly aria-label="Link"><button class="btn solid" type="button" id="shcopy">Copy link</button></div>
+</dialog>`);
+      const box = document.getElementById('sharebox'), url = document.getElementById('shurl'), cp = document.getElementById('shcopy');
+      const enc = encodeURIComponent;
+      const close = () => { if (box.open) box.close(); };
+      const sheet = it => {
+        const u = C.siteUrl + it.path;
+        document.getElementById('shwhat').textContent = it.title;
+        url.value = u; cp.textContent = 'Copy link';
+        const links = [
+          ['WhatsApp', `https://wa.me/?text=${enc(it.title + '\n' + u)}`],
+          ['Facebook', `https://www.facebook.com/sharer/sharer.php?u=${enc(u)}`],
+          ['LinkedIn', `https://www.linkedin.com/sharing/share-offsite/?url=${enc(u)}`],
+          ['X', `https://twitter.com/intent/tweet?text=${enc(it.title)}&url=${enc(u)}`],
+          ['Email', `mailto:?subject=${enc(it.title)}&body=${enc(it.text + '\n\n' + u)}`]
+        ];
+        document.getElementById('shgrid').innerHTML = links.map(([n, h]) => `<a class="btn" href="${h}"${n === 'Email' ? '' : ' target="_blank" rel="noopener"'}>${n}</a>`).join('');
+        box.showModal();
+      };
+      document.addEventListener('click', async e => {
+        const b = e.target.closest('[data-share]'); if (!b) return;
+        const it = C.shares[b.dataset.share]; if (!it) return;
+        if (navigator.share && matchMedia('(pointer:coarse)').matches) {
+          try { await navigator.share({title: it.title, text: it.text, url: C.siteUrl + it.path}); return; }
+          catch (err) { if (err && err.name === 'AbortError') return; }
+        }
+        sheet(it);
+      });
+      document.getElementById('shx').addEventListener('click', close);
+      box.addEventListener('click', e => { if (e.target === box) close(); });
+      box.addEventListener('cancel', e => e.stopPropagation());
+      box.addEventListener('click', e => { if (e.target.closest('#shgrid a')) setTimeout(close, 0); });
+      window.addEventListener('popstate', close);
+      cp.addEventListener('click', async () => {
+        let ok = false;
+        try { await navigator.clipboard.writeText(url.value); ok = true; } catch (err) {
+          url.select(); try { ok = document.execCommand('copy'); } catch (e2) {}
+        }
+        cp.textContent = ok ? 'Link copied' : 'Select and copy';
+        if (!ok) url.select();
+      });
+    },
+
     build() {
       stars();
       const app = document.getElementById('app');
@@ -124,6 +192,8 @@
     <span>© 2026 CAELUM by MOTION CO., LTD, Incheon, Korea. Caelum: the sky, the heavens.</span>
   </div>
 </footer>`);
+
+      this.shareSheet();
 
       // menu and series panel: router.js opens and closes them so each one is a history step
       const overlay = document.getElementById('overlay'), menubtn = document.getElementById('menubtn');

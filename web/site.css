@@ -485,3 +485,22 @@ html:has(.specdlg[open]){overflow:hidden}
 .hstory p:first-child{color:var(--ink)}
 .hstory em{font-style:normal;color:var(--hi)}
 .screen .in:not(.split) .hstory p{margin-left:auto;margin-right:auto}
+
+/* Share buttons and the share sheet */
+.btn.share{gap:8px;padding:0 18px}
+.btn.share svg{flex:none}
+.btn.share.icon{position:absolute;top:clamp(18px,2vw,26px);right:clamp(18px,2vw,26px);width:44px;min-height:44px;padding:0}
+.btn.share.icon span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:1100px){.pdinfo{position:relative}}
+.shrow{margin-top:18px}
+.shrow.center{display:flex;justify-content:center}
+.sharebox{width:min(440px,calc(100vw - 32px));margin:auto;padding:22px;border:1px solid var(--line);border-radius:20px;background:#0a1430;color:var(--ink)}
+.sharebox::backdrop{background:rgba(2,6,16,.7)}
+.shtop{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.shtop h2{margin:0;font-size:24px}
+.shwhat{margin:8px 0 16px;color:var(--mute);font-size:15px}
+.shgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.shgrid .btn{min-height:44px;padding:0 12px;font-size:15px}
+.shcopy{display:flex;gap:8px;margin-top:16px}
+.shcopy input{flex:1;min-width:0;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#050b1c;color:var(--mute);font:400 14px Jost,sans-serif}
+.shcopy .btn{min-height:44px;padding:0 16px;white-space:nowrap}

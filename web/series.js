@@ -26,12 +26,12 @@ function build(el, k, i, t) {
   const hero = k === 'astrum' ? `
 <section class="screen s${i + 1} shero" id="hero"><div class="in split">
   <div>${heading}${storyP}
-  <div class="cta"><a class="btn solid ask price" href="${C.ask(t.name)}" target="_blank" rel="noopener" aria-label="Price ${t.price}, ask David on WhatsApp">${t.price}</a><button class="btn" type="button" id="specbtn" aria-haspopup="dialog">Specification</button></div></div>
+  <div class="cta"><a class="btn solid ask price" href="${C.ask(t.name)}" target="_blank" rel="noopener" aria-label="Price ${t.price}, ask David on WhatsApp">${t.price}</a><button class="btn" type="button" id="specbtn" aria-haspopup="dialog">Specification</button>${C.shareBtn(k)}</div></div>
   <div class="ph"><img src="img/astrum-side-left.webp" alt="CAELUM Astrum seen from above at an angle: dark green lid with the gold CAELUM badge, front panel at the right end"></div>
 </div></section>` : `
 <section class="screen s${i + 1} shero" id="hero"><div class="in">
   ${heading}${storyP}
-  <div class="cta center"><a class="btn solid ask" href="${C.ask(t.name)}" target="_blank" rel="noopener">Distribution inquiry</a></div>
+  <div class="cta center"><a class="btn solid ask" href="${C.ask(t.name)}" target="_blank" rel="noopener">Distribution inquiry</a>${C.shareBtn(k)}</div>
 </div><a class="next" href="#detail">↓ Details</a></section>`;
 
 
@@ -54,7 +54,7 @@ function build(el, k, i, t) {
     </div>
     <aside class="pdinfo">
       <span class="eyebrow">CAELUM · Class AB power amplifier</span>
-      <h2>${t.name}</h2>
+      <h2>${t.name}</h2>${C.shareBtn('astrum-spec', 'icon')}
       <p class="pdsub">4-channel amplifier · Series ${t.n} of ${T.length}</p>
       <div class="sphead"><span>Specifications</span><span class="badge">✓ Official CAELUM data</span></div>
       <table id="specs" class="spt"><tbody id="spec"></tbody></table>
@@ -172,6 +172,8 @@ function build(el, k, i, t) {
       close(refocus) { viewer(null); if (sd.open) sd.close(); if (refocus) $('specbtn').focus({preventScroll: true}); }
     };
     $('specbtn').addEventListener('click', () => C.router.open('spec'));
+    // a shared link to astrum.html#specs opens the specification page straight away
+    if (location.hash === '#specs') setTimeout(() => C.router.open('spec'), 0);
     $('specx').addEventListener('click', () => C.router.close());
     sd.addEventListener('cancel', e => { e.preventDefault(); C.router.close(); });
     if (lb) {
