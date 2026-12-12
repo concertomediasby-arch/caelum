@@ -61,41 +61,51 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; 
   display: flex; align-items: center; padding: 0 18px; color: #5f6368; font: 400 15px Roboto; gap: 10px; }
 .chromeIc { background: conic-gradient(from -30deg, #ea4335 0 120deg, #fbbc05 120deg 240deg, #34a853 240deg 360deg); position: relative; }
 .chromeIc::after { content: ""; width: 22px; height: 22px; border-radius: 50%; background: #4285f4; box-shadow: 0 0 0 4px #fff; }
-.siteIc { background: linear-gradient(145deg, #c2185b, #7b1fa2); color: #fff; font: 700 26px Poppins; }
+.siteIc { background: #fff url(../assets/logo.png) center/112% no-repeat; color: transparent !important; font-size: 0 !important; }
 
 /* chrome */
 #chrome { background: #fff; transform-origin: 50% 50%; }
 #toolbar { left: 0; right: 0; top: 28px; height: 56px; background: #fff; display: flex; align-items: center; padding: 0 8px; gap: 6px; }
 #omni { flex: 1; height: 40px; border-radius: 20px; background: #f1f3f4; display: flex; align-items: center; padding: 0 14px; gap: 8px;
   font: 400 15px Roboto; color: #202124; white-space: nowrap; overflow: hidden; }
-#omni.focus { background: #fff; box-shadow: inset 0 0 0 2px #1a73e8; }
-#omniText .ph { color: #5f6368; }
-#caret { display: inline-block; width: 2px; height: 18px; background: #1a73e8; vertical-align: -3px; margin-left: 1px; }
 .tbtn { width: 36px; height: 40px; display: flex; align-items: center; justify-content: center; }
 #tabs { width: 20px; height: 20px; border: 2px solid #3c4043; border-radius: 5px; font: 700 11px/16px Roboto; text-align: center; }
 #progress { left: 0; top: 83px; height: 3px; background: #1a73e8; }
 #content { left: 0; right: 0; top: 84px; bottom: 0; overflow: hidden; }
-#ntp { background: #fff; }
-#ntpLogo { left: 0; right: 0; top: 110px; text-align: center; font: 500 34px Roboto; color: #5f6368; }
-#ntpLogo .ic { width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; }
-#ntpLogo .ic::after { width: 26px; height: 26px; }
-#ntpBox { left: 24px; right: 24px; top: 240px; height: 48px; border-radius: 24px; background: #f1f3f4; display: flex; align-items: center; padding: 0 18px; color: #5f6368; font: 400 15px Roboto; }
-.tile { position: absolute; top: 320px; width: 60px; text-align: center; font: 400 11px Roboto; color: #5f6368; }
-.tile i { display: block; width: 48px; height: 48px; margin: 0 auto 6px; border-radius: 50%; background: #f1f3f4; }
 
-#site { background: #fffafc; }
-.sk { position: absolute; border-radius: 6px; background: #ece4e8; }
-#hero { left: 0; right: 0; top: 0; height: 230px; background: linear-gradient(150deg, #c2185b 0%, #8e1b6e 55%, #4a1d6b 100%); }
-#siteNav { left: 0; right: 0; top: 0; height: 50px; display: flex; align-items: center; padding: 0 16px; gap: 10px; color: #fff; font: 700 15px Poppins; }
-#siteNav .ic { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 15px; }
+#site { background: #fff; }
+.sk { position: absolute; border-radius: 6px; background: #eee6ea; }
+#siteNav { left: 0; right: 0; top: 0; height: 52px; display: flex; align-items: center; padding: 0 14px; gap: 10px; font: 700 15px Poppins; color: #7a1020; border-bottom: 1px solid #f0e6e8; }
+#siteNav .ic { width: 34px; height: 34px; border-radius: 50%; border: 1px solid #eee; }
+#hero { left: 0; right: 0; top: 52px; height: 232px; background: url(../assets/og_image.jpg) center/cover; }
+#siteTxt { left: 18px; right: 18px; top: 296px; }
+#siteTxt h1 { font: 700 21px/1.25 Poppins; color: #2b1216; }
+#siteTxt h2 { font: 500 15px/1.3 Poppins; color: #b0213a; margin-top: 4px; }
+#siteTxt p { font: 400 13px/1.45 Roboto; color: #5f5458; margin-top: 8px; }
+#siteBtn { display: inline-block; margin-top: 14px; padding: 11px 20px; border-radius: 24px; background: #1daa61; color: #fff; font: 500 14px Roboto; }
 
-/* keyboard */
-#kbd { left: 0; right: 0; height: 252px; bottom: 0; background: #e8eaed; padding: 6px 4px 10px; }
-#kbd .sug { height: 34px; display: flex; justify-content: space-around; align-items: center; color: #3c4043; font: 400 14px Roboto; border-bottom: 1px solid #d5d7da; margin-bottom: 6px; }
-.krow { display: flex; justify-content: center; gap: 5px; margin-bottom: 9px; }
-.key { width: 30px; height: 40px; border-radius: 7px; background: #fff; box-shadow: 0 1px 0 #b9bcc0; display: flex; align-items: center; justify-content: center; font: 400 18px Roboto; color: #202124; }
-.key.f { background: #d2d5da; font-size: 13px; }
-.key.ent { background: #1a73e8; color: #fff; border-radius: 20px; }
+/* whatsapp */
+#wa { background: #efeae2; transform-origin: 50% 50%; }
+#waHead { left: 0; right: 0; top: 28px; height: 58px; background: #fff; display: flex; align-items: center; padding: 0 10px; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+#waHead .av { width: 38px; height: 38px; border-radius: 50%; border: 1px solid #ddd; }
+#waHead .nm { font: 500 15.5px/1.2 Roboto; color: #111b21; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#waHead .st { font: 400 12px Roboto; color: #667781; }
+#waDate { left: 0; right: 0; top: 98px; text-align: center; }
+#waDate span { background: #fff; color: #54656f; font: 500 12px Roboto; padding: 5px 12px; border-radius: 8px; box-shadow: 0 1px 1px rgba(0,0,0,.08); }
+#bubble { left: 10px; width: 300px; top: 132px; background: #fff; border-radius: 0 10px 10px 10px; padding: 4px; box-shadow: 0 1px 1px rgba(0,0,0,.12); }
+#preview { background: #f5f6f6; border-radius: 7px; overflow: hidden; }
+#preview .img { height: 168px; background: url(../assets/og_image.jpg) center/cover; }
+#preview .tx { padding: 8px 10px; }
+#preview .ti { font: 500 13.5px/1.3 Roboto; color: #111b21; }
+#preview .de { font: 400 12.5px/1.35 Roboto; color: #667781; margin-top: 4px; }
+#preview .do { font: 400 12px Roboto; color: #667781; margin-top: 6px; }
+#msg { padding: 8px 6px 4px; font: 400 14.5px/1.38 Roboto; color: #111b21; }
+#waLink { color: #027eb5; text-decoration: underline; border-radius: 4px; }
+#msgTime { text-align: right; font: 400 11px Roboto; color: #667781; padding: 0 4px 2px; }
+#waInput { left: 8px; right: 8px; bottom: 10px; height: 46px; display: flex; gap: 6px; }
+#waInput .box { flex: 1; background: #fff; border-radius: 23px; display: flex; align-items: center; padding: 0 16px; color: #8696a0; font: 400 15px Roboto; }
+#waInput .mic { width: 46px; height: 46px; border-radius: 50%; background: #1daa61; display: flex; align-items: center; justify-content: center; }
+.waIc { background: #25d366; }
 
 /* menu */
 #menu { right: 8px; top: 32px; width: 230px; background: #fff; border-radius: 14px; box-shadow: 0 6px 24px rgba(0,0,0,.28); transform-origin: 100% 0; overflow: hidden; }
@@ -159,7 +169,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; 
           <div class="app" id="newApp" style="left:54px;top:443px"><div class="ic siteIc">M</div><span id="newAppName"></span></div>
           <div class="app" style="left:54px;top:533px"><div class="ic" style="background:#fff"><svg width="28" height="28" viewBox="0 0 24 24"><path fill="#ea4335" d="M12 4a4 4 0 0 1 4 4h-4z"/><path fill="#fbbc05" d="M20 12a4 4 0 0 1-4 4v-4z"/><path fill="#34a853" d="M12 20a4 4 0 0 1-4-4h4z"/><path fill="#4285f4" d="M4 12a4 4 0 0 1 4-4v4z"/></svg></div>Galeri</div>
           <div class="app" style="left:138px;top:533px"><div class="ic" style="background:#fff;color:#1a73e8;font:700 20px Roboto">12</div>Kalender</div>
-          <div class="app" style="left:222px;top:533px"><div class="ic" style="background:#263238"><svg width="30" height="30" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#fff" stroke-width="2"/><path d="M12 7v5l3 2" stroke="#8ab4f8" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>Jam</div>
+          <div class="app" style="left:222px;top:533px"><div class="ic waIc" id="waIcon"><svg width="30" height="30" viewBox="0 0 24 24"><path fill="#fff" d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3zm0 2a7 7 0 1 1-3.6 13l-.3-.2-2.4.6.6-2.3-.2-.3A7 7 0 0 1 12 5z"/><path fill="#fff" d="M9.2 8c.2 0 .4 0 .5.4l.7 1.6c0 .2 0 .3-.1.5l-.5.6c.6 1.1 1.4 1.9 2.6 2.5l.6-.7c.2-.2.3-.2.5-.1l1.5.7c.3.1.3.3.3.5-.1.9-.9 1.6-1.8 1.6-2.6-.2-5.2-2.7-5.4-5.3 0-.9.6-1.8 1.1-2.3z"/></svg></div>WhatsApp</div>
           <div class="app" style="left:306px;top:533px"><div class="ic" style="background:#5f6368"><svg width="28" height="28" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div>Setelan</div>
           <div class="app" style="left:54px;top:623px"><div class="ic" style="background:#1e8e3e"><svg width="26" height="26" viewBox="0 0 24 24"><path fill="#fff" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></div></div>
           <div class="app" style="left:138px;top:623px"><div class="ic" style="background:#1a73e8"><svg width="26" height="26" viewBox="0 0 24 24"><path fill="#fff" d="M4 4h16c1.1 0 2 .9 2 2v10c0 1.1-.9 2-2 2H8l-4 4V6c0-1.1.9-2 2-2z"/></svg></div></div>
@@ -168,38 +178,45 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; 
           <div class="abs" id="search"><svg width="20" height="20" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5" fill="none" stroke="#5f6368" stroke-width="2.2"/><path d="m15 15 5 5" stroke="#5f6368" stroke-width="2.2" stroke-linecap="round"/></svg>Telusuri</div>
         </div>
 
+        <!-- WHATSAPP -->
+        <div class="layer" id="wa">
+          <div class="abs" id="waDate"><span>Hari ini</span></div>
+          <div class="abs" id="bubble">
+            <div id="preview"><div class="img"></div><div class="tx">
+              <div class="ti">Mawar Sharon Lamongan · Papan Bunga Ucapan mulai Rp 400 rb</div>
+              <div class="de">Papan bunga duka cita, pelantikan, pernikahan, dan buka usaha. Diantar ke Lamongan dan sekitarnya.</div>
+              <div class="do">🔗 mawarsharon.github.io</div></div></div>
+            <div id="msg">Mawar Sharon · Toko Bunga Lamongan sejak 2013. Papan bunga ucapan mulai Rp 400 rb, diantar ke Lamongan dan sekitarnya.<br><br>Lihat contoh dan harga di sini: <span id="waLink">https://mawarsharon.github.io/mawarsharon/</span></div>
+            <div id="msgTime">08.16</div>
+          </div>
+          <div class="abs" id="waInput"><div class="box">Ketik pesan</div><div class="mic"><svg width="20" height="20" viewBox="0 0 24 24"><path fill="#fff" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1a7 7 0 0 0 6-6.9z"/></svg></div></div>
+          <div class="abs" id="waHead">
+            <svg width="22" height="22" viewBox="0 0 24 24"><path d="M20 12H5m6-7-7 7 7 7" stroke="#111b21" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div class="av siteIc"></div>
+            <div style="flex:1;min-width:0"><div class="nm" id="chatName"></div><div class="st">Akun bisnis</div></div>
+            <svg width="22" height="22" viewBox="0 0 24 24"><path d="M3 7h12v10H3zM15 10l6-3v10l-6-3" stroke="#111b21" stroke-width="1.8" fill="none" stroke-linejoin="round"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" style="margin-left:8px"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" stroke="#111b21" stroke-width="1.6" fill="none"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" style="margin-left:6px"><circle cx="12" cy="5" r="2" fill="#111b21"/><circle cx="12" cy="12" r="2" fill="#111b21"/><circle cx="12" cy="19" r="2" fill="#111b21"/></svg>
+          </div>
+        </div>
+
         <!-- CHROME -->
         <div class="layer" id="chrome">
           <div class="abs" id="content">
-            <div class="layer" id="ntp">
-              <div class="abs" id="ntpLogo"><div class="ic chromeIc"></div>Chrome</div>
-              <div class="abs" id="ntpBox">Telusuri atau ketik URL</div>
-              <div class="tile" style="left:30px"><i></i>Berita</div>
-              <div class="tile" style="left:110px"><i></i>Video</div>
-              <div class="tile" style="left:190px"><i></i>Peta</div>
-              <div class="tile" style="left:270px"><i></i>Cuaca</div>
-            </div>
             <div class="layer" id="site">
-              <div class="abs" id="hero">
-                <div class="abs" id="siteNav"><div class="ic siteIc">M</div>
-                  <span style="margin-left:auto;display:flex;flex-direction:column;gap:4px"><i style="display:block;width:20px;height:2px;background:#fff"></i><i style="display:block;width:20px;height:2px;background:#fff"></i><i style="display:block;width:20px;height:2px;background:#fff"></i></span></div>
-                <div class="sk" style="left:20px;top:88px;width:230px;height:22px;background:rgba(255,255,255,.9)"></div>
-                <div class="sk" style="left:20px;top:120px;width:170px;height:22px;background:rgba(255,255,255,.9)"></div>
-                <div class="sk" style="left:20px;top:158px;width:260px;height:10px;background:rgba(255,255,255,.5)"></div>
-                <div class="sk" style="left:20px;top:176px;width:210px;height:10px;background:rgba(255,255,255,.5)"></div>
+              <div class="abs" id="siteNav"><div class="ic siteIc"></div>Mawar Sharon
+                <span style="margin-left:auto;display:flex;flex-direction:column;gap:4px"><i style="display:block;width:20px;height:2px;background:#7a1020"></i><i style="display:block;width:20px;height:2px;background:#7a1020"></i><i style="display:block;width:20px;height:2px;background:#7a1020"></i></span></div>
+              <div class="abs" id="hero"></div>
+              <div class="abs" id="siteTxt">
+                <h1>Mawar Sharon Lamongan</h1>
+                <h2>Papan Bunga Ucapan mulai Rp 400 rb</h2>
+                <p>Papan bunga duka cita, pelantikan, pernikahan, dan buka usaha. Diantar ke Lamongan dan sekitarnya.</p>
+                <div id="siteBtn">Pesan lewat WhatsApp</div>
               </div>
-              <div class="sk" style="left:20px;top:256px;width:160px;height:16px;background:#d9c7d0"></div>
-              <div class="sk" style="left:20px;top:286px;width:320px;height:9px"></div>
-              <div class="sk" style="left:20px;top:303px;width:300px;height:9px"></div>
-              <div class="sk" style="left:20px;top:320px;width:250px;height:9px"></div>
-              <div class="sk" style="left:20px;top:350px;width:152px;height:120px;border-radius:14px;background:linear-gradient(160deg,#f3d1df,#e1c6ec)"></div>
-              <div class="sk" style="left:188px;top:350px;width:152px;height:120px;border-radius:14px;background:linear-gradient(160deg,#e1c6ec,#f3d1df)"></div>
-              <div class="sk" style="left:20px;top:482px;width:120px;height:9px"></div>
-              <div class="sk" style="left:188px;top:482px;width:110px;height:9px"></div>
-              <div class="sk" style="left:20px;top:520px;width:320px;height:9px"></div>
-              <div class="sk" style="left:20px;top:537px;width:290px;height:9px"></div>
-              <div class="sk" style="left:20px;top:554px;width:310px;height:9px"></div>
-              <div class="sk" style="left:20px;top:590px;width:320px;height:110px;border-radius:14px;background:linear-gradient(160deg,#f3d1df,#d8c2e8)"></div>
+              <div class="sk" style="left:18px;top:540px;width:155px;height:120px;border-radius:12px"></div>
+              <div class="sk" style="left:187px;top:540px;width:155px;height:120px;border-radius:12px"></div>
+              <div class="sk" style="left:18px;top:672px;width:120px;height:10px"></div>
+              <div class="sk" style="left:187px;top:672px;width:110px;height:10px"></div>
             </div>
           </div>
           <div class="abs" id="toolbar">
@@ -209,11 +226,6 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; 
             <div class="tbtn" id="dots"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2" fill="#3c4043"/><circle cx="12" cy="12" r="2" fill="#3c4043"/><circle cx="12" cy="19" r="2" fill="#3c4043"/></svg></div>
           </div>
           <div class="abs" id="progress"></div>
-          <div class="abs" id="kbd">
-            <div class="sug"><span>mawar</span><span>|</span><span>mawarsharon</span><span>|</span><span>.com</span></div>
-            <div class="krow" id="r1"></div><div class="krow" id="r2"></div><div class="krow" id="r3"></div>
-            <div class="krow"><div class="key f" style="width:52px">?123</div><div class="key">/</div><div class="key" style="width:150px"></div><div class="key">.</div><div class="key f ent" style="width:52px"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h13m-5-5 5 5-5 5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
-          </div>
           <div class="layer scrim" id="scrim1"></div>
           <div class="abs" id="menu">
             <div class="abs" id="menuHl"></div>
@@ -262,8 +274,8 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; 
   <div id="recap">
     <h2>Ringkasan</h2>
     <ol>
-      <li><b>1</b>Buka Google Chrome</li>
-      <li><b>2</b>Ketik alamat website</li>
+      <li><b>1</b>Buka chat WhatsApp berisi link</li>
+      <li><b>2</b>Ketuk link, terbuka di Chrome</li>
       <li><b>3</b>Ketuk ikon ⋮ di kanan atas</li>
       <li><b>4</b>Tambahkan ke layar utama</li>
       <li><b>5</b>Ketuk “Tambahkan”</li>
@@ -284,13 +296,6 @@ const MENU = [
   ["Setelan", "M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 2v3M12 19v3M2 12h3M19 12h3"]];
 document.getElementById("menuItems").innerHTML = MENU.map(([t, d]) =>
   `<div class="it"><svg width="20" height="20" viewBox="0 0 24 24"><path d="${d}" stroke="#3c4043" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>${t}</div>`).join("");
-const rows = ["qwertyuiop", "asdfghjkl", "zxcvbnm"];
-rows.forEach((r, i) => {
-  let h = [...r].map(c => `<div class="key">${c}</div>`).join("");
-  if (i === 2) h = `<div class="key f" style="width:44px">⇧</div>${h}<div class="key f" style="width:44px">⌫</div>`;
-  document.getElementById("r" + (i + 1)).innerHTML = h;
-});
-
 // ---------- helpers ----------
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
@@ -310,6 +315,7 @@ document.getElementById("introUrl").textContent = URL_TXT;
 document.getElementById("newAppName").textContent = NAME;
 document.getElementById("prevName").textContent = NAME;
 document.getElementById("field").textContent = NAME;
+document.getElementById("chatName").textContent = TL.chat_name;
 
 // screen-space targets (dp)
 // measure targets from the DOM (before any render() transforms), in screen dp
@@ -320,28 +326,27 @@ function dpRect(el) {
 }
 const center = r => [r.x + r.w / 2, r.y + r.h / 2];
 const pad = (r, p, rad) => ({ x: r.x - p, y: r.y - p, w: r.w + 2 * p, h: r.h + 2 * p, r: rad });
-const R = {
-  chromeIcon: dpRect(document.querySelector(".app .chromeIc")), omni: dpRect($("omni")),
-  enter: dpRect(document.querySelector(".key.ent")), dots: dpRect($("dots")),
+const circ = (p, r) => ({ x: p[0] - r, y: p[1] - r, w: 2 * r, h: 2 * r, r });
+// tap times only depend on the timeline (needed for the audio mix before first render)
+const TAP_TIMES = window.TAP_TIMES = [A("s1", 3.5), A("s2", 4.4), A("s3", 7.1), A("s4", 9.4), A("s5", 6.8), A("s6", 3.8), A("s7", 5.6)];
+let R, P, TAPS, RINGS, CAM, CAM_C, I;
+// measured lazily on the first render (after web fonts are ready) so text-based targets are exact
+function initTargets() {
+R = {
+  waIcon: dpRect($("waIcon")), waLink: dpRect($("waLink")), dots: dpRect($("dots")),
   menuItem: dpRect($("menuItems").children[10]), d1Add: dpRect($("d1Add")), d1Field: dpRect($("field")),
   d2Add: dpRect($("d2Add")), newIcon: dpRect(document.querySelector("#newApp .ic")),
 };
-const P = Object.fromEntries(Object.entries(R).map(([k, r]) => [k, center(r)]));
+P = Object.fromEntries(Object.entries(R).map(([k, r]) => [k, center(r)]));
 P.menuItem = [R.menuItem.x + 26, P.menuItem[1]];  // tap the item icon so the hand does not hide the label
 window.TARGETS = R;
 // taps: [time, point]
-const TAPS = [
-  [A("s1", 3.6), P.chromeIcon], [A("s2", 2.6), P.omni], [A("s2", 15.2), P.enter], [A("s3", 5.9), P.dots],
-  [A("s4", 9.4), P.menuItem], [A("s5", 6.8), P.d1Add], [A("s6", 3.8), P.d2Add], [A("s7", 5.6), P.newIcon],
-];
-window.TAP_TIMES = TAPS.map(t => t[0]);
-// attention rings: [start, end, {x,y,w,h,r}, hand?]
-const circ = (p, r) => ({ x: p[0] - r, y: p[1] - r, w: 2 * r, h: 2 * r, r });
-const RINGS = [
-  [A("s1", 1.2), A("s1", 3.6), circ(P.chromeIcon, 34), P.chromeIcon],
-  [A("s2", 1.0), A("s2", 2.6), pad(R.omni, 3, 23), P.omni],
-  [A("s2", 13.6), A("s2", 15.2), circ(P.enter, 26), P.enter],
-  [A("s3", 3.0), A("s3", 5.9), circ(P.dots, 22), P.dots],
+TAPS = [P.waIcon, P.waLink, P.dots, P.menuItem, P.d1Add, P.d2Add, P.newIcon].map((p, i) => [TAP_TIMES[i], p]);
+// attention rings: [start, end, {x,y,w,h,r}, hand point or false]
+RINGS = [
+  [A("s1", 1.9), A("s1", 3.5), circ(P.waIcon, 34), P.waIcon],
+  [A("s2", 1.8), A("s2", 4.4), pad(R.waLink, 5, 10), P.waLink],
+  [A("s3", 4.4), A("s3", 7.1), circ(P.dots, 22), P.dots],
   [A("s4", 1.6), A("s4", 9.4), pad(R.menuItem, 2, 12), P.menuItem],
   [A("s5", 1.6), A("s5", 4.8), pad(R.d1Field, 6, 10), false],
   [A("s5", 5.0), A("s5", 6.8), pad(R.d1Add, 3, 22), P.d1Add],
@@ -350,17 +355,19 @@ const RINGS = [
 ];
 
 // camera keyframes: [time, zoom, fx, fy] -> phone-area point (fx,fy) shown at CAM_C, zoomed
-const CAM_C = [540, 780], I = [1, 540, 780];
-const CAM = [
-  [A("s2", 2.0), ...I], [A("s2", 3.0), 1.4, 560, 520], [A("s2", 12.9), 1.4, 560, 520], [A("s2", 13.6), ...I],
-  [A("s3", 2.2), ...I], [A("s3", 3.0), 1.3, 650, 680], [A("s4", 9.6), 1.3, 650, 680],
+CAM_C = [540, 780], I = [1, 540, 780];
+CAM = [
+  [A("s1", 4.3), ...I], [A("s1", 5.3), 1.25, 540, 700], [A("s2", 4.5), 1.25, 540, 700], [A("s2", 5.2), ...I],
+  [A("s3", 3.8), ...I], [A("s3", 4.6), 1.3, 650, 680], [A("s4", 9.6), 1.3, 650, 680],
   [A("s4", 10.2), 1.45, 540, 740], [A("s6", 4.0), 1.45, 540, 740], [A("s6", 4.6), ...I],
 ];
 
+}
 function sceneAt(t) { let cur = TL.scenes[0]; for (const s of TL.scenes) if (t >= s.start) cur = s; return cur; }
 
 // ---------- render one frame ----------
 function render(t) {
+  if (!R) initTargets();
   const sc = sceneAt(t), rel = t - sc.start;
 
   // captions
@@ -378,6 +385,7 @@ function render(t) {
       box.querySelector(".pill").textContent = s.step;
       box.querySelector(".ctitle").textContent = s.title;
       let sub = "";
+      if (s.id === "s2" && t > A("s2", 4.9)) sub = "Jika diminta memilih aplikasi, pilih Chrome";
       if (s.id === "s4" && t > A("s4", 5.0)) sub = "Atau pilih “Instal aplikasi” jika itu yang muncul";
       if (s.id === "s5" && t > A("s5", 1.4)) sub = "Nama bisa diubah sesuai keinginan";
       if (s.id === "s7" && t > A("s7", 1.0)) sub = "Ketuk ikonnya untuk membuka website";
@@ -399,54 +407,41 @@ function render(t) {
   const pin = ramp(t, 0.4, 1.8, outE);
   css("phoneWrap", { transform: `translateY(${(1 - pin) * 500}px)`, opacity: pin });
 
-  // ---- chrome layer visibility / transforms ----
-  const open1 = ramp(t, A("s1", 3.7), A("s1", 4.3));
+  // ---- WhatsApp layer ----
+  const waOpen = ramp(t, A("s1", 3.6), A("s1", 4.2));
   const close1 = ramp(t, A("s6", 4.4), A("s6", 5.0));
+  const waV = t < A("s6", 4.4) ? waOpen : 1 - close1;
+  css("wa", { opacity: waV, transform: `scale(${t < A("s6", 4.4) ? lerp(0.12, 1, waOpen) : lerp(1, 0.85, close1)})`,
+    transformOrigin: t < A("s6", 4.4) ? `${P.waIcon[0]}px ${P.waIcon[1]}px` : "50% 50%", display: waV > 0.001 ? "" : "none" });
+  $("waLink").style.background = Math.abs(t - A("s2", 4.4)) < 0.2 ? "rgba(2,126,181,.18)" : "";
+
+  // ---- chrome layer visibility / transforms ----
+  const open1 = ramp(t, A("s2", 4.5), A("s2", 5.1));
   const open2 = ramp(t, A("s7", 5.7), A("s7", 6.3));
   let cv = 0, cs = 1, ox = 180, oy = 390;
-  if (t < A("s6", 4.4)) { cv = open1; cs = lerp(0.12, 1, open1); [ox, oy] = P.chromeIcon; }
+  if (t < A("s6", 4.4)) { cv = open1; cs = lerp(0.12, 1, open1); [ox, oy] = P.waLink; }
   else if (t < A("s7", 5.7)) { cv = 1 - close1; cs = lerp(1, 0.85, close1); }
   else { cv = open2; cs = lerp(0.12, 1, open2); [ox, oy] = P.newIcon; }
   css("chrome", { opacity: cv, transform: `scale(${cs})`, transformOrigin: `${ox}px ${oy}px`, display: cv > 0.001 ? "" : "none",
     borderRadius: `${(1 - Math.min(cs, 1)) * 60}px` });
 
   // status bar colours
-  const onChrome = cv > 0.5;
-  css("status", { color: onChrome ? "#202124" : "#fff", background: onChrome ? "#fff" : "transparent" });
+  const onApp = Math.max(cv, waV) > 0.5;
+  css("status", { color: onApp ? "#202124" : "#fff", background: onApp ? "#fff" : "transparent" });
 
   // omnibox
-  const tFocus = A("s2", 2.65), tType0 = A("s2", 6.2), tType1 = A("s2", 12.6), tEnter = A("s2", 15.25);
-  let txt, focus = false;
-  if (t >= A("s7", 5.7)) txt = URL_TXT;
-  else if (t < tFocus) txt = `<span class="ph">Telusuri atau ketik URL</span>`;
-  else if (t < tEnter) {
-    focus = true;
-    const n = Math.round(URL_TXT.length * clamp((t - tType0) / (tType1 - tType0)));
-    const blink = (n === URL_TXT.length || n === 0) ? (Math.floor(t * 2) % 2 === 0) : true;
-    txt = URL_TXT.slice(0, n) + (blink ? `<span id="caret"></span>` : "");
-  } else txt = URL_TXT;
-  $("omniText").innerHTML = txt;
-  $("omni").className = focus ? "focus" : "";
-  show("lock", !focus && t >= tEnter);
-
-  // keyboard
-  const kUp = ramp(t, A("s2", 2.7), A("s2", 3.0)) * (1 - ramp(t, A("s2", 15.35), A("s2", 15.65)));
-  css("kbd", { transform: `translateY(${(1 - kUp) * 260}px)`, display: kUp > 0 ? "" : "none" });
-  // enter key press
-  const pressing = Math.abs(t - tEnter) < 0.12;
-  document.querySelector(".key.ent").style.filter = pressing ? "brightness(.8)" : "";
+  $("omniText").textContent = URL_TXT;
 
   // progress bar + content
   let prog = -1;
-  if (t >= A("s2", 15.35) && t < A("s2", 16.6)) prog = ramp(t, A("s2", 15.35), A("s2", 16.45), outE);
+  if (t >= A("s2", 5.0) && t < A("s2", 6.1)) prog = ramp(t, A("s2", 5.0), A("s2", 5.95), outE);
   if (t >= A("s7", 6.2) && t < A("s7", 7.2)) prog = ramp(t, A("s7", 6.2), A("s7", 7.05), outE);
   css("progress", { width: `${Math.max(0, prog) * 360}px`, display: prog >= 0 && prog < 1 ? "" : "none" });
-  const siteV = t >= A("s7", 5.0) ? ramp(t, A("s7", 6.35), A("s7", 6.9)) : ramp(t, A("s2", 15.7), A("s2", 16.3));
+  const siteV = t >= A("s7", 5.0) ? ramp(t, A("s7", 6.35), A("s7", 6.9)) : ramp(t, A("s2", 5.4), A("s2", 5.9));
   css("site", { opacity: siteV });
-  css("ntp", { opacity: t >= A("s7", 5.0) ? 0 : 1 });
 
   // menu
-  const mOpen = ramp(t, A("s3", 6.0), A("s3", 6.3), outE) * (1 - ramp(t, A("s4", 9.55), A("s4", 9.7)));
+  const mOpen = ramp(t, A("s3", 7.2), A("s3", 7.5), outE) * (1 - ramp(t, A("s4", 9.55), A("s4", 9.7)));
   css("menu", { opacity: mOpen, transform: `scale(${lerp(0.85, 1, mOpen)})`, display: mOpen > 0 ? "" : "none" });
   const hl = (t > A("s4", 9.3) && t < A("s4", 9.7)) ? 1 : 0;
   css("menuHl", { top: `${48 + 10 * 44}px`, opacity: hl });

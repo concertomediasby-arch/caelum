@@ -59,7 +59,7 @@ async def main():
         print(f"{s['id']:6s} start {t:6.2f}  dur {dur:5.2f}  narr {d:5.2f}")
         t += dur
     tl = dict(fps=C.FPS, width=C.WIDTH, height=C.HEIGHT, total=round(t, 3),
-              url=C.SITE_URL, icon_name=C.ICON_NAME, scenes=scenes)
+              url=C.SITE_URL, icon_name=C.ICON_NAME, chat_name=C.CHAT_NAME, scenes=scenes)
     (BUILD / "timeline.json").write_text(json.dumps(tl, indent=2, ensure_ascii=False))
     print(f"total {t:.2f}s")
 
