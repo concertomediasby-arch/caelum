@@ -10,6 +10,10 @@
   const HEAD = '// CAELUM site content: series texts, prices, specifications, photos, contact and\n// distributors. Written by the editor (admin.html); it can also be edited by hand,\n// as long as everything after "window.CAELUM_CONTENT = " stays valid JSON.\n';
   const MAX_SIDE = 1600;            // longest side of an uploaded photo, in pixels
   const DRAFT_KEY = 'caelum-editor-draft', TOKEN_KEY = 'caelum-gh-token';
+  // Access code: on this device only, the GitHub token is kept encrypted with a
+  // code, so signing in needs the code alone. The token never leaves the browser.
+  const LOCK_KEY = 'caelum-gh-lock';
+  const KDF_ITER = 600000;
 
   const C = window.CAELUM;
   const $ = id => document.getElementById(id);
@@ -82,6 +86,44 @@
     const f = await gh(`${repoPath}/contents/${CONTENT_PATH}?ref=${encodeURIComponent(REPO.branch)}`);
     return {sha: f.sha, content: parseContent(unb64(f.content))};
   };
+  // one commit on the branch: files = [{path, b64}] to write, or {path, remove: true} to delete
+  const commitFiles = async (files, message) => {
+    const ref = await gh(`${repoPath}/git/ref/heads/${REPO.branch}`);
+    const head = ref.object.sha;
+    const commit = await gh(`${repoPath}/git/commits/${head}`);
+    const tree = [];
+    for (const f of files) {
+      if (f.remove) { tree.push({path: f.path, mode: '100644', type: 'blob', sha: null}); continue; }
+      const blob = await gh(`${repoPath}/git/blobs`, {method: 'POST', body: JSON.stringify({content: f.b64, encoding: 'base64'})});
+      tree.push({path: f.path, mode: '100644', type: 'blob', sha: blob.sha});
+      f.sha = blob.sha;
+    }
+    const newTree = await gh(`${repoPath}/git/trees`, {method: 'POST', body: JSON.stringify({base_tree: commit.tree.sha, tree})});
+    const newCommit = await gh(`${repoPath}/git/commits`, {method: 'POST', body: JSON.stringify({message, tree: newTree.sha, parents: [head]})});
+    await gh(`${repoPath}/git/refs/heads/${REPO.branch}`, {method: 'PATCH', body: JSON.stringify({sha: newCommit.sha})});
+    return newCommit;
+  };
+
+  // ---------- access code (WebCrypto: PBKDF2-SHA256 -> AES-GCM) ----------
+  const bytes64 = u8 => { let s = ''; u8.forEach(b => { s += String.fromCharCode(b); }); return btoa(s); };
+  const unbytes64 = b => Uint8Array.from(atob(b), c => c.charCodeAt(0));
+  const codeKey = async (code, salt, iter) => {
+    const raw = await crypto.subtle.importKey('raw', new TextEncoder().encode(code.normalize('NFC')), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({name: 'PBKDF2', hash: 'SHA-256', salt, iterations: iter}, raw, {name: 'AES-GCM', length: 256}, false, ['encrypt', 'decrypt']);
+  };
+  const sealToken = async (tok, code) => {
+    const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+    const key = await codeKey(code, salt, KDF_ITER);
+    const data = new Uint8Array(await crypto.subtle.encrypt({name: 'AES-GCM', iv}, key, new TextEncoder().encode(tok)));
+    return {v: 1, iter: KDF_ITER, salt: bytes64(salt), iv: bytes64(iv), data: bytes64(data), set: new Date().toISOString(), by: user || ''};
+  };
+  const openToken = async (box, code) => {   // throws on a wrong code (GCM tag check)
+    const key = await codeKey(code, unbytes64(box.salt), box.iter || KDF_ITER);
+    const plain = await crypto.subtle.decrypt({name: 'AES-GCM', iv: unbytes64(box.iv)}, key, unbytes64(box.data));
+    return new TextDecoder().decode(plain);
+  };
+  const loadLock = () => { try { return JSON.parse(localStorage.getItem(LOCK_KEY) || 'null'); } catch (e) { return null; } };
+  const strongCode = c => c.length >= 6;
 
   // ---------- drafts ----------
   const saveDraft = () => {
@@ -127,13 +169,15 @@
   // ---------- navigation ----------
   const renderSide = () => {
     $('side').innerHTML = `<h3>Series</h3>${doc.series.map(s => `<button type="button" data-s="${s.k}"><i style="background:${SKY[s.k] || '#888'};box-shadow:0 0 0 1px rgba(247,199,162,.6)"></i>${esc(s.name)}<span class="mark" hidden></span></button>`).join('')}
-<h3>Website</h3><button type="button" data-s="distributors"><i style="background:var(--hi)"></i>Distributors<span class="mark" hidden></span></button><button type="button" data-s="contact"><i style="background:var(--hi)"></i>Contact<span class="mark" hidden></span></button>`;
+<h3>Website</h3><button type="button" data-s="distributors"><i style="background:var(--hi)"></i>Distributors<span class="mark" hidden></span></button><button type="button" data-s="contact"><i style="background:var(--hi)"></i>Contact<span class="mark" hidden></span></button>${token ? `
+<h3>Editor</h3><button type="button" data-s="access"><i style="background:var(--hi)"></i>Access code</button>` : ''}`;
   };
   const go = s => {
     section = s;
     document.querySelectorAll('#side button').forEach(b => b.toggleAttribute('aria-current', b.dataset.s === s));
     if (s === 'distributors') renderDistributors();
     else if (s === 'contact') renderContact();
+    else if (s === 'access') renderAccess();
     else renderSeries(s);
     $('panel').scrollIntoView({block: 'start'});
     window.scrollTo(0, 0);
@@ -386,6 +430,49 @@
     return out;
   };
 
+  // ---------- access code settings (this device) ----------
+  function renderAccess() {
+    const lock = loadLock(), p = $('panel');
+    p.innerHTML = `<header><div><h1>Access code</h1></div></header>
+<p class="lead">Set an access code for this device. Next time, sign in with the code alone: the GitHub token stays locked in this browser, encrypted with the code, and is never sent anywhere.</p>
+<fieldset><legend>On this device</legend><p>${lock ? `An access code is set${lock.set ? ` since ${esc(new Date(lock.set).toLocaleString())}` : ''}.` : 'No access code yet. This device signs in with the GitHub token.'}</p></fieldset>
+<fieldset><legend>${lock ? 'Change the access code' : 'Set an access code'}</legend>
+  <form id="acform">
+  <div class="two">
+    <label class="f"><span>New access code</span><input id="ac1" type="password" autocomplete="new-password" spellcheck="false"><small>At least 6 characters. Letters, numbers or both.</small></label>
+    <label class="f"><span>Repeat the code</span><input id="ac2" type="password" autocomplete="new-password" spellcheck="false"></label>
+  </div>
+  <label class="chk"><input type="checkbox" id="acshow"> Show the code</label>
+  <p class="err" id="acerr" role="alert"></p>
+  <div class="row"><button class="b solid" type="submit">Save access code</button>${lock ? ' <button class="b" type="button" id="acdel">Remove access code</button>' : ''}</div>
+  </form>
+</fieldset>
+<fieldset><legend>Good to know</legend><ul class="notes">
+  <li>Each device has its own code. On another computer or phone, sign in once with the token, then set a code there.</li>
+  <li>Forgot the code? Choose "Sign in with a GitHub token" on the sign-in screen and set a new code.</li>
+  <li>The code works until the GitHub token expires. Then sign in with a new token and set the code again.</li>
+</ul></fieldset>`;
+    $('acshow').onchange = () => { $('ac1').type = $('ac2').type = $('acshow').checked ? 'text' : 'password'; };
+    $('acform').onsubmit = async e => {
+      e.preventDefault();
+      const c1 = $('ac1').value, c2 = $('ac2').value, err = $('acerr');
+      if (!strongCode(c1)) { err.textContent = 'Use at least 6 characters.'; return; }
+      if (c1 !== c2) { err.textContent = 'The two codes are not the same.'; return; }
+      err.textContent = 'Saving…';
+      try {
+        localStorage.setItem(LOCK_KEY, JSON.stringify(await sealToken(token, c1)));
+        localStorage.removeItem(TOKEN_KEY); sessionStorage.setItem(TOKEN_KEY, token);   // only the locked copy is kept
+        toast('Access code saved. Next time, sign in with the code.');
+        renderAccess();
+      } catch (x) { err.textContent = `Could not save: ${x.message}`; }
+    };
+    if (lock) $('acdel').onclick = async () => {
+      if (!(await ask('Remove the access code?', 'This device will sign in with the GitHub token again.', 'Remove', 'Keep it'))) return;
+      localStorage.removeItem(LOCK_KEY); localStorage.setItem(TOKEN_KEY, token);
+      toast('Access code removed.'); renderAccess();
+    };
+  }
+
   // ---------- publish: one commit with content.js and the new photos ----------
   async function publish(message) {
     // someone else may have published meanwhile
@@ -394,24 +481,15 @@
       const go = await ask('The website changed meanwhile', 'Someone published other changes since you opened the editor. Publishing now replaces them with your version.', 'Publish my version', 'Cancel');
       if (!go) throw Object.assign(new Error('Cancelled'), {quiet: true});
     }
-    const ref = await gh(`${repoPath}/git/ref/heads/${REPO.branch}`);
-    const head = ref.object.sha;
-    const commit = await gh(`${repoPath}/git/commits/${head}`);
     // only photos still used are uploaded
     const used = new Set(doc.series.flatMap(s => (s.photos || []).map(p => 'web/' + p.src)));
-    const tree = [];
-    for (const [path, p] of pending) {
-      if (!used.has(path)) continue;
-      const blob = await gh(`${repoPath}/git/blobs`, {method: 'POST', body: JSON.stringify({content: await blob64(p.blob), encoding: 'base64'})});
-      tree.push({path, mode: '100644', type: 'blob', sha: blob.sha});
-    }
-    const cblob = await gh(`${repoPath}/git/blobs`, {method: 'POST', body: JSON.stringify({content: b64(serialize(doc)), encoding: 'base64'})});
-    tree.push({path: CONTENT_PATH, mode: '100644', type: 'blob', sha: cblob.sha});
-    const newTree = await gh(`${repoPath}/git/trees`, {method: 'POST', body: JSON.stringify({base_tree: commit.tree.sha, tree})});
-    const newCommit = await gh(`${repoPath}/git/commits`, {method: 'POST', body: JSON.stringify({message, tree: newTree.sha, parents: [head]})});
-    await gh(`${repoPath}/git/refs/heads/${REPO.branch}`, {method: 'PATCH', body: JSON.stringify({sha: newCommit.sha})});
+    const files = [];
+    for (const [path, p] of pending) if (used.has(path)) files.push({path, b64: await blob64(p.blob)});
+    const cfile = {path: CONTENT_PATH, b64: b64(serialize(doc))};
+    files.push(cfile);
+    const newCommit = await commitFiles(files, message);
     pending.forEach((p, path) => recent.set(path, p.url)); pending.clear();
-    base = clone(doc); baseSha = cblob.sha;
+    base = clone(doc); baseSha = cfile.sha;
     localStorage.removeItem(DRAFT_KEY);
     return newCommit;
   }
@@ -461,18 +539,23 @@
   };
 
   // ---------- sign in / out ----------
-  function showGate() { $('main').hidden = true; $('gate').hidden = false; $('token').focus(); }
+  function showGate(msg) {
+    $('main').hidden = true; $('gate').hidden = false;
+    const lock = loadLock();
+    $('codeform').hidden = !lock;
+    $('tokenbox').open = !lock;
+    if (msg) (lock ? $('codeerr') : $('signerr')).textContent = msg;
+    (lock ? $('code') : $('token')).focus();
+  }
   async function start(content, sha) {
     base = clone(content); baseSha = sha; doc = clone(content);
     await restoreDraft();
     $('gate').hidden = true; $('main').hidden = false;
-    renderSide(); go(doc.series.some(s => s.k === section) || ['distributors', 'contact'].includes(section) ? section : doc.series[0].k);
+    renderSide(); go(doc.series.some(s => s.k === section) || ['distributors', 'contact'].includes(section) || (section === 'access' && token) ? section : doc.series[0].k);
   }
   $('side').addEventListener('click', e => { const b = e.target.closest('button[data-s]'); if (b) go(b.dataset.s); });
-  $('signin').onsubmit = async e => {
-    e.preventDefault();
-    const t = $('token').value.trim(); if (!t) return;
-    $('signerr').textContent = 'Signing in…';
+  // check a token and open the editor with it
+  async function enter(t, keep) {
     token = t;
     try {
       const me = await gh('/user');
@@ -480,20 +563,50 @@
       if (!repo.permissions || !repo.permissions.push) throw Object.assign(new Error('This account cannot publish to the caelum repository.'), {status: 403});
       const remote = await loadRemote();
       user = me.login;
-      (($('remember').checked) ? localStorage : sessionStorage).setItem(TOKEN_KEY, t);
-      $('token').value = ''; $('signerr').textContent = '';
+      keep(t);
       await start(remote.content, remote.sha);
-    } catch (err) {
-      token = '';
-      $('signerr').textContent = err.status === 401 ? 'GitHub did not accept this token.' : err.status === 404 ? 'This token cannot see the caelum repository. Give it access to caelum.' : (err.message || 'Could not sign in.');
+    } catch (err) { token = ''; throw err; }
+  }
+  $('signin').onsubmit = async e => {
+    e.preventDefault();
+    const t = $('token').value.trim(); if (!t) return;
+    $('signerr').textContent = 'Signing in…';
+    const remember = $('remember').checked;
+    try {
+      await enter(t, tok => {
+        localStorage.removeItem(TOKEN_KEY); sessionStorage.removeItem(TOKEN_KEY);
+        if (remember && !loadLock()) localStorage.setItem(TOKEN_KEY, tok); else sessionStorage.setItem(TOKEN_KEY, tok);
+      });
+      $('token').value = ''; $('signerr').textContent = '';
+      if (loadLock()) toast('Signed in. Set a new access code under Editor → Access code if you forgot the old one.');
+    } catch (err) { $('signerr').textContent = err.status === 401 ? 'GitHub did not accept this token.' : err.status === 404 ? 'This token cannot see the caelum repository. Give it access to caelum.' : (err.message || 'Could not sign in.'); }
+  };
+  let misses = 0;
+  $('codeform').onsubmit = async e => {
+    e.preventDefault();
+    const code = $('code').value, err = $('codeerr'), b = $('codeform').querySelector('button[type=submit]'), lock = loadLock();
+    if (!code || !lock) return;
+    b.disabled = true; err.textContent = 'Checking the code…';
+    let t;
+    try { t = await openToken(lock, code); }
+    catch (x) {
+      misses++;
+      const wait = misses > 2 ? Math.min(30, 2 ** (misses - 2)) : 0;   // slows down repeated guesses
+      err.textContent = wait ? `Wrong access code. Try again in ${wait} s.` : 'Wrong access code.';
+      setTimeout(() => { b.disabled = false; if (wait) err.textContent = 'Wrong access code.'; }, wait * 1000);
+      $('code').select(); return;
     }
+    misses = 0;
+    try { await enter(t, tok => sessionStorage.setItem(TOKEN_KEY, tok)); $('code').value = ''; err.textContent = ''; }
+    catch (x) { err.textContent = x.status === 401 ? 'The code is right, but the GitHub token behind it has expired. Sign in with a new token, then set the code again.' : x.status === 404 || x.status === 403 ? 'The code is right, but its token can no longer publish to the caelum repository.' : (x.message || 'Could not sign in.'); }
+    b.disabled = false;
   };
   $('offline').onclick = () => start(window.CAELUM_CONTENT, '');
   $('accountbtn').onclick = async () => {
     if (!token) { showGate(); return; }
     if (dirty() && !(await ask('Sign out?', 'Your unpublished changes stay saved in this browser.', 'Sign out', 'Stay'))) return;
-    localStorage.removeItem(TOKEN_KEY); sessionStorage.removeItem(TOKEN_KEY);
-    token = ''; user = ''; paintStatus(); showGate();
+    localStorage.removeItem(TOKEN_KEY); sessionStorage.removeItem(TOKEN_KEY);   // an access code stays set
+    token = ''; user = ''; paintStatus(); if (section === 'access') section = doc.series[0].k; showGate();
   };
   window.addEventListener('beforeunload', e => { if (pending.size) { e.preventDefault(); e.returnValue = ''; } });
 
@@ -509,8 +622,7 @@
       await start(remote.content, remote.sha);
     } catch (e) {
       token = '';
-      showGate();
-      $('signerr').textContent = e.status === 401 ? 'Your saved token has expired. Sign in again.' : 'Could not reach GitHub. Try again, or look around without signing in.';
+      showGate(e.status === 401 ? 'Your saved sign-in has expired. Sign in again.' : 'Could not reach GitHub. Try again, or look around without signing in.');
     }
   })();
 })();

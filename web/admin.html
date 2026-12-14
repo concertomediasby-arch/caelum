@@ -34,16 +34,23 @@
     <img class="em" src="img/emblem.webp" alt="">
     <h1>CAELUM Editor</h1>
     <p>Change series texts, prices, specifications, photos, distributors and contact details, then publish them to the website.</p>
-    <form id="signin">
-      <label for="token">GitHub access token</label>
-      <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" required>
-      <label class="chk"><input type="checkbox" id="remember" checked> Remember on this device</label>
-      <p class="err" id="signerr" role="alert"></p>
+    <form id="codeform" hidden>
+      <label for="code">Access code</label>
+      <input id="code" type="password" autocomplete="current-password" spellcheck="false" required>
+      <p class="err" id="codeerr" role="alert"></p>
       <button class="b solid wide" type="submit">Sign in</button>
     </form>
     <button class="b wide" type="button" id="offline">Look around without signing in</button>
-    <details>
-      <summary>How do I get a token?</summary>
+    <details id="tokenbox">
+      <summary>Sign in with a GitHub token (administrator)</summary>
+      <form id="signin">
+        <label for="token">GitHub access token</label>
+        <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" required>
+        <label class="chk"><input type="checkbox" id="remember" checked> Remember on this device</label>
+        <p class="err" id="signerr" role="alert"></p>
+        <button class="b solid wide" type="submit">Sign in with token</button>
+      </form>
+      <p class="hint">How to get a token:</p>
       <ol>
         <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Settings → Fine-grained tokens → Generate new token</a>, signed in with an account that can write to the <b>caelum</b> repository.</li>
         <li>Name it, for example <i>CAELUM editor</i>, and choose an expiry date.</li>
@@ -51,6 +58,7 @@
         <li>Permissions → Repository permissions → <b>Contents: Read and write</b>.</li>
         <li>Generate the token, copy it and paste it above. It stays in this browser only.</li>
       </ol>
+      <p class="hint">After signing in with a token, set an access code under <b>Editor → Access code</b>. From then on this device signs in with the code alone.</p>
     </details>
   </div>
 </section>
