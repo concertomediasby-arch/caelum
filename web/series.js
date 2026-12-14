@@ -100,6 +100,60 @@ ${groups.map((g, i) => `<div class="sppane" role="tabpanel" id="spp${i}" aria-la
   el.innerHTML = hero + detail + (product && photos.length ? viewer : '');
 
   const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  // Swipe between photos. box: the area that listens; media(): the element that
+  // moves with the drag; go(+1 | -1): show the next or previous one.
+  function swipe(box, media, go) {
+    if (!box) return;
+    let x0 = null, y0 = 0, dx = 0, id = null, moved = false, dragged = false, lock = 0, wheel = 0, wt = 0;
+    const W = () => box.clientWidth || 1;
+    const set = (x, ease) => { const m = media(); if (!m) return; m.style.transition = ease ? 'transform .28s ease, opacity .28s ease' : 'none'; m.style.transform = x ? `translateX(${x}px)` : ''; m.style.opacity = x ? String(Math.max(.35, 1 - Math.abs(x) / W())) : ''; };
+    const slideIn = d => {
+      const m = media(); if (!m || reduce) return;
+      m.animate([{transform: `translateX(${d * 60}px)`, opacity: 0}, {transform: 'none', opacity: 1}], {duration: 320, easing: 'cubic-bezier(.2,.7,.2,1)'});
+    };
+    const step = d => { set(0); go(d); slideIn(d); };
+    box.style.touchAction = 'pan-y pinch-zoom';
+    box.addEventListener('dragstart', e => e.preventDefault());
+    box.addEventListener('pointerdown', e => {
+      if (e.button !== 0 || e.target.closest('button.pdnav, .lbnav, .x')) return;
+      const r = box.getBoundingClientRect();
+      // leave the video's own controls alone, and the screen's left edge to Back
+      if (e.target.tagName === 'VIDEO' && e.clientY > r.bottom - 64) return;
+      if (e.pointerType === 'touch' && e.clientX < 28) return;
+      x0 = e.clientX; y0 = e.clientY; dx = 0; id = e.pointerId; moved = false;
+    });
+    box.addEventListener('pointermove', e => {
+      if (x0 === null || e.pointerId !== id) return;
+      dx = e.clientX - x0;
+      if (!moved) {
+        if (Math.abs(e.clientY - y0) > 12 && Math.abs(e.clientY - y0) > Math.abs(dx)) { x0 = null; return; }
+        if (Math.abs(dx) < 8) return;
+        moved = true; try { box.setPointerCapture(id); } catch (err) {}
+      }
+      set(dx * .9);
+    });
+    const end = e => {
+      if (x0 === null || e.pointerId !== id) return;
+      x0 = null;
+      if (!moved) return;
+      if (Math.abs(dx) > Math.min(90, W() * .18)) step(dx < 0 ? 1 : -1); else set(0, true);
+      moved = false;
+      // a drag is not a click (the photo would open full screen)
+      dragged = true; setTimeout(() => { dragged = false; }, 80);
+    };
+    box.addEventListener('click', ev => { if (dragged) { ev.stopPropagation(); ev.preventDefault(); } }, true);
+    box.addEventListener('pointerup', end);
+    box.addEventListener('pointercancel', e => { if (e.pointerId === id) { x0 = null; set(0, true); } });
+    // two-finger sideways scroll on a trackpad
+    box.addEventListener('wheel', e => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      const now = Date.now(); if (now < lock) return;
+      if (now - wt > 250) wheel = 0; wt = now;
+      wheel += e.deltaX;
+      if (Math.abs(wheel) > 70) { step(wheel > 0 ? 1 : -1); wheel = 0; lock = now + 550; }
+    }, {passive: false});
+  }
   const overlays = {};
   // the specification page and, on top of it, the full-screen photo viewer;
   // overlay 'spec' with no argument is the page, with a number the viewer on that photo
@@ -157,6 +211,7 @@ ${groups.map((g, i) => `<div class="sppane" role="tabpanel" id="spp${i}" aria-la
       lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(cur - 1); if (e.key === 'ArrowRight') go(cur + 1); });
       const one = photos.length < 2;
       $('lbp').hidden = one; $('lbnx').hidden = one;
+      if (!one) swipe(lb.querySelector('figure'), () => lb.querySelector($('lbvid').hidden ? '#lbimg' : '#lbvid'), d => go(cur + d));
     }
   }
 
@@ -190,14 +245,9 @@ ${groups.map((g, i) => `<div class="sppane" role="tabpanel" id="spp${i}" aria-la
     thumbs.addEventListener('click', e => { const b = e.target.closest('button[data-n]'); if (b) showP(+b.dataset.n); });
     stage.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); showP(pc - 1); } if (e.key === 'ArrowRight') { e.preventDefault(); showP(pc + 1); } });
     $('pdopen').addEventListener('click', () => { if (overlays.spec) C.router.open('spec', pc); });
-    // swipe left or right on the photo (not from the screen edge, which means Back)
-    let sx = null, sy = 0;
-    stage.addEventListener('touchstart', e => { const x = e.touches[0].clientX; sx = x < 28 ? null : x; sy = e.touches[0].clientY; }, {passive: true});
-    stage.addEventListener('touchend', e => {
-      if (sx === null) return;
-      const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
-      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) showP(pc + (dx < 0 ? 1 : -1));
-    }, {passive: true});
+    // swipe or drag the photo left and right (finger, mouse, pen, or a sideways
+    // trackpad scroll); the photo follows the drag and slides in from that side
+    swipe(stage, () => stage.querySelector(pvid.hidden ? '#pdimg' : '#pdvid'), d => showP(pc + d));
     showP(0);
   }
 
