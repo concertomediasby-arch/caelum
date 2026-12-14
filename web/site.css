@@ -540,16 +540,14 @@ html.editing .edonly{display:inline-flex!important}
 .abtext p{color:var(--mute);max-width:48ch;margin:0 0 14px}
 .abtext .cta{margin-top:26px}
 .solar{position:relative;width:min(46vw,calc(100svh - 190px),760px);aspect-ratio:1;flex:none}
-.solar .ring{position:absolute;left:50%;top:50%;width:var(--d);height:var(--d);transform:translate(-50%,-50%);border-radius:50%;
-  border:1px solid rgba(211,151,117,.22);box-shadow:inset 0 0 40px rgba(120,160,230,.04)}
-.solar .ring b{position:absolute;inset:-1px;border-radius:50%;animation:orb var(--t) linear var(--o) infinite}
-.solar .ring b::before{content:"";position:absolute;left:50%;top:-2px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#f7c7a2;box-shadow:0 0 8px 2px rgba(247,199,162,.55)}
-@keyframes orb{to{transform:rotate(360deg)}}
-.solar .sun{position:absolute;left:50%;top:50%;height:24%;width:auto;transform:translate(-50%,-50%);
+.solar .orb{position:absolute;left:50%;top:50%;width:var(--d);height:var(--d);animation:orbit var(--t) linear var(--o) infinite;pointer-events:none}
+@keyframes orbit{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes orbitback{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(-360deg)}}
+.solar .sun{position:absolute;left:50%;top:50%;height:20%;width:auto;transform:translate(-50%,-50%);
   filter:drop-shadow(0 0 18px rgba(247,199,162,.35)) drop-shadow(0 0 60px rgba(211,151,117,.22))}
 .solar::before{content:"";position:absolute;left:50%;top:50%;width:30%;height:30%;transform:translate(-50%,-50%);border-radius:50%;
   background:radial-gradient(circle,rgba(247,199,162,.20),rgba(211,151,117,.06) 55%,transparent 72%);pointer-events:none}
-.planet{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:inherit;text-decoration:none;z-index:1}
+.planet{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);animation:orbitback var(--t) linear var(--o) infinite;pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:8px;color:inherit;text-decoration:none;z-index:1}
 .planet .ball{display:block;width:var(--s);height:var(--s);border-radius:50%;transition:transform .5s ease,box-shadow .5s ease}
 .planet .plabel{position:absolute;top:calc(50% + var(--s) / 2 + 8px);display:flex;flex-direction:column;align-items:center;gap:3px;white-space:nowrap;pointer-events:none}
 .planet .plabel img{height:clamp(13px,1.35vw,20px);width:auto;max-width:none;display:block}
@@ -566,10 +564,12 @@ html.editing .edonly{display:inline-flex!important}
 .p-umbra{--s:clamp(28px,3.8vw,56px)}
 .p-umbra .ball{background:radial-gradient(circle at 34% 30%,#2c2a2c,#0b0a0c 55%,#000);box-shadow:0 0 0 1px rgba(211,151,117,.55),0 0 16px 2px rgba(211,151,117,.28),inset 0 0 10px rgba(211,151,117,.12)}
 .planet:hover .ball,.planet:focus-visible .ball{filter:brightness(1.15)}
-@media(prefers-reduced-motion:reduce){.solar .ring b{animation:none}}
+.solar:has(.planet:hover) :is(.orb,.planet),.solar:focus-within :is(.orb,.planet){animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.solar .orb,.solar .planet{animation-play-state:paused}}
+.solarpage{overflow-x:clip}
 @media(max-width:900px){
   .solarpage{padding-top:96px}
   .solarin{grid-template-columns:minmax(0,1fr);min-height:0;gap:36px}
   .abtext{max-width:none}
-  .solar{width:min(100%,560px);margin:0 auto 18px}
+  .solar{width:min(100% - 56px,560px);margin:24px auto 48px}
 }
