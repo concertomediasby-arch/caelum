@@ -19,7 +19,6 @@
         const o = ORBIT[t.k] || {r: 34 + i * 16, a: i * 90, t: 70 + i * 40};
         const st = `--d:${o.r}%;--t:${o.t}s;--o:-${(o.a / 360 * o.t).toFixed(2)}s`;
         return `<div class="orb" style="${st}"><a class="planet p-${t.k}" href="${t.k}.html" aria-label="${t.name}: ${C.esc(t.mean)}">
-      <i class="ball" aria-hidden="true"></i>
       <span class="plabel"><img class="copper" src="img/word-${t.k}.webp" alt=""><small>${C.esc(t.mean)}</small></span></a></div>`;
       }).join('');
       el.innerHTML = `
