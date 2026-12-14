@@ -303,7 +303,7 @@ ${pageHead('Series', `${esc(s.name)} <img class="word" src="img/word-${k}.webp" 
   <div class="img">${vid ? `<video src="${esc(imgUrl(ph.src))}" poster="${esc(imgUrl(ph.poster || ''))}" preload="metadata" muted playsinline controls></video>` : `<img src="${esc(imgUrl(ph.src))}" alt="">`}${i === 0 ? '<span class="tag">First in gallery</span>' : ''}${pending.has('web/' + ph.src) ? '<span class="tag new">New</span>' : ''}</div>
   <div class="body">
     <textarea aria-label="Caption for item ${i + 1}" placeholder="Caption" data-k="caption">${esc(ph.caption)}</textarea>
-    ${vid ? `<p class="vmeta">${IC.video} Video${ph.mb ? ` · ${ph.mb} MB` : ''}</p><p class="hint">Plays in the gallery with its sound, starting from this cover frame.</p>` : `<label><input type="radio" name="hero" data-k="hero"${s.heroPhoto === ph.src ? ' checked' : ''}> Main photo at the top</label>
+    ${vid ? `<p class="vmeta">${IC.video} Video${ph.mb ? ` · ${ph.mb} MB` : ''}</p><p class="hint">Plays in the gallery with its sound. The cover is a bright frame from the video.</p>` : `<label><input type="radio" name="hero" data-k="hero"${s.heroPhoto === ph.src ? ' checked' : ''}> Main photo at the top</label>
     <label><input type="checkbox" data-k="scene"${ph.scene ? ' checked' : ''}> Keep background (car or room photo)</label>`}
     <div class="tools"><span><button class="ib" type="button" data-a="up" aria-label="Move photo ${i + 1} earlier"${i ? '' : ' disabled'}>${IC.left}</button><button class="ib" type="button" data-a="down" aria-label="Move photo ${i + 1} later"${i < s.photos.length - 1 ? '' : ' disabled'}>${IC.right}</button></span><button class="ib danger" type="button" data-a="del" aria-label="Remove item ${i + 1}">${IC.del}</button></div>
   </div>
@@ -353,24 +353,40 @@ ${pageHead('Series', `${esc(s.name)} <img class="word" src="img/word-${k}.webp" 
     if (!blob || blob.type !== 'image/webp') { const png = file.type === 'image/png'; blob = await enc(png ? 'image/png' : 'image/jpeg'); ext = png ? 'png' : 'jpg'; }
     return {blob, w, h, ext};
   };
-  // a video is uploaded as it is; its cover is the frame at one second, as WebP.
-  // A browser that cannot draw the frame cannot play the file either.
+  // a video is uploaded as it is. Its cover (WebP) is the brightest of a few frames
+  // through the video, so a film that opens on black still gets a real picture.
+  // A browser that cannot draw a frame cannot play the file either.
   const prepareVideo = file => new Promise((res, rej) => {
     const url = URL.createObjectURL(file), v = document.createElement('video');
     let done = false;
     const fail = () => { if (done) return; done = true; URL.revokeObjectURL(url); rej(new Error('unplayable')); };
+    const seek = t => new Promise(r => { v.onseeked = () => r(); v.currentTime = t; });
     v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = url;
-    v.onerror = fail; setTimeout(fail, 20000);
-    v.onloadedmetadata = () => { if (!v.videoWidth) return fail(); v.currentTime = Math.min(1, (v.duration || 2) / 3); };
-    v.onseeked = async () => {
-      if (done) return;
-      const k = Math.min(1, MAX_SIDE / Math.max(v.videoWidth, v.videoHeight));
-      const w = Math.round(v.videoWidth * k), h = Math.round(v.videoHeight * k);
-      const cv = document.createElement('canvas'); cv.width = w; cv.height = h; cv.getContext('2d').drawImage(v, 0, 0, w, h);
-      let poster = await new Promise(r => cv.toBlob(r, 'image/webp', 0.82)), pext = 'webp';
-      if (!poster || poster.type !== 'image/webp') { poster = await new Promise(r => cv.toBlob(r, 'image/jpeg', 0.85)); pext = 'jpg'; }
-      done = true;
-      res({url, w: v.videoWidth, h: v.videoHeight, poster, pext, ext: (file.name.match(/\.(mp4|webm|mov)$/i) || ['', file.type === 'video/webm' ? 'webm' : 'mp4'])[1].toLowerCase()});
+    v.onerror = fail; setTimeout(fail, 30000);
+    v.onloadedmetadata = async () => {
+      try {
+        if (!v.videoWidth) return fail();
+        const d = isFinite(v.duration) && v.duration > 0 ? v.duration : 2;
+        const probe = document.createElement('canvas'); probe.width = 48; probe.height = 27;
+        const pg = probe.getContext('2d', {willReadFrequently: true});
+        let best = 0, bestT = Math.min(1, d / 3);
+        for (const f of [0.15, 0.35, 0.5, 0.65, 0.85, 0.97]) {
+          await seek(d * f);
+          pg.drawImage(v, 0, 0, 48, 27);
+          const px = pg.getImageData(0, 0, 48, 27).data; let sum = 0;
+          for (let n = 0; n < px.length; n += 4) sum += px[n] * .2126 + px[n + 1] * .7152 + px[n + 2] * .0722;
+          if (sum > best) { best = sum; bestT = d * f; }
+        }
+        await seek(bestT);
+        const k = Math.min(1, MAX_SIDE / Math.max(v.videoWidth, v.videoHeight));
+        const w = Math.round(v.videoWidth * k), h = Math.round(v.videoHeight * k);
+        const cv = document.createElement('canvas'); cv.width = w; cv.height = h; cv.getContext('2d').drawImage(v, 0, 0, w, h);
+        let poster = await new Promise(r => cv.toBlob(r, 'image/webp', 0.82)), pext = 'webp';
+        if (!poster || poster.type !== 'image/webp') { poster = await new Promise(r => cv.toBlob(r, 'image/jpeg', 0.85)); pext = 'jpg'; }
+        if (done) return;
+        done = true;
+        res({url, w: v.videoWidth, h: v.videoHeight, poster, pext, ext: (file.name.match(/\.(mp4|webm|mov)$/i) || ['', file.type === 'video/webm' ? 'webm' : 'mp4'])[1].toLowerCase()});
+      } catch (e) { fail(); }
     };
   });
   const slug = n => n.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'photo';
