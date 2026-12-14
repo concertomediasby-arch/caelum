@@ -530,3 +530,46 @@ html.editing .edonly{display:inline-flex!important}
 .thumbs button.tv::after{content:"";position:absolute;left:50%;top:50%;width:26px;height:26px;transform:translate(-50%,-50%);border-radius:50%;background:rgba(3,10,28,.75) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7v10l8-5z' fill='%23f7c7a2'/%3E%3C/svg%3E") center/16px no-repeat;box-shadow:0 0 0 1px rgba(247,199,162,.5)}
 .thumbs button.tv img{object-fit:cover}
 .lb video{width:100%;max-height:78vh;border-radius:12px;background:#000}
+
+/* About: one screen, the description beside the series lineup drawn as a
+   small solar system (emblem as the sun, one planet per series) */
+.solarpage{background:var(--stars),radial-gradient(60% 70% at 72% 52%,#0f2a52 0%,#091a38 45%,#040a18 100%);padding:clamp(96px,9vw,120px) max(5vw,16px) clamp(40px,5vw,64px)}
+.solarin{min-height:calc(100svh - clamp(136px,14vw,184px));display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(24px,4vw,72px);max-width:1440px;margin:0 auto}
+.abtext{max-width:560px}
+.abtext h1{font-size:clamp(34px,4.2vw,62px);margin:.25em 0 .45em;line-height:1.08}
+.abtext p{color:var(--mute);max-width:48ch;margin:0 0 14px}
+.abtext .cta{margin-top:26px}
+.solar{position:relative;width:min(46vw,calc(100svh - 190px),760px);aspect-ratio:1;flex:none}
+.solar .ring{position:absolute;left:50%;top:50%;width:var(--d);height:var(--d);transform:translate(-50%,-50%);border-radius:50%;
+  border:1px solid rgba(211,151,117,.22);box-shadow:inset 0 0 40px rgba(120,160,230,.04)}
+.solar .ring b{position:absolute;inset:-1px;border-radius:50%;animation:orb var(--t) linear var(--o) infinite}
+.solar .ring b::before{content:"";position:absolute;left:50%;top:-2px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#f7c7a2;box-shadow:0 0 8px 2px rgba(247,199,162,.55)}
+@keyframes orb{to{transform:rotate(360deg)}}
+.solar .sun{position:absolute;left:50%;top:50%;height:24%;width:auto;transform:translate(-50%,-50%);
+  filter:drop-shadow(0 0 18px rgba(247,199,162,.35)) drop-shadow(0 0 60px rgba(211,151,117,.22))}
+.solar::before{content:"";position:absolute;left:50%;top:50%;width:30%;height:30%;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,rgba(247,199,162,.20),rgba(211,151,117,.06) 55%,transparent 72%);pointer-events:none}
+.planet{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:inherit;text-decoration:none;z-index:1}
+.planet .ball{display:block;width:var(--s);height:var(--s);border-radius:50%;transition:transform .5s ease,box-shadow .5s ease}
+.planet .plabel{position:absolute;top:calc(50% + var(--s) / 2 + 8px);display:flex;flex-direction:column;align-items:center;gap:3px;white-space:nowrap;pointer-events:none}
+.planet .plabel img{height:clamp(13px,1.35vw,20px);width:auto;max-width:none;display:block}
+.planet .plabel small{font-size:clamp(11px,.85vw,13px);color:var(--mute);letter-spacing:.06em}
+.planet:hover .ball,.planet:focus-visible .ball{transform:scale(1.18)}
+.planet:focus-visible{outline:none}
+.planet:focus-visible .ball{outline:2px solid var(--hi);outline-offset:4px}
+.p-astrum{--s:clamp(16px,2.2vw,30px)}
+.p-astrum .ball{background:radial-gradient(circle at 34% 30%,#e3efff,#6fa3e6 30%,#2b66ae 62%,#0d2a55);box-shadow:0 0 18px 3px rgba(111,163,230,.45)}
+.p-aurora{--s:clamp(20px,2.8vw,40px)}
+.p-aurora .ball{background:radial-gradient(circle at 34% 30%,#ffe6cc,#f0b98f 30%,#d29d85 55%,#6a3a3a);box-shadow:0 0 22px 3px rgba(240,185,143,.38)}
+.p-nox{--s:clamp(24px,3.3vw,48px)}
+.p-nox .ball{background:radial-gradient(circle at 34% 30%,#9ab8e6,#3c63a3 32%,#123869 60%,#050f24);box-shadow:inset -8px -6px 14px rgba(0,0,0,.55),0 0 20px 2px rgba(60,99,163,.35)}
+.p-umbra{--s:clamp(28px,3.8vw,56px)}
+.p-umbra .ball{background:radial-gradient(circle at 34% 30%,#2c2a2c,#0b0a0c 55%,#000);box-shadow:0 0 0 1px rgba(211,151,117,.55),0 0 16px 2px rgba(211,151,117,.28),inset 0 0 10px rgba(211,151,117,.12)}
+.planet:hover .ball,.planet:focus-visible .ball{filter:brightness(1.15)}
+@media(prefers-reduced-motion:reduce){.solar .ring b{animation:none}}
+@media(max-width:900px){
+  .solarpage{padding-top:96px}
+  .solarin{grid-template-columns:minmax(0,1fr);min-height:0;gap:36px}
+  .abtext{max-width:none}
+  .solar{width:min(100%,560px);margin:0 auto 18px}
+}

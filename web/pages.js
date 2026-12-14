@@ -5,27 +5,37 @@
   C.views = C.views || {};
 
   // About: what Caelum means, then one screen per series, the sky darkening as you rise
+  // About: one screen. The description on one side, the series lineup on the
+  // other, drawn as a small solar system: the CAELUM emblem is the sun, each
+  // series a planet on its own orbit, Astrum closest, Umbra on the outer edge.
+  const ORBIT = {astrum: {r: 34, a: 250}, aurora: {r: 52, a: 138}, nox: {r: 71, a: 36}, umbra: {r: 90, a: 312}};
   C.views.about = {
     title: 'CAELUM: About',
     render(el) {
+      const planets = T.map((t, i) => {
+        const o = ORBIT[t.k] || {r: 34 + i * 18, a: i * 90};
+        const rad = o.a * Math.PI / 180, x = 50 + o.r / 2 * Math.sin(rad), y = 50 - o.r / 2 * Math.cos(rad);
+        return `<a class="planet p-${t.k}" href="${t.k}.html" style="left:${x.toFixed(2)}%;top:${y.toFixed(2)}%" aria-label="${t.name}: ${C.esc(t.mean)}">
+      <i class="ball" aria-hidden="true"></i>
+      <span class="plabel"><img class="copper" src="img/word-${t.k}.webp" alt=""><small>${C.esc(t.mean)}</small></span></a>`;
+      }).join('');
+      const rings = T.map((t, i) => `<i class="ring" style="--d:${(ORBIT[t.k] || {r: 34 + i * 18}).r}%;--t:${90 + i * 40}s;--o:-${[20, 75, 30, 160][i] || 0}s" aria-hidden="true"><b></b></i>`).join('');
       el.innerHTML = `
-<section class="credits pagetop" id="about">
-  <div class="over">
+<section class="solarpage pagetop" id="about"><div class="solarin">
+  <div class="abtext">
+    <span class="tag">About CAELUM</span>
     <h1>The sky, in four amplifier series</h1>
-    <div>
-      <p>Caelum is Latin for the sky, the heavens: the umbrella over every series, each one a body or phase of the sky. Scroll to rise from the star to the core shadow. The higher the series, the darker the sky.</p>
-      <div class="cta"><a class="btn solid" href="#astrum">Start with Astrum</a><a class="btn" href="distribution.html">Distribution</a>${C.shareBtn('about')}</div>
-    </div>
+    <p>Caelum is Latin for the sky, the heavens: the umbrella over every series, each one a body or phase of the sky.</p>
+    <p>From the star closest to the centre out to the core shadow at the edge: the higher the series, the darker the sky.</p>
+    <div class="cta"><a class="btn solid" href="${T[0].k}.html">Start with ${T[0].name}</a><a class="btn" href="distribution.html">Distribution</a>${C.shareBtn('about')}</div>
   </div>
-</section>
-${T.map((t, i) => {
-  const nx = T[i + 1] ? `<a class="next" href="#${T[i + 1].k}">↓ Up to ${T[i + 1].name}</a>` : '<a class="next" href="distribution.html">↓ Distribution</a>';
-  return `
-<section class="screen s${i + 1}" id="${t.k}"><div class="in">
-  <span class="tag">${C.esc(t.lvl)}</span><a class="wl" href="${t.k}.html"><img class="word copper" src="img/word-${t.k}.webp" alt="${t.name.toUpperCase()}"${i ? ' loading="lazy"' : ''}></a><h2 class="mean">${C.esc(t.mean)}</h2><p class="desc">${C.esc(t.d)}</p><div class="cta center"><a class="btn solid" href="${t.k}.html">Explore ${t.name}</a>${C.shareBtn(t.k)}</div>
-</div>${nx}</section>`;
-}).join('')}`;
-      return {labels: Object.assign({about: 'About'}, Object.fromEntries(T.map(t => [t.k, `${t.name} <small>· ${C.esc(t.mean)}</small>`])))};
+  <div class="solar" role="group" aria-label="The CAELUM series lineup">
+    ${rings}
+    <img class="sun copper" src="img/emblem.webp" alt="CAELUM">
+    ${planets}
+  </div>
+</div></section>`;
+      return {labels: {about: 'About'}};
     }
   };
 
