@@ -665,6 +665,8 @@ ${pageHead('Website', 'Contact', 'Every “Distribution inquiry” and price but
       });
       $('token').value = ''; $('signerr').textContent = '';
       if (loadLock()) toast('Signed in. Set a new access code under Editor → Access code if you forgot the old one.');
+      // no access code on this device yet: go straight to setting one, so the token is needed only once
+      else { go('access'); toast('Signed in. Set an access code now: next time this device needs only the code.'); }
     } catch (err) { $('signerr').textContent = err.status === 401 ? 'GitHub did not accept this token.' : err.status === 404 ? 'This token cannot see the caelum repository. Give it access to caelum.' : (err.message || 'Could not sign in.'); }
   };
   let misses = 0;
