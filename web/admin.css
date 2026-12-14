@@ -116,7 +116,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--cu);width:15px;height:
 .tbl{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--field)}
 .tbl .th,.tbl .rowe{display:grid;align-items:center;gap:0}
 .tbl.spec .th,.tbl.spec .rowe{grid-template-columns:44px minmax(0,.85fr) minmax(0,1.15fr) 104px}
-.tbl.dist .th,.tbl.dist .rowe{grid-template-columns:150px 110px minmax(0,.8fr) minmax(0,1.2fr) 104px}
+.tbl.dist .th,.tbl.dist .rowe{grid-template-columns:140px 104px minmax(0,.8fr) minmax(0,.7fr) minmax(0,1.2fr) 104px}
 .tbl .th{height:36px;background:var(--surf2);color:var(--dim);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--line)}
 .tbl .th span{padding:0 12px}
 .tbl .th span:first-child{text-align:center}
@@ -249,3 +249,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--cu);width:15px;height:
 .eye .slash{display:none}
 .eye[aria-pressed=true]{color:var(--hi)}
 .eye[aria-pressed=true] .slash{display:inline}
+
+/* distributor address: its own full-width line under the row */
+@media(min-width:761px){.tbl.dist .rowe .addr{grid-column:1/-1;grid-row:2;border-left:0!important}.tbl.dist .rowe .tools{grid-row:1;grid-column:-2}}
+@media(max-width:760px){.tbl.dist .rowe .addr{grid-column:1/-1}}

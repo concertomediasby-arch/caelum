@@ -596,3 +596,6 @@ a.mlabel:hover{box-shadow:0 0 0 1px var(--hi),0 10px 30px -12px rgba(0,0,0,.7)}
   .mapclip::-webkit-scrollbar{display:none}
   .worldmap{width:230%;max-width:none}
 }
+.dlist .company .addr{display:block;margin-top:6px;font-size:14px;color:var(--mute);text-decoration:none;line-height:1.45}
+.dlist .company .addr:hover{color:var(--hi);text-decoration:underline}
+.mlabel b small{font-size:.82em;color:var(--mute)}

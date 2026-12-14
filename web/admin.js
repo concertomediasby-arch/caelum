@@ -425,10 +425,11 @@ ${pageHead('Series', `${esc(s.name)} <img class="word" src="img/word-${k}.webp" 
     const p = $('panel');
     p.innerHTML = `
 ${pageHead('Website', 'Distributors', 'Grouped by region on the Distribution page, in this order.', 'distribution.html')}
-<section class="sec"><div class="sh"><h2>Official distributors</h2><p>Country code: two letters (ID, JP, TH, VN, …). Flags are drawn for ${C.flagCodes.join(', ')}; other countries show their code until a flag is added.</p></div>
+<section class="sec"><div class="sh"><h2>Official distributors</h2><p>Country code: two letters (ID, JP, TH, VN, …). Flags are drawn for ${C.flagCodes.join(', ')}; other countries show their code until a flag is added. City is optional: pick one from the list to put the map pin on that city instead of the middle of the country.</p></div>
   <datalist id="regions">${regions.map(r => `<option value="${esc(r)}">`).join('')}</datalist>
   <datalist id="codes">${C.flagCodes.map(c => `<option value="${c}">`).join('')}</datalist>
-  <div class="tbl dist"><div class="th"><span>Region</span><span>Code</span><span>Country</span><span>Company</span><span></span></div><div id="drows"></div></div>
+  <datalist id="cities">${Object.keys((window.CAELUM_MAP || {}).cities || {}).map(c => `<option value="${esc(c)}">`).join('')}</datalist>
+  <div class="tbl dist"><div class="th"><span>Region</span><span>Code</span><span>Country</span><span>City (map pin)</span><span>Company</span><span></span></div><div id="drows"></div></div>
   <button class="b ghost small addrow" type="button" id="adddist">${IC.plus} Add distributor</button>
 </section>`;
     const box = $('drows');
@@ -437,7 +438,9 @@ ${pageHead('Website', 'Distributors', 'Grouped by region on the Distribution pag
   <input type="text" list="regions" aria-label="Region" placeholder="Region" value="${esc(d.region)}" data-k="region">
   <span class="flagbox">${C.flag(d.code)}<input type="text" list="codes" aria-label="Country code" placeholder="ID" maxlength="2" value="${esc(d.code)}" data-k="code"></span>
   <input type="text" aria-label="Country" placeholder="Country" value="${esc(d.country)}" data-k="country">
+  <input type="text" list="cities" aria-label="City for the map pin (optional)" placeholder="Optional" value="${esc(d.city || '')}" data-k="city">
   <input type="text" aria-label="Company" placeholder="Company" value="${esc(d.company)}" data-k="company">
+  <input class="addr" type="text" aria-label="Address (optional)" placeholder="Address (optional): shown under the company, opens in Google Maps" value="${esc(d.address || '')}" data-k="address">
   <span class="tools"><button class="ib" type="button" data-a="up" aria-label="Move up"${i ? '' : ' disabled'}>${IC.up}</button><button class="ib" type="button" data-a="down" aria-label="Move down"${i < list.length - 1 ? '' : ' disabled'}>${IC.down}</button><button class="ib danger" type="button" data-a="del" aria-label="Delete">${IC.del}</button></span>
 </div>`).join('') || '<p class="empty">No distributors yet.</p>';
     };

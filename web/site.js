@@ -70,7 +70,7 @@
     <div class="region">
       <h2>${esc(r)}</h2>
       <ul class="dlist">${C.distributors.filter(d => d.region === r).map(d => `
-        <li id="dl-${esc(d.code)}">${flag(d.code)}<span class="country">${esc(d.country)}</span><span class="company">${esc(d.company)}</span><span class="role">Official distributor</span></li>`).join('')}
+        <li id="dl-${esc(d.code)}">${flag(d.code)}<span class="country">${esc(d.country)}</span><span class="company">${esc(d.company)}${d.address ? `<a class="addr" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(d.company + ', ' + d.address)}" target="_blank" rel="noopener">${esc(d.address)}</a>` : ''}</span><span class="role">Official distributor</span></li>`).join('')}
       </ul>
     </div>`).join('')}
     <div class="join">
@@ -93,7 +93,8 @@
       const M = window.CAELUM_MAP; if (!M || !box.isConnected) return;
       const pct = (x, y) => `left:${(x / M.w * 100).toFixed(2)}%;top:${(y / M.h * 100).toFixed(2)}%`;
       const [fx, fy] = M.factory;
-      const pins = C.distributors.map(d => ({d, p: M.places[String(d.code).toUpperCase()]})).filter(o => o.p);
+      const city = d => d.city && M.cities && Object.entries(M.cities).find(([k]) => k.toLowerCase() === String(d.city).trim().toLowerCase());
+      const pins = C.distributors.map(d => { const c = city(d); return {d, p: c ? c[1] : M.places[String(d.code).toUpperCase()]}; }).filter(o => o.p);
       const arc = ([x, y]) => {
         // a gentle curve from the factory, bowed upward
         const mx = (fx + x) / 2, my = (fy + y) / 2, dx = x - fx, dy = y - fy, len = Math.hypot(dx, dy) || 1;
@@ -109,7 +110,7 @@
   ${pins.map(o => `<g class="mpin" transform="translate(${o.p[0]} ${o.p[1]})"><circle class="pulse" r="4"/><circle class="core" r="3.4"/></g>`).join('')}
 </svg>
 <div class="mlabel fac${fx > M.w * .78 ? ' left' : ''}" style="${pct(fx, fy)}"><b>Made in Incheon, Korea</b><span>${esc(C.contact.company)}</span></div>
-${pins.map(o => `<a class="mlabel${o.p[0] > M.w * .78 ? ' left' : ''}" href="#dl-${esc(o.d.code)}" style="${pct(o.p[0], o.p[1])}">${flag(o.d.code)}<span><b>${esc(o.d.country)}</b><span>${esc(o.d.company)}</span></span></a>`).join('')}`;
+${pins.map(o => `<a class="mlabel${o.p[0] > M.w * .78 ? ' left' : ''}" href="#dl-${esc(o.d.code)}" style="${pct(o.p[0], o.p[1])}">${flag(o.d.code)}<span><b>${esc(o.d.country)}${o.d.city ? ` <small>· ${esc(o.d.city)}</small>` : ''}</b><span>${esc(o.d.company)}</span></span></a>`).join('')}`;
       // on a phone the map is wider than the screen: start with the factory and its partners in view
       const clip = box.parentElement;
       if (clip && clip.scrollWidth > clip.clientWidth) {
