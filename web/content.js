@@ -173,6 +173,20 @@ window.CAELUM_CONTENT = {
           "scene": false,
           "w": 1200,
           "h": 800
+        },
+        {
+          "src": "img/astrum-astrum-caelum-5-mxn6kt06.webp",
+          "caption": "",
+          "scene": false,
+          "w": 1600,
+          "h": 804
+        },
+        {
+          "src": "img/astrum-astrum-caelum-6-mxn6kv2n.webp",
+          "caption": "",
+          "scene": false,
+          "w": 1600,
+          "h": 725
         }
       ]
     },
@@ -243,9 +257,7 @@ window.CAELUM_CONTENT = {
       "region": "Asia",
       "code": "ID",
       "country": "Indonesia",
-      "company": "CV Concerto Audio Indonesia",
-      "city": "Surabaya",
-      "address": "Jl. Sukosemolo No.12, Semolowaru, Kec. Sukolilo, Surabaya, Jawa Timur 60119"
+      "company": "CV Concerto Audio Indonesia"
     }
   ]
 };
