@@ -509,8 +509,6 @@ html:has(.specdlg[open]){overflow:hidden}
 .pdgrid.nophoto{grid-template-columns:minmax(0,760px);justify-content:center}
 
 /* editor mode: only on devices signed in to the editor */
-.edlink{margin-left:8px;color:inherit;opacity:.55;text-decoration:none;border-bottom:1px dotted currentColor}
-.edlink:hover{opacity:1}
 .eddock{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:12px;padding:6px 6px 6px 14px;border-radius:999px;background:rgba(7,11,23,.9);border:1px solid rgba(247,199,162,.35);box-shadow:0 14px 40px rgba(0,0,0,.45);backdrop-filter:blur(10px);font:500 13px/1 Inter,system-ui,sans-serif;color:#e8edf7;white-space:nowrap}
 .eddock .edtag{display:flex;align-items:center;gap:8px;letter-spacing:.04em}
 .eddock .edtag i{width:7px;height:7px;border-radius:50%;background:#f7c7a2;box-shadow:0 0 0 3px rgba(247,199,162,.2)}

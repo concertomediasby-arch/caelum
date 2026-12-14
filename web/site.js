@@ -194,7 +194,7 @@
   <div class="wrap">
     <a class="brand" href="index.html"><img class="em" src="img/emblem.webp" alt="" style="width:22px"><img src="img/wordmark.webp" alt="CAELUM home" style="width:130px"></a>
     <nav>${T.map(t => `<a href="${t.k}.html">${t.name}</a>`).join('')}<a href="about.html">About</a><a href="distribution.html">Distribution</a><a href="contact.html">Contact</a></nav>
-    <span>© 2026 CAELUM by MOTION CO., LTD, Incheon, Korea. Caelum: the sky, the heavens. <a class="edlink" href="admin.html">Editor</a></span>
+    <span>© 2026 CAELUM by MOTION CO., LTD, Incheon, Korea. Caelum: the sky, the heavens.</span>
   </div>
 </footer>`);
       this.editorDock();
