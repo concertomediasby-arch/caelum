@@ -1,5 +1,5 @@
 // Series views (astrum.html, aurora.html, nox.html, umbra.html), registered
-// in C.views for router.js. Needs shared.js and media.js loaded first.
+// in C.views for router.js. Needs content.js, shared.js and site.js loaded first.
 (() => {
   const C = window.CAELUM, T = C.tiers;
   C.views = C.views || {};
@@ -7,43 +7,42 @@
 
 function build(el, k, i, t) {
   const $ = id => el.querySelector('#' + id);
+  const esc = C.esc, rich = C.rich;
 
-  // The story behind each name. Only Astrum has product data so far.
-  const story = {
-    astrum: ['In Latin, <em>astrum</em> means a star: a single point of light in the night sky.',
-      'It is where CAELUM begins. Astrum is the first series, the way into the CAELUM sound: a four-channel amplifier with every connection on one compact front panel.'],
-    aurora: ['<em>Aurora</em> is Latin for dawn: the first light of morning spreading across the sky.',
-      'One step above Astrum, Aurora stands for a wider, warmer light. Where the star is a single point, the dawn fills the whole horizon.'],
-    nox: ['<em>Nox</em> is Latin for night: the deep, quiet sky once the light has gone.',
-      'Nox takes CAELUM into the depths. The sky darkens, and the power grows with it.'],
-    umbra: ['In astronomy, the <em>umbra</em> is the darkest, central part of a shadow. During a solar eclipse it is where the sun is completely hidden.',
-      'Umbra is the top of the CAELUM line: the peak of depth and power, the darkest part of the sky.']
-  }[k];
+  // Everything below comes from content.js (edited in admin.html). A series with
+  // specifications or photos gets the product layout: price, Specification page
+  // and photo gallery. One without either shows "details coming soon".
+  const photos = (t.photos || []).filter(p => p && p.src).map(p => ({src: p.src, c: p.caption || '', scene: !!p.scene}));
+  const spec = (t.spec || []).filter(r => r && (r.label || r.value));
+  const product = spec.length > 0 || photos.length > 0;
+  const heroSrc = t.heroPhoto || (photos[0] && photos[0].src) || '';
+  const heroAlt = ((photos.find(p => p.src === heroSrc) || {}).c) || `CAELUM ${t.name}`;
 
-  const next = T[i + 1], first = i === 0;
-  const heading = `<h1 class="hword"><img class="word copper" src="img/word-${k}.webp" alt="${t.name.toUpperCase()}"></h1>`;
-  const storyP = `<div class="hstory">${story.map(p => `<p>${p}</p>`).join('')}</div>`;
-  const hero = k === 'astrum' ? `
-<section class="screen s${i + 1} shero" id="hero"><div class="in split">
+  const heading = `<h1 class="hword"><img class="word copper" src="img/word-${k}.webp" alt="${esc(t.name.toUpperCase())}"></h1>`;
+  const storyP = `<div class="hstory">${(t.story || []).filter(Boolean).map(p => `<p>${rich(p)}</p>`).join('')}</div>`;
+  const ask = `<a class="btn solid ask" href="${C.ask(t.name)}" target="_blank" rel="noopener">Distribution inquiry</a>`;
+  const price = t.price ? `<a class="btn solid ask price" href="${C.ask(t.name)}" target="_blank" rel="noopener" aria-label="Price ${esc(t.price)}, ask David on WhatsApp">${esc(t.price)}</a>` : ask;
+
+  const hero = product ? `
+<section class="screen s${i + 1} shero" id="hero"><div class="in${heroSrc ? ' split' : ''}">
   <div>${heading}${storyP}
-  <div class="cta"><a class="btn solid ask price" href="${C.ask(t.name)}" target="_blank" rel="noopener" aria-label="Price ${t.price}, ask David on WhatsApp">${t.price}</a><button class="btn" type="button" id="specbtn" aria-haspopup="dialog">Specification</button>${C.shareBtn(k)}</div></div>
-  <div class="ph"><img src="img/astrum-side-left.webp" alt="CAELUM Astrum seen from above at an angle: dark green lid with the gold CAELUM badge, front panel at the right end"></div>
+  <div class="cta${heroSrc ? '' : ' center'}">${price}<button class="btn" type="button" id="specbtn" aria-haspopup="dialog">Specification</button>${C.shareBtn(k)}</div></div>
+  ${heroSrc ? `<div class="ph"><img src="${esc(heroSrc)}" alt="${esc(heroAlt)}"></div>` : ''}
 </div></section>` : `
 <section class="screen s${i + 1} shero" id="hero"><div class="in">
   ${heading}${storyP}
-  <div class="cta center"><a class="btn solid ask" href="${C.ask(t.name)}" target="_blank" rel="noopener">Distribution inquiry</a>${C.shareBtn(k)}</div>
+  <div class="cta center">${ask}${C.shareBtn(k)}</div>
 </div><a class="next" href="#detail">↓ Details</a></section>`;
 
-
-  // Astrum's gallery and specifications live in a full-screen page that only opens
-  // from the Specification button; it is a history step, so Back and Close shut it
-  const detail = k === 'astrum' ? `
-<dialog class="specdlg" id="specdlg" aria-label="${t.name} specifications">
+  // The gallery and specifications live in a full-screen page that only opens from
+  // the Specification button; it is a history step, so Back and Close shut it
+  const detail = product ? `
+<dialog class="specdlg" id="specdlg" aria-label="${esc(t.name)} specifications">
 <button class="btn x" id="specx" type="button">Close</button>
 <section class="detail pd" id="detail">
-  <div class="wrap pdgrid">
-    <div class="pdgal">
-      <div class="pdstage" id="pdstage" tabindex="0" aria-roledescription="carousel" aria-label="${t.name} photos">
+  <div class="wrap pdgrid${photos.length ? '' : ' nophoto'}">
+    ${photos.length ? `<div class="pdgal">
+      <div class="pdstage" id="pdstage" tabindex="0" aria-roledescription="carousel" aria-label="${esc(t.name)} photos">
         <button class="pdimg" type="button" id="pdopen" aria-label="Open the photo full screen"><img id="pdimg" alt=""></button>
         <button class="pdnav prev" type="button" id="pdp" aria-label="Previous photo">‹</button>
         <button class="pdnav nextp" type="button" id="pdn" aria-label="Next photo">›</button>
@@ -51,15 +50,16 @@ function build(el, k, i, t) {
       </div>
       <p class="pdcap" id="pdcap"></p>
       <div class="thumbs" id="thumbs"></div>
-    </div>
+    </div>` : ''}
     <aside class="pdinfo">
-      <span class="eyebrow">CAELUM · Class AB power amplifier</span>
-      <h2>${t.name}</h2>${C.shareBtn('astrum-spec', 'icon')}
-      <p class="pdsub">4-channel amplifier · Series ${t.n} of ${T.length}</p>
+      <span class="eyebrow">CAELUM${t.kind ? ' · ' + esc(t.kind) : ''}</span>
+      <h2>${esc(t.name)}</h2>${C.shareBtn(k + '-spec', 'icon')}
+      <p class="pdsub">${t.subtitle ? esc(t.subtitle) + ' · ' : ''}Series ${t.n} of ${T.length}</p>
       <div class="sphead"><span>Specifications</span><span class="badge">✓ Official CAELUM data</span></div>
-      <table id="specs" class="spt"><tbody id="spec"></tbody></table>
-      <p class="note" id="note"></p>
-      <p class="maker"><span aria-hidden="true">✓</span> Official CAELUM product · made by ${C.contact.company}, Korea</p>
+      ${spec.length ? `<table id="specs" class="spt"><tbody>${spec.map(r => `<tr><th scope="row">${esc(r.label)}</th><td>${esc(r.value)}</td></tr>`).join('')}</tbody></table>`
+        : `<p class="note" id="specs">Specifications for ${esc(t.name)} will be published soon.</p>`}
+      ${t.specNote ? `<p class="note">${esc(t.specNote)}</p>` : ''}
+      <p class="maker"><span aria-hidden="true">✓</span> Official CAELUM product · made by ${esc(C.contact.company)}, Korea</p>
     </aside>
   </div>
 </section>
@@ -67,9 +67,9 @@ function build(el, k, i, t) {
 <section class="detail soon" id="detail">
   <div class="wrap dgrid">
     <div>
-      <h2>${t.name} details are coming soon</h2>
-      <p>Photos, specifications and pricing for ${t.name} have not been published yet. Distributors can ask David for early details.</p>
-      <a class="btn solid ask" href="${C.ask(t.name)}" target="_blank" rel="noopener">Distribution inquiry</a>
+      <h2>${esc(t.name)} details are coming soon</h2>
+      <p>Photos, specifications and pricing for ${esc(t.name)} have not been published yet. Distributors can ask David for early details.</p>
+      ${ask}
     </div>
     <div>
       <table><tbody>${['Channels', 'Power output', 'Minimum impedance', 'Signal input', 'Dimensions', 'Finish'].map(r => `<tr><th scope="row">${r}</th><td>To be announced</td></tr>`).join('')}</tbody></table>
@@ -77,78 +77,18 @@ function build(el, k, i, t) {
   </div>
 </section>`;
 
-  // Film and photos, from media.js (written by tools/add_media.py).
-  const M = (window.CAELUM_MEDIA || {})[k] || {films: [], photos: []};
-  const films = M.films || [], photos = M.photos || [];
-  const esc = x => String(x || '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
-  const mins = s => s ? `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}` : '';
-  const filmHtml = films.length ? `
-    <div class="film" id="sfilm">
-      <video id="sfv" src="${films[0].src}" poster="${films[0].poster}" preload="none" playsinline></video>
-      <button class="play" id="sfplay" type="button"><span aria-hidden="true"></span>Play the ${t.name} film</button>
-    </div>
-    <p class="fcap" id="sfcap">${esc(films[0].c)}</p>
-    ${films.length > 1 ? `<ul class="reel" id="reel">${films.map((f, n) => `<li><button type="button" data-n="${n}"${n ? '' : ' aria-current="true"'}><img src="${f.poster}" alt="" loading="lazy"><span>${esc(f.c) || `Film ${n + 1}`}<small>${mins(f.s)}</small></span></button></li>`).join('')}</ul>` : ''}` : `
-    <div class="film empty s${i + 1}">
-      <div><img class="copper" src="img/word-${k}.webp" alt=""><p>The ${t.name} film is in production.</p></div>
-    </div>`;
-  const photoHtml = photos.length ? `
-    <div class="strip" id="strip" tabindex="0" aria-label="${t.name} photos">${photos.map((p, n) => `<figure class="${p.scene ? 'scene' : ''}"><button type="button" data-n="${n}" aria-label="Open photo ${n + 1} of ${photos.length}"><img src="${p.src}" alt="${esc(p.c) || `${t.name} photo ${n + 1}`}" loading="lazy"></button>${p.c ? `<figcaption>${esc(p.c)}</figcaption>` : ''}</figure>`).join('')}</div>` : `
-    <div class="strip">${[1, 2, 3].map(() => `<figure class="empty"><div><img src="img/emblem.webp" alt=""><span>Photo coming soon</span></div></figure>`).join('')}</div>`;
-  const media = `
-<section class="media" id="media"><div class="wrap">
-  <span class="tag">Film and photos</span>
-  <h2>${t.name} on film</h2>
-  ${filmHtml}
-  <div class="gal">
-    <h3>${t.name} from every side${photos.length ? ` <small>${photos.length} photo${photos.length > 1 ? 's' : ''}</small>` : ''}</h3>
-    ${photos.length > 1 ? `<div class="ctrl"><button class="btn" id="prev" type="button" aria-label="Previous photo">‹</button><button class="btn" id="next" type="button" aria-label="Next photo">›</button></div>` : ''}
-  </div>
-  ${photoHtml}
-</div></section>`;
   const viewer = `
-<dialog class="lb" id="lb" aria-label="${t.name} photo viewer">
+<dialog class="lb" id="lb" aria-label="${esc(t.name)} photo viewer">
   <button class="btn x" id="lbx" type="button">Close</button>
   <figure><img id="lbimg" alt=""><figcaption><span id="lbcap"></span><small id="lbn"></small></figcaption></figure>
   <button class="btn lbnav prev" id="lbp" type="button" aria-label="Previous photo">‹</button><button class="btn lbnav nextp" id="lbnx" type="button" aria-label="Next photo">›</button>
 </dialog>`;
 
-  const line = `
-<section class="line" id="line"><div class="wrap">
-  <span class="tag">The CAELUM line</span>
-  <h2>From the star to the core shadow</h2>
-  <ol class="ladder">${T.map((s, j) => `<li><a class="${s.k === k ? 'here' : ''}" href="${s.k}.html"${s.k === k ? ' aria-current="page"' : ''} style="--sky:var(--sky${j + 1})">
-    <span class="lvl">Series ${s.n}${s.k === k ? ' · You are here' : ''}</span><img class="copper" src="img/word-${s.k}.webp" alt="${s.name.toUpperCase()}"><small>${s.mean}</small></a></li>`).join('')}</ol>
-  ${next ? `<a class="btn" href="${next.k}.html">Up to ${next.name} →</a>` : `<a class="btn" href="${T[0].k}.html">Back to ${T[0].name}, the first series</a>`}
-</div></section>`;
-
-  // the film/photo section and the series ladder are no longer shown
-  el.innerHTML = hero + detail + (photos.length ? viewer : '');
-
-  if (k === 'astrum') {
-    $('spec').innerHTML = C.spec.map(r => `<tr><th scope="row">${r[0]}</th><td>${r[1]}</td></tr>`).join('');
-    $('note').textContent = C.specNote;
-  }
+  el.innerHTML = hero + detail + (product && photos.length ? viewer : '');
 
   const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const overlays = {};
-  // film: poster with a play button; plays with sound and native controls
-  const fv = $('sfv');
-  if (fv) {
-    const box = $('sfilm'), play = $('sfplay');
-    play.addEventListener('click', () => { box.classList.add('on'); fv.controls = true; fv.play(); });
-    const reel = $('reel');
-    if (reel) reel.addEventListener('click', e => {
-      const b = e.target.closest('button'); if (!b) return;
-      const f = films[+b.dataset.n];
-      fv.pause(); fv.src = f.src; fv.poster = f.poster;
-      $('sfcap').textContent = f.c || '';
-      reel.querySelectorAll('button').forEach(x => x.toggleAttribute('aria-current', x === b));
-      box.classList.add('on'); fv.controls = true; fv.play();
-      box.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'center'});
-    });
-  }
-  // the specification page (Astrum) and, on top of it, the full-screen photo viewer;
+  // the specification page and, on top of it, the full-screen photo viewer;
   // overlay 'spec' with no argument is the page, with a number the viewer on that photo
   const sd = $('specdlg'), lb = $('lb');
   if (sd) {
@@ -172,7 +112,7 @@ function build(el, k, i, t) {
       close(refocus) { viewer(null); if (sd.open) sd.close(); if (refocus) $('specbtn').focus({preventScroll: true}); }
     };
     $('specbtn').addEventListener('click', () => C.router.open('spec'));
-    // a shared link to astrum.html#specs opens the specification page straight away
+    // a shared link to <series>.html#specs opens the specification page straight away
     if (location.hash === '#specs') setTimeout(() => C.router.open('spec'), 0);
     $('specx').addEventListener('click', () => C.router.close());
     sd.addEventListener('cancel', e => { e.preventDefault(); C.router.close(); });
@@ -189,7 +129,7 @@ function build(el, k, i, t) {
     }
   }
 
-  // product gallery (Astrum): one large photo, arrows, a counter and thumbnails;
+  // product gallery: one large photo, arrows, a counter and thumbnails;
   // the large photo opens the full-screen viewer
   const stage = $('pdstage');
   if (stage && photos.length) {
@@ -228,10 +168,9 @@ function build(el, k, i, t) {
   return {
     labels: {
       hero: `${t.name} <small>· ${t.mean}</small>`,
-      detail: k === 'astrum' ? 'Up close' : 'Details'
+      detail: product ? 'Up close' : 'Details'
     },
-    overlays,
-    hide() { const v = $('sfv'); if (v) v.pause(); }
+    overlays
   };
 }
 })();

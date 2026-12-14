@@ -504,3 +504,4 @@ html:has(.specdlg[open]){overflow:hidden}
 .shcopy{display:flex;gap:8px;margin-top:16px}
 .shcopy input{flex:1;min-width:0;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#050b1c;color:var(--mute);font:400 14px Jost,sans-serif}
 .shcopy .btn{min-height:44px;padding:0 16px;white-space:nowrap}
+.pdgrid.nophoto{grid-template-columns:minmax(0,760px);justify-content:center}

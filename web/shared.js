@@ -1,36 +1,29 @@
-// Shared data and the layout picker for every CAELUM layout preview page.
-window.CAELUM = {
-  tiers: [
-    {k: 'astrum', n: 1, name: 'Astrum', price: '$1300 USD', mean: 'Star', lvl: 'Series 1, the starting point', d: 'The first series: a point of light, the start of the journey. A four-channel Class AB amplifier: 100 W × 4 at 4 Ω.'},
-    {k: 'aurora', n: 2, name: 'Aurora', mean: 'Dawn, morning light', lvl: 'Series 2', d: 'One step up: a wider, warmer light.'},
-    {k: 'nox', n: 3, name: 'Nox', mean: 'Night', lvl: 'Series 3', d: 'Into the depths: darker, greater power.'},
-    {k: 'umbra', n: 4, name: 'Umbra', mean: 'The core shadow', lvl: 'Series 4, the flagship', d: 'The deepest part of a shadow, like the darkest shadow of an eclipse. The highest series: the peak of depth and power.'}
-  ],
-  figs: [['100 W', '× 4 channels at 4 Ω'], ['140 W', '× 4 channels at 2 Ω'], ['280 W', '× 2 channels, 4 Ω bridged'], ['>90 dB', 'signal-to-noise ratio']],
-  spec: [
-    ['Series', 'Astrum, series 1 of 4'],
-    ['Type', '4-channel Class AB amplifier'],
-    ['Output power, 4 Ω', '100 W × 4 channels'],
-    ['Output power, 2 Ω', '140 W × 4 channels'],
-    ['Output power, 4 Ω bridged', '280 W × 2 channels'],
-    ['THD (A-weighted)', '0.03%'],
-    ['S/N ratio', '> 90 dB'],
-    ['Gain', '0.25 V to 7 V'],
-    ['Signal input', '4 × gold-plated RCA'],
-    ['Gain control', '2 × LEVEL (MIN to MAX): CH1/CH2 and CH3/CH4'],
-    ['Speaker output', '2 screw terminal blocks, (+) and (−) for each channel'],
-    ['Power terminal', 'On the side of the unit'],
-    ['Finish', 'Dark green top, black body, gold-colored badge and screws'],
-    ['Mounting', 'Slotted bracket feet at all four corners']
-  ],
-  specNote: 'Electrical figures from the CAELUM specification sheet; connections and finish described from the unit. Dimensions and weight to be added.',
-  shots: [
-    {f: 'front', c: 'Front panel: every connection on one side.'},
-    {f: 'angle', c: 'Three-quarter front view: gold-plated RCA sockets and terminals.'},
-    {f: 'top', c: 'Top view: dark green lid with the CAELUM badge.'},
-    {f: 'side-left', c: 'Angled top view, front panel at the right end.'},
-    {f: 'side-right', c: 'Power terminal side, with mounting brackets at both ends.'}
-  ],
+// Shared data for every CAELUM page, read from content.js (window.CAELUM_CONTENT),
+// plus helpers the old layout preview pages still use and their layout picker.
+//
+// Preview: the editor (admin.html) opens pages with ?preview, and they then show
+// the editor's unpublished draft (kept in this browser's localStorage) instead.
+(() => {
+  try {
+    if (/[?&]preview\b/.test(location.search)) {
+      const d = localStorage.getItem('caelum-preview');
+      if (d) { window.CAELUM_CONTENT = JSON.parse(d); window.CAELUM_PREVIEW = true; }
+    }
+  } catch (e) {}
+})();
+
+window.CAELUM = (() => {
+  const K = window.CAELUM_CONTENT || {series: [], contact: {}, distributors: []};
+  const tiers = K.series.map((s, i) => Object.assign({}, s, {n: i + 1}));
+  const a = tiers[0] || {spec: []};
+  return {
+    content: K,
+    tiers,
+    // older names, kept for the layout preview pages
+    spec: (a.spec || []).map(r => [r.label, r.value]),
+    specNote: a.specNote || '',
+    figs: [['100 W', '× 4 channels at 4 Ω'], ['140 W', '× 4 channels at 2 Ω'], ['280 W', '× 2 channels, 4 Ω bridged'], ['>90 dB', 'signal-to-noise ratio']],
+    shots: (a.photos || []).map(p => ({f: (p.src.match(/astrum-([\w-]+)\.webp$/) || [])[1] || '', c: p.caption})).filter(x => x.f),
   // Wire a contact form whose fields carry the ids <prefix>-nama and <prefix>-seri.
   form(formId, okId, prefix) {
     const form = document.getElementById(formId), ok = document.getElementById(okId);
@@ -53,7 +46,16 @@ window.CAELUM = {
     if (!matchMedia('(prefers-reduced-motion:reduce)').matches) v.play().catch(() => {});
     sync();
   }
-};
+  };
+})();
+
+// Preview banner, so a draft is never mistaken for the live site
+if (window.CAELUM_PREVIEW) document.addEventListener('DOMContentLoaded', () => {
+  const b = document.createElement('div');
+  b.textContent = 'Preview of unpublished changes';
+  b.style.cssText = 'position:fixed;z-index:60;left:50%;bottom:14px;transform:translateX(-50%);padding:8px 16px;border-radius:999px;background:#f7c7a2;color:#2a160b;font:500 14px Jost,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.4);pointer-events:none';
+  document.body.appendChild(b);
+});
 
 // Layout picker: a small floating button bottom-left that links the layout pages.
 (() => {

@@ -22,10 +22,10 @@ ${T.map((t, i) => {
   const nx = T[i + 1] ? `<a class="next" href="#${T[i + 1].k}">↓ Up to ${T[i + 1].name}</a>` : '<a class="next" href="distribution.html">↓ Distribution</a>';
   return `
 <section class="screen s${i + 1}" id="${t.k}"><div class="in">
-  <span class="tag">${t.lvl}</span><a class="wl" href="${t.k}.html"><img class="word copper" src="img/word-${t.k}.webp" alt="${t.name.toUpperCase()}"${i ? ' loading="lazy"' : ''}></a><h2 class="mean">${t.mean}</h2><p class="desc">${t.d}</p><div class="cta center"><a class="btn solid" href="${t.k}.html">Explore ${t.name}</a>${C.shareBtn(t.k)}</div>
+  <span class="tag">${C.esc(t.lvl)}</span><a class="wl" href="${t.k}.html"><img class="word copper" src="img/word-${t.k}.webp" alt="${t.name.toUpperCase()}"${i ? ' loading="lazy"' : ''}></a><h2 class="mean">${C.esc(t.mean)}</h2><p class="desc">${C.esc(t.d)}</p><div class="cta center"><a class="btn solid" href="${t.k}.html">Explore ${t.name}</a>${C.shareBtn(t.k)}</div>
 </div>${nx}</section>`;
 }).join('')}`;
-      return {labels: Object.assign({about: 'About'}, Object.fromEntries(T.map(t => [t.k, `${t.name} <small>· ${t.mean}</small>`])))};
+      return {labels: Object.assign({about: 'About'}, Object.fromEntries(T.map(t => [t.k, `${t.name} <small>· ${C.esc(t.mean)}</small>`])))};
     }
   };
 

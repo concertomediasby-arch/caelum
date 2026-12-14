@@ -14,12 +14,16 @@
   C.ask = series => C.contact.waLink + '?text=' + encodeURIComponent(
     `Hello David, I am interested in distributing CAELUM${series ? ' ' + series : ''} in my country.`);
 
-  // Contact details from the brand's factory, MOTION CO., LTD.
+  // Text from the editor is plain text: escape it, and turn *word* into the copper
+  // highlight used in the series stories.
+  C.esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+  C.rich = v => C.esc(v).replace(/\*([^*]+)\*/g, '<em>$1</em>');
+
+  // Contact details from the brand's factory, MOTION CO., LTD (content.js)
+  const K = C.content.contact || {};
   C.contact = {
-    person: 'David J. Baek', wa: '+82 10-2369-1511', waLink: 'https://wa.me/821023691511',
-    em: 'bjhpolo@naver.com',
-    company: 'MOTION CO., LTD',
-    addr: 'B-1002, Guwol-Dong 1550-2, Namdong-Gu, Incheon City, 21582, Korea'
+    person: K.person || '', wa: K.whatsapp || '', waLink: 'https://wa.me/' + String(K.whatsapp || '').replace(/\D/g, ''),
+    em: K.email || '', company: K.company || '', addr: K.address || ''
   };
 
   // Sharing. Every page or block worth passing on gets a Share button. Links always
@@ -28,18 +32,18 @@
   C.shares = {
     about: {title: 'CAELUM: the sky, in four amplifier series', text: 'CAELUM amplifiers: Astrum, Aurora, Nox and Umbra. The higher the series, the darker the sky.', path: 'about.html'},
     distribution: {title: 'Official CAELUM distributors', text: 'Official CAELUM distributors, country by country.', path: 'distribution.html'},
-    contact: {title: 'Contact CAELUM', text: `Contact CAELUM: ${C.contact.person}, ${C.contact.company}, Korea.`, path: 'contact.html'},
-    'astrum-spec': {title: 'CAELUM Astrum specifications', text: 'CAELUM Astrum: 4-channel Class AB amplifier, 100 W × 4 at 4 Ω, 140 W × 4 at 2 Ω, 280 W × 2 bridged.', path: 'astrum.html#specs'}
+    contact: {title: 'Contact CAELUM', text: `Contact CAELUM: ${C.contact.person}, ${C.contact.company}, Korea.`, path: 'contact.html'}
   };
-  T.forEach(t => { C.shares[t.k] = {title: `CAELUM ${t.name}: ${t.mean}`, text: t.d, path: `${t.k}.html`}; });
+  T.forEach(t => {
+    C.shares[t.k] = {title: `CAELUM ${t.name}: ${t.mean}`, text: t.d, path: `${t.k}.html`};
+    C.shares[t.k + '-spec'] = {title: `CAELUM ${t.name} specifications`, text: t.d, path: `${t.k}.html#specs`};
+  });
   const SHARE_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg>';
   C.shareBtn = (key, cls = '') => `<button class="btn share ${cls}" type="button" data-share="${key}" aria-label="Share: ${C.shares[key].title.replace(/"/g, '&quot;')}">${SHARE_ICON}<span>Share</span></button>`;
 
   // Section builders used by the About, Distribution and Contact pages (pages.js)
-  // Official distributors, grouped by region. Add a row here for each new partner.
-  C.distributors = [
-    {region: 'Asia', code: 'ID', country: 'Indonesia', company: 'CV Concerto Audio Indonesia'}
-  ];
+  // Official distributors, grouped by region (content.js, edited in admin.html)
+  C.distributors = C.content.distributors || [];
   // Flags drawn as small SVGs (flag emoji do not show on Windows), 3:2, keyed
   // by ISO country code. A country without one here shows its code instead.
   const FLAGS = {
@@ -48,7 +52,8 @@
     TH: '<rect width="30" height="20" fill="#a51931"/><rect y="3.33" width="30" height="13.34" fill="#f4f5f8"/><rect y="6.67" width="30" height="6.66" fill="#2d2a4a"/>',
     VN: '<rect width="30" height="20" fill="#da251d"/><path d="M15 4l1.76 5.42h5.7l-4.61 3.35 1.76 5.42L15 14.84l-4.61 3.35 1.76-5.42-4.61-3.35h5.7z" fill="#ff0"/>'
   };
-  const flag = code => FLAGS[code]
+  C.flagCodes = Object.keys(FLAGS);
+  const flag = C.flag = code => FLAGS[code]
     ? `<svg class="flag" viewBox="0 0 30 20" role="img" aria-hidden="true">${FLAGS[code]}</svg>`
     : `<span class="flag code" aria-hidden="true">${code || ''}</span>`;
   C.distHTML = () => {
@@ -177,11 +182,11 @@
     <p class="cur off" id="cur" aria-live="polite"></p>
     <button class="menu" type="button" id="menubtn" aria-controls="overlay" aria-expanded="false"><i></i><span>Menu</span></button>
   </div>
-  <div class="sermenu" id="sermenu" hidden>${T.map(t => `<a href="${t.k}.html" data-v="${t.k}"><img class="copper" src="img/word-${t.k}.webp" alt="${t.name.toUpperCase()}"><small>${t.mean}</small></a>`).join('')}</div>
+  <div class="sermenu" id="sermenu" hidden>${T.map(t => `<a href="${t.k}.html" data-v="${t.k}"><img class="copper" src="img/word-${t.k}.webp" alt="${t.name.toUpperCase()}"><small>${C.esc(t.mean)}</small></a>`).join('')}</div>
 </header>
 <div class="overlay" id="overlay" hidden role="dialog" aria-modal="true" aria-label="Menu">
   <div class="top">${brand()}<button class="menu x" type="button" id="closemenu">Close <span aria-hidden="true">✕</span></button></div>
-  <ol id="olist">${T.map(t => `<li><a href="${t.k}.html" data-v="${t.k}"><b>${t.n}</b><span>${t.name}</span><small>${t.mean}</small></a></li>`).join('')}</ol>
+  <ol id="olist">${T.map(t => `<li><a href="${t.k}.html" data-v="${t.k}"><b>${t.n}</b><span>${t.name}</span><small>${C.esc(t.mean)}</small></a></li>`).join('')}</ol>
   <div class="foot"><a class="btn" href="about.html">About</a><a class="btn" href="distribution.html">Distribution</a><a class="btn solid" href="contact.html">Contact</a></div>
 </div>`);
       app.insertAdjacentHTML('afterend', `
