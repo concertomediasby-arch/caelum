@@ -56,7 +56,7 @@ function build(el, k, i, t) {
     <aside class="pdinfo">
       <span class="eyebrow">CAELUM${t.kind ? ' · ' + esc(t.kind) : ''}</span>
       <h2>${esc(t.name)}</h2>${C.shareBtn(k + '-spec', 'icon')}<a class="btn edonly" href="admin.html#${k}/spec">Edit specifications</a>
-      <p class="pdsub">${t.subtitle ? esc(t.subtitle) + ' · ' : ''}Series ${t.n} of ${T.length}</p>
+      ${t.subtitle ? `<p class="pdsub">${esc(t.subtitle)}</p>` : ''}
       <div class="sphead"><span>Specifications</span><span class="badge">✓ Official CAELUM data</span></div>
       ${spec.length ? `<table id="specs" class="spt"><tbody>${spec.map(r => r.value ? `<tr><th scope="row">${esc(r.label)}</th><td>${esc(r.value)}</td></tr>` : `<tr class="grp"><th colspan="2" scope="rowgroup">${esc(r.label)}</th></tr>`).join('')}</tbody></table>`
         : `<p class="note" id="specs">Specifications for ${esc(t.name)} will be published soon.</p>`}
