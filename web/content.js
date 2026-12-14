@@ -16,7 +16,7 @@ window.CAELUM_CONTENT = {
       "price": "$1300 USD",
       "kind": "Class AB power amplifier",
       "subtitle": "4-channel amplifier",
-      "heroPhoto": "img/astrum-side-left.webp",
+      "heroPhoto": "img/astrum-astrum-caelum-4-mxmz6ewf.webp",
       "spec": [
         {
           "label": "Power",
@@ -138,39 +138,32 @@ window.CAELUM_CONTENT = {
       "specNote": "Figures from the CAELUM Astrum feature list; power ratings at 14.4 V. Signal input, gain control, finish and mounting described from the unit.",
       "photos": [
         {
-          "src": "img/astrum-front.webp",
-          "caption": "Front panel: every connection on one side.",
+          "src": "img/astrum-astrum-caelum-4-mxmz6ewf.webp",
+          "caption": "",
           "scene": false,
-          "w": 834,
-          "h": 380
+          "w": 1600,
+          "h": 746
         },
         {
-          "src": "img/astrum-angle.webp",
-          "caption": "Three-quarter front view: gold-plated RCA sockets and terminals.",
+          "src": "img/astrum-astrum-caelum-3-mxmz6gjr.webp",
+          "caption": "",
           "scene": false,
-          "w": 809,
-          "h": 460
+          "w": 1553,
+          "h": 1034
         },
         {
-          "src": "img/astrum-top.webp",
-          "caption": "Top view: dark green lid with the CAELUM badge.",
+          "src": "img/astrum-astrum-caelum-2-mxmz6ig5.webp",
+          "caption": "",
           "scene": false,
-          "w": 829,
-          "h": 361
+          "w": 1384,
+          "h": 922
         },
         {
-          "src": "img/astrum-side-left.webp",
-          "caption": "Angled top view, front panel at the right end.",
+          "src": "img/astrum-astrum-caelum-1-mxmz6kbu.webp",
+          "caption": "",
           "scene": false,
-          "w": 708,
-          "h": 493
-        },
-        {
-          "src": "img/astrum-side-right.webp",
-          "caption": "Power terminal side, with mounting brackets at both ends.",
-          "scene": false,
-          "w": 679,
-          "h": 494
+          "w": 1200,
+          "h": 800
         }
       ]
     },
