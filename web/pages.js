@@ -68,7 +68,7 @@
 
   C.views.distribution = {
     title: 'CAELUM: Distribution',
-    render(el) { el.innerHTML = C.distHTML(); return {labels: {distribution: 'Distribution'}}; }
+    render(el) { el.innerHTML = C.distHTML(); C.drawMap(el.querySelector('.worldmap')); return {labels: {distribution: 'Distribution'}}; }
   };
 
   C.views.contact = {

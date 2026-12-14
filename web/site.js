@@ -65,11 +65,12 @@
     <h1 class="dtitle">Distributors</h1>
     <p class="lead2">Official CAELUM distributors, country by country.</p>
     <div class="shrow">${C.shareBtn('distribution')}</div>
+    <div class="mapclip"><div class="worldmap"></div></div>
     ${regions.map(r => `
     <div class="region">
       <h2>${esc(r)}</h2>
       <ul class="dlist">${C.distributors.filter(d => d.region === r).map(d => `
-        <li>${flag(d.code)}<span class="country">${esc(d.country)}</span><span class="company">${esc(d.company)}</span><span class="role">Official distributor</span></li>`).join('')}
+        <li id="dl-${esc(d.code)}">${flag(d.code)}<span class="country">${esc(d.country)}</span><span class="company">${esc(d.company)}</span><span class="role">Official distributor</span></li>`).join('')}
       </ul>
     </div>`).join('')}
     <div class="join">
@@ -83,6 +84,43 @@
   <div class="wrap line4" aria-hidden="true">${C.tiers.map(t => `<img class="copper" src="img/word-${t.k}.webp" alt="">`).join('')}</div>
 </section>`;
   };
+  // World map with a pin for every distributor country and a line from the
+  // factory in Incheon to each. The map data (worldmap.js) loads on first use.
+  C.drawMap = box => {
+    if (!box) return;
+    const esc = v => String(v).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+    const draw = () => {
+      const M = window.CAELUM_MAP; if (!M || !box.isConnected) return;
+      const pct = (x, y) => `left:${(x / M.w * 100).toFixed(2)}%;top:${(y / M.h * 100).toFixed(2)}%`;
+      const [fx, fy] = M.factory;
+      const pins = C.distributors.map(d => ({d, p: M.places[String(d.code).toUpperCase()]})).filter(o => o.p);
+      const arc = ([x, y]) => {
+        // a gentle curve from the factory, bowed upward
+        const mx = (fx + x) / 2, my = (fy + y) / 2, dx = x - fx, dy = y - fy, len = Math.hypot(dx, dy) || 1;
+        let nx = -dy / len, ny = dx / len; if (ny > 0) { nx = -nx; ny = -ny; }
+        const k = Math.min(60, len * .28);
+        return `<path class="arc" d="M${fx} ${fy}Q${(mx + nx * k).toFixed(1)} ${(my + ny * k).toFixed(1)} ${x} ${y}"/>`;
+      };
+      const names = pins.map(o => o.d.country).join(', ');
+      box.innerHTML = `<svg viewBox="0 0 ${M.w} ${M.h}" role="img" aria-label="World map. CAELUM is made in Incheon, Korea${names ? ' and distributed in ' + esc(names) : ''}.">
+  <path class="land" d="${M.dots}"/>
+  ${pins.map(o => arc(o.p)).join('')}
+  <image class="fac" href="img/emblem.webp" x="${fx - 6}" y="${fy - 11}" width="12" height="21.4"/>
+  ${pins.map(o => `<g class="mpin" transform="translate(${o.p[0]} ${o.p[1]})"><circle class="pulse" r="4"/><circle class="core" r="3.4"/></g>`).join('')}
+</svg>
+<div class="mlabel fac${fx > M.w * .78 ? ' left' : ''}" style="${pct(fx, fy)}"><b>Made in Incheon, Korea</b><span>${esc(C.contact.company)}</span></div>
+${pins.map(o => `<a class="mlabel${o.p[0] > M.w * .78 ? ' left' : ''}" href="#dl-${esc(o.d.code)}" style="${pct(o.p[0], o.p[1])}">${flag(o.d.code)}<span><b>${esc(o.d.country)}</b><span>${esc(o.d.company)}</span></span></a>`).join('')}`;
+      // on a phone the map is wider than the screen: start with the factory and its partners in view
+      const clip = box.parentElement;
+      if (clip && clip.scrollWidth > clip.clientWidth) {
+        const xs = [fx, ...pins.map(o => o.p[0])], mid = (Math.min(...xs) + Math.max(...xs)) / 2;
+        clip.scrollLeft = mid / M.w * box.offsetWidth - clip.clientWidth / 2;
+      }
+    };
+    if (window.CAELUM_MAP) return draw();
+    const s = document.createElement('script'); s.src = 'worldmap.js'; s.onload = draw; document.head.appendChild(s);
+  };
+
   C.renderContact = el => {
       const D = C.contact;
       const maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(D.addr);
