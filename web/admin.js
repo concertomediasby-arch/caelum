@@ -31,8 +31,9 @@
     box: svg('<rect x="3" y="7" width="18" height="11" rx="2"/><path d="M7 11h2M11 11h2M7 14h10"/>'),
     key: svg('<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/>')
   };
+  const pageOf = s => s === 'distributors' ? 'distribution' : s === 'contact' ? 'contact' : ['astrum', 'aurora', 'nox', 'umbra'].includes(s) ? s : 'index';
   // page header: breadcrumb, title, subtitle and a link to the page on the website
-  const pageHead = (crumb, title, sub, href, extra = '') => `<header class="phead"><div><p class="crumb">${crumb}</p><h1>${title}</h1>${sub ? `<p class="lead">${sub}</p>` : ''}</div><div class="hacts">${extra}${href ? `<a class="b ghost small" href="${href}" target="_blank" rel="noopener">${IC.ext} View page</a>` : ''}</div></header>`;
+  const pageHead = (crumb, title, sub, href, extra = '') => `<header class="phead"><div><p class="crumb">${crumb}</p><h1>${title}</h1>${sub ? `<p class="lead">${sub}</p>` : ''}</div><div class="hacts">${extra}${href ? `<a class="b ghost small" href="${href}">${IC.ext} View page</a>` : ''}</div></header>`;
 
   // ---------- state ----------
   let token = '', user = '';
@@ -184,19 +185,24 @@
     $('side').innerHTML = `<h3>Series</h3>${doc.series.map(s => `<button type="button" data-s="${s.k}">${IC.box}${esc(s.name)}<span class="mark" hidden></span></button>`).join('')}
 <h3>Website</h3><button type="button" data-s="distributors">${IC.globe}Distributors<span class="mark" hidden></span></button><button type="button" data-s="contact">${IC.mail}Contact<span class="mark" hidden></span></button>${token ? `
 <h3>Editor</h3><button type="button" data-s="access">${IC.key}Access code</button>` : ''}
-<div class="sfoot"><a href="index.html" target="_blank" rel="noopener">${IC.ext} Open the website</a>${user ? `<p class="who"><span class="av">${esc(user[0].toUpperCase())}</span><span>${esc(user)}<small>Can publish</small></span></p>` : '<p class="who"><small>Not signed in: changes cannot be published</small></p>'}</div>`;
+<div class="sfoot"><a id="backsite" href="${pageOf(section)}.html">${IC.ext} Back to the website</a>${user ? `<p class="who"><span class="av">${esc(user[0].toUpperCase())}</span><span>${esc(user)}<small>Can publish</small></span></p>` : '<p class="who"><small>Not signed in: changes cannot be published</small></p>'}</div>`;
   };
-  const go = s => {
+  const go = (s, sub) => {
     section = s; window.onscroll = null;
+    history.replaceState(null, '', '#' + s + (sub ? '/' + sub : ''));
     document.querySelectorAll('#side button').forEach(b => b.toggleAttribute('aria-current', b.dataset.s === s));
     if (s === 'distributors') renderDistributors();
     else if (s === 'contact') renderContact();
     else if (s === 'access') renderAccess();
     else renderSeries(s);
-    $('panel').scrollIntoView({block: 'start'});
+    if ($('backsite')) $('backsite').href = pageOf(s) + '.html';
     window.scrollTo(0, 0);
+    const target = sub && $('sec-' + sub);
+    if (target) requestAnimationFrame(() => target.scrollIntoView({block: 'start'}));
     paintStatus();
   };
+  // admin.html#astrum, #astrum/spec, #distributors, #contact: open that section
+  const fromHash = () => { const [s, sub] = decodeURIComponent(location.hash.slice(1)).split('/'); return {s, sub}; };
 
   // generic bind: inputs with data-bind="path.in.object" write into obj
   const bind = (root, obj) => {
@@ -573,7 +579,8 @@ ${pageHead('Website', 'Contact', 'Every “Distribution inquiry” and price but
     base = clone(content); baseSha = sha; doc = clone(content);
     await restoreDraft();
     $('gate').hidden = true; $('main').hidden = false;
-    renderSide(); go(doc.series.some(s => s.k === section) || ['distributors', 'contact'].includes(section) || (section === 'access' && token) ? section : doc.series[0].k);
+    const h = fromHash(); if (h.s) section = h.s;
+    renderSide(); go(doc.series.some(s => s.k === section) || ['distributors', 'contact'].includes(section) || (section === 'access' && token) ? section : doc.series[0].k, h.s === section ? h.sub : '');
   }
   $('side').addEventListener('click', e => { const b = e.target.closest('button[data-s]'); if (b) go(b.dataset.s); });
   // check a token and open the editor with it

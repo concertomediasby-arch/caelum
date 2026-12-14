@@ -194,9 +194,10 @@
   <div class="wrap">
     <a class="brand" href="index.html"><img class="em" src="img/emblem.webp" alt="" style="width:22px"><img src="img/wordmark.webp" alt="CAELUM home" style="width:130px"></a>
     <nav>${T.map(t => `<a href="${t.k}.html">${t.name}</a>`).join('')}<a href="about.html">About</a><a href="distribution.html">Distribution</a><a href="contact.html">Contact</a></nav>
-    <span>© 2026 CAELUM by MOTION CO., LTD, Incheon, Korea. Caelum: the sky, the heavens.</span>
+    <span>© 2026 CAELUM by MOTION CO., LTD, Incheon, Korea. Caelum: the sky, the heavens. <a class="edlink" href="admin.html">Editor</a></span>
   </div>
 </footer>`);
+      this.editorDock();
 
       this.shareSheet();
 
@@ -218,9 +219,37 @@
     },
 
     // Called by the router each time a view is shown.
+    // Editor mode: on a device where someone signed in to the editor (admin.html),
+    // the website shows a small bar that opens the editor at the page in view,
+    // like the editor tools of the CAI Hub portal. Visitors never see it.
+    editorDock() {
+      let signed = false, locked = false, draft = false;
+      try {
+        signed = !!(localStorage.getItem('caelum-gh-token') || sessionStorage.getItem('caelum-gh-token'));
+        locked = !!localStorage.getItem('caelum-gh-lock');
+        draft = !!localStorage.getItem('caelum-editor-draft');
+      } catch (e) {}
+      if (!signed && !locked) return;
+      document.documentElement.classList.add('editing');
+      document.body.insertAdjacentHTML('beforeend', `
+<div class="eddock" id="eddock" role="region" aria-label="Editor">
+  <span class="edtag"><i></i>Editor${signed ? '' : ' · signed out'}</span>
+  ${draft ? '<a class="edlnk" href="index.html?preview" id="edprev">Unpublished changes: preview</a>' : ''}
+  <a class="btn solid edgo" id="edgo" href="admin.html">${signed ? 'Edit this page' : 'Sign in to edit'}</a>
+</div>`);
+    },
+    editTarget(k) {
+      const go = document.getElementById('edgo'); if (!go) return;
+      const map = {distribution: 'distributors', contact: 'contact'};
+      const sec = T.find(x => x.k === k) ? k : map[k];
+      go.href = 'admin.html' + (sec ? '#' + sec : '');
+      const pv = document.getElementById('edprev'); if (pv) pv.href = (k || 'index') + '.html?preview';
+    },
+
     setView(k, labels, canBack) {
       const onHome = k === 'index';
       document.body.dataset.view = k;
+      this.editTarget(k);
       document.querySelectorAll('#sermenu a, #olist a').forEach(a => {
         const on = a.dataset.v === k;
         a.classList.toggle('on', on);
