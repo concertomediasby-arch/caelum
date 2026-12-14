@@ -239,3 +239,13 @@ input[type=checkbox],input[type=radio]{accent-color:var(--cu);width:15px;height:
   .acts .b{padding:0 11px}
   .photos{grid-template-columns:1fr}
 }
+/* show / hide a secret field */
+.pw{position:relative}
+.pw input{padding-right:46px}
+.eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:8px;background:none;color:var(--dim);cursor:pointer}
+.eye:hover{color:var(--hi);background:rgba(148,163,196,.1)}
+.eye:focus-visible{outline:2px solid var(--hi);outline-offset:1px}
+.eye svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.eye .slash{display:none}
+.eye[aria-pressed=true]{color:var(--hi)}
+.eye[aria-pressed=true] .slash{display:inline}

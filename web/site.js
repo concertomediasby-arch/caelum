@@ -235,14 +235,14 @@
 <div class="eddock" id="eddock" role="region" aria-label="Editor">
   <span class="edtag"><i></i>Editor${signed ? '' : ' · signed out'}</span>
   ${draft ? '<a class="edlnk" href="index.html?preview" id="edprev">Unpublished changes: preview</a>' : ''}
-  <a class="btn solid edgo" id="edgo" href="admin.html">${signed ? 'Edit this page' : 'Sign in to edit'}</a>
+  <a class="btn solid edgo" id="edgo" href="../editor/">${signed ? 'Edit this page' : 'Sign in to edit'}</a>
 </div>`);
     },
     editTarget(k) {
       const go = document.getElementById('edgo'); if (!go) return;
       const map = {distribution: 'distributors', contact: 'contact'};
       const sec = T.find(x => x.k === k) ? k : map[k];
-      go.href = 'admin.html' + (sec ? '#' + sec : '');
+      go.href = '../editor/' + (sec ? '#' + sec : '');
       const pv = document.getElementById('edprev'); if (pv) pv.href = (k || 'index') + '.html?preview';
     },
 

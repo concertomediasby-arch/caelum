@@ -191,7 +191,7 @@
   };
   const go = (s, sub) => {
     section = s; window.onscroll = null;
-    history.replaceState(null, '', '#' + s + (sub ? '/' + sub : ''));
+    history.replaceState(null, '', location.pathname + location.search + '#' + s + (sub ? '/' + sub : ''));
     document.querySelectorAll('#side button').forEach(b => b.toggleAttribute('aria-current', b.dataset.s === s));
     if (s === 'distributors') renderDistributors();
     else if (s === 'contact') renderContact();
@@ -663,12 +663,23 @@ ${pageHead('Website', 'Contact', 'Every “Distribution inquiry” and price but
         localStorage.removeItem(TOKEN_KEY); sessionStorage.removeItem(TOKEN_KEY);
         if (remember && !loadLock()) localStorage.setItem(TOKEN_KEY, tok); else sessionStorage.setItem(TOKEN_KEY, tok);
       });
-      $('token').value = ''; $('signerr').textContent = '';
+      $('token').value = ''; $('signerr').textContent = ''; hideSecrets();
       if (loadLock()) toast('Signed in. Set a new access code under Editor → Access code if you forgot the old one.');
       // no access code on this device yet: go straight to setting one, so the token is needed only once
       else { go('access'); toast('Signed in. Set an access code now: next time this device needs only the code.'); }
     } catch (err) { $('signerr').textContent = err.status === 401 ? 'GitHub did not accept this token.' : err.status === 404 ? 'This token cannot see the caelum repository. Give it access to caelum.' : (err.message || 'Could not sign in.'); }
   };
+  // eye buttons: show or hide the access code / token while typing
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.eye'); if (!b) return;
+    const f = $(b.dataset.for), show = f.type === 'password';
+    f.type = show ? 'text' : 'password';
+    b.setAttribute('aria-pressed', String(show));
+    b.setAttribute('aria-label', (show ? 'Hide' : 'Show') + b.getAttribute('aria-label').replace(/^(Show|Hide)/, ''));
+    f.focus();
+  });
+  // a revealed secret is hidden again once it has been used
+  const hideSecrets = () => document.querySelectorAll('.eye[aria-pressed=true]').forEach(b => b.click());
   let misses = 0;
   $('codeform').onsubmit = async e => {
     e.preventDefault();
@@ -685,7 +696,7 @@ ${pageHead('Website', 'Contact', 'Every “Distribution inquiry” and price but
       $('code').select(); return;
     }
     misses = 0;
-    try { await enter(t, tok => sessionStorage.setItem(TOKEN_KEY, tok)); $('code').value = ''; err.textContent = ''; }
+    try { await enter(t, tok => sessionStorage.setItem(TOKEN_KEY, tok)); $('code').value = ''; err.textContent = ''; hideSecrets(); }
     catch (x) { err.textContent = x.status === 401 ? 'The code is right, but the GitHub token behind it has expired. Sign in with a new token, then set the code again.' : x.status === 404 || x.status === 403 ? 'The code is right, but its token can no longer publish to the caelum repository.' : (x.message || 'Could not sign in.'); }
     b.disabled = false;
   };

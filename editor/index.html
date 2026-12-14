@@ -1,14 +1,93 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-nopicker>
 <head>
 <meta charset="utf-8">
-<title>CAELUM Editor</title>
+<base href="../web/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="refresh" content="0; url=../web/admin.html">
-<link rel="canonical" href="../web/admin.html">
-<script>location.replace('../web/admin.html' + location.search + location.hash);</script>
+<title>CAELUM Editor</title>
+<meta name="theme-color" content="#070b17">
+<link rel="icon" href="img/editor-favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="img/editor-favicon-64.png" sizes="64x64" type="image/png">
+<link rel="manifest" href="../editor/manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/editor-apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="CAELUM Editor">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
 </head>
-<body style="background:#070b17;color:#e8edf7;font:15px system-ui,sans-serif">
-<p><a href="../web/admin.html" style="color:#f2c29d">Open the CAELUM Editor</a></p>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html" title="Back to the website"><img src="img/emblem.webp" alt=""><img class="wm" src="img/wordmark.webp" alt="CAELUM"><span>Editor</span></a>
+  <p class="status" id="status" aria-live="polite"></p>
+  <div class="acts">
+    <button class="b" type="button" id="previewbtn">Preview</button>
+    <button class="b solid" type="button" id="publishbtn">Publish</button>
+    <button class="b ghost" type="button" id="accountbtn"></button>
+  </div>
+</header>
+
+<main id="main" hidden>
+  <nav class="side" id="side" aria-label="Sections"></nav>
+  <section class="panel" id="panel" aria-live="off"></section>
+</main>
+
+<!-- sign in -->
+<section class="gate" id="gate" hidden>
+  <div class="card">
+    <img class="em" src="img/emblem.webp" alt="">
+    <h1>CAELUM Editor</h1>
+    <p>Change series texts, prices, specifications, photos, distributors and contact details, then publish them to the website.</p>
+    <form id="codeform" hidden>
+      <label for="code">Access code</label>
+      <div class="pw"><input id="code" type="password" autocomplete="current-password" spellcheck="false" required><button class="eye" type="button" data-for="code" aria-label="Show the access code" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16"/></svg></button></div>
+      <p class="err" id="codeerr" role="alert"></p>
+      <button class="b solid wide" type="submit">Sign in</button>
+    </form>
+    <button class="b wide" type="button" id="offline">Look around without signing in</button>
+    <details id="tokenbox">
+      <summary>Sign in with a GitHub token (administrator)</summary>
+      <form id="signin">
+        <label for="token">GitHub access token</label>
+        <div class="pw"><input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" required><button class="eye" type="button" data-for="token" aria-label="Show the token" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16"/></svg></button></div>
+        <label class="chk"><input type="checkbox" id="remember" checked> Remember on this device</label>
+        <p class="err" id="signerr" role="alert"></p>
+        <button class="b solid wide" type="submit">Sign in with token</button>
+      </form>
+      <p class="hint">How to get a token:</p>
+      <ol>
+        <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Settings → Fine-grained tokens → Generate new token</a>, signed in with an account that can write to the <b>caelum</b> repository.</li>
+        <li>Name it, for example <i>CAELUM editor</i>, and choose an expiry date.</li>
+        <li>Repository access: <b>Only select repositories</b> → <b>caelum</b>.</li>
+        <li>Permissions → Repository permissions → <b>Contents: Read and write</b>.</li>
+        <li>Generate the token, copy it and paste it above. It stays in this browser only.</li>
+      </ol>
+      <p class="hint">After signing in with a token, set an access code under <b>Editor → Access code</b>. From then on this device signs in with the code alone.</p>
+    </details>
+  </div>
+</section>
+
+<!-- publish -->
+<dialog class="dlg" id="pubdlg" aria-labelledby="pubttl">
+  <h2 id="pubttl">Publish changes</h2>
+  <div id="pubbody"></div>
+  <label for="pubmsg">Note for the change history</label>
+  <input id="pubmsg" type="text" maxlength="120">
+  <p class="err" id="puberr" role="alert"></p>
+  <div class="row end"><button class="b" type="button" id="pubcancel">Cancel</button><button class="b solid" type="button" id="pubgo">Publish to the website</button></div>
+</dialog>
+
+<!-- simple confirm -->
+<dialog class="dlg" id="askdlg" aria-labelledby="askttl">
+  <h2 id="askttl"></h2>
+  <p id="asktxt"></p>
+  <div class="row end"><button class="b" type="button" id="askno"></button><button class="b solid" type="button" id="askyes"></button></div>
+</dialog>
+
+<script src="content.js"></script>
+<script src="shared.js"></script>
+<script src="site.js"></script>
+<script src="admin.js"></script>
 </body>
 </html>
