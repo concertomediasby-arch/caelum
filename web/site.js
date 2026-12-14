@@ -58,7 +58,6 @@
     : `<span class="flag code" aria-hidden="true">${code || ''}</span>`;
   C.distHTML = () => {
     const esc = v => String(v).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
-    const regions = [...new Set(C.distributors.map(d => d.region))];
     return `
 <section class="dist pagetop" id="distribution">
   <div class="wrap">
@@ -66,16 +65,9 @@
     <p class="lead2">Official CAELUM distributors, country by country.</p>
     <div class="shrow">${C.shareBtn('distribution')}</div>
     <div class="mapclip"><div class="worldmap"></div></div>
-    ${regions.map(r => `
-    <div class="region">
-      <h2>${esc(r)}</h2>
-      <ul class="dlist">${C.distributors.filter(d => d.region === r).map(d => `
-        <li id="dl-${esc(d.code)}">${flag(d.code)}<span class="country">${esc(d.country)}</span><span class="company">${esc(d.company)}${d.address ? `<a class="addr" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(d.company + ', ' + d.address)}" target="_blank" rel="noopener">${esc(d.address)}</a>` : ''}</span></li>`).join('')}
-      </ul>
-    </div>`).join('')}
     <div class="join">
       <div>
-        <h2>Your country is not listed?</h2>
+        <h2>Your country is not on the map?</h2>
         <p>CAELUM is looking for distribution partners in more countries. All four series are made by ${C.contact.company} in Incheon, Korea; talk directly with ${C.contact.person} at the factory.</p>
       </div>
       <div class="cta"><a class="btn solid ask" href="${C.ask()}" target="_blank" rel="noopener">Distribution inquiry</a><a class="btn" href="mailto:${C.contact.em}?subject=${encodeURIComponent('CAELUM distribution inquiry')}" target="_blank" rel="noopener">Email David</a></div>
@@ -110,7 +102,7 @@
   ${pins.map(o => `<g class="mpin" transform="translate(${o.p[0]} ${o.p[1]})"><circle class="pulse" r="4"/><circle class="core" r="3.4"/></g>`).join('')}
 </svg>
 <div class="mlabel fac${fx > M.w * .78 ? ' left' : ''}" style="${pct(fx, fy)}"><b>Made in Incheon, Korea</b><span>${esc(C.contact.company)}</span></div>
-${pins.map(o => `<a class="mlabel${o.p[0] > M.w * .78 ? ' left' : ''}" href="#dl-${esc(o.d.code)}" style="${pct(o.p[0], o.p[1])}">${flag(o.d.code)}<span><b>${esc(o.d.country)}${o.d.city ? ` <small>· ${esc(o.d.city)}</small>` : ''}</b><span>${esc(o.d.company)}</span></span></a>`).join('')}`;
+${pins.map(o => `<a class="mlabel${o.p[0] > M.w * .78 ? ' left' : ''}" href="${o.d.address ? `https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(o.d.company + ', ' + o.d.address)}` : C.ask()}" target="_blank" rel="noopener" style="${pct(o.p[0], o.p[1])}">${flag(o.d.code)}<span><b>${esc(o.d.country)}${o.d.city ? ` <small>· ${esc(o.d.city)}</small>` : ''}</b><span>${esc(o.d.company)}</span></span></a>`).join('')}`;
       // on a phone the map is wider than the screen: start with the factory and its partners in view
       const clip = box.parentElement;
       if (clip && clip.scrollWidth > clip.clientWidth) {
