@@ -20,6 +20,19 @@
   const esc = C.esc;
   const clone = o => JSON.parse(JSON.stringify(o));
   const SKY = {astrum: '#2b66ae', aurora: '#d29d85', nox: '#123869', umbra: '#000'};
+  const svg = d => `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const IC = {
+    up: svg('<path d="m6 15 6-6 6 6"/>'), down: svg('<path d="m6 9 6 6 6-6"/>'),
+    left: svg('<path d="m15 6-6 6 6 6"/>'), right: svg('<path d="m9 6 6 6-6 6"/>'),
+    del: svg('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/>'),
+    ext: svg('<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>'),
+    plus: svg('<path d="M12 5v14M5 12h14"/>'), img: svg('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>'),
+    globe: svg('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'),
+    mail: svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'),
+    key: svg('<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/>')
+  };
+  // page header: breadcrumb, title, subtitle and a link to the page on the website
+  const pageHead = (crumb, title, sub, href, extra = '') => `<header class="phead"><div><p class="crumb">${crumb}</p><h1>${title}</h1>${sub ? `<p class="lead">${sub}</p>` : ''}</div><div class="hacts">${extra}${href ? `<a class="b ghost small" href="${href}" target="_blank" rel="noopener">${IC.ext} View page</a>` : ''}</div></header>`;
 
   // ---------- state ----------
   let token = '', user = '';
@@ -156,7 +169,7 @@
     const st = $('status');
     const d = dirty();
     st.className = 'status ' + (d ? 'dirty' : 'ok');
-    st.innerHTML = `<span class="dot"></span>${d ? 'Unpublished changes' : (baseSha ? 'Everything is published' : 'Viewing the current website content')}${user ? ` · signed in as ${esc(user)}` : ''}`;
+    st.innerHTML = `<span class="dot"></span>${d ? 'Unpublished changes' : (baseSha ? 'Everything is published' : 'Viewing the current website content')}`;
     $('publishbtn').disabled = !d;
     $('previewbtn').disabled = !doc;
     $('accountbtn').textContent = token ? 'Sign out' : 'Sign in';
@@ -169,11 +182,12 @@
   // ---------- navigation ----------
   const renderSide = () => {
     $('side').innerHTML = `<h3>Series</h3>${doc.series.map(s => `<button type="button" data-s="${s.k}"><i style="background:${SKY[s.k] || '#888'};box-shadow:0 0 0 1px rgba(247,199,162,.6)"></i>${esc(s.name)}<span class="mark" hidden></span></button>`).join('')}
-<h3>Website</h3><button type="button" data-s="distributors"><i style="background:var(--hi)"></i>Distributors<span class="mark" hidden></span></button><button type="button" data-s="contact"><i style="background:var(--hi)"></i>Contact<span class="mark" hidden></span></button>${token ? `
-<h3>Editor</h3><button type="button" data-s="access"><i style="background:var(--hi)"></i>Access code</button>` : ''}`;
+<h3>Website</h3><button type="button" data-s="distributors">${IC.globe}Distributors<span class="mark" hidden></span></button><button type="button" data-s="contact">${IC.mail}Contact<span class="mark" hidden></span></button>${token ? `
+<h3>Editor</h3><button type="button" data-s="access">${IC.key}Access code</button>` : ''}
+<div class="sfoot"><a href="index.html" target="_blank" rel="noopener">${IC.ext} Open the website</a>${user ? `<p class="who"><span class="av">${esc(user[0].toUpperCase())}</span><span>${esc(user)}<small>Can publish</small></span></p>` : '<p class="who"><small>Not signed in: changes cannot be published</small></p>'}</div>`;
   };
   const go = s => {
-    section = s;
+    section = s; window.onscroll = null;
     document.querySelectorAll('#side button').forEach(b => b.toggleAttribute('aria-current', b.dataset.s === s));
     if (s === 'distributors') renderDistributors();
     else if (s === 'contact') renderContact();
@@ -209,32 +223,30 @@
     s.spec = s.spec || []; s.photos = s.photos || [];
     const p = $('panel');
     p.innerHTML = `
-<header><div><h1>${esc(s.name)}</h1><img class="word" src="img/word-${k}.webp" alt=""></div><span class="pill" id="mode"></span></header>
-<p class="lead">Series ${doc.series.indexOf(s) + 1} of ${doc.series.length}. Everything here appears on <a href="${k}.html" target="_blank" rel="noopener">${k}.html</a>.</p>
+${pageHead('Series', `${esc(s.name)} <img class="word" src="img/word-${k}.webp" alt="">`, `Series ${doc.series.indexOf(s) + 1} of ${doc.series.length} · ${esc(s.mean || '')}`, `${k}.html`, '<span class="pill" id="mode"></span>')}
+<nav class="subnav" aria-label="On this page"><a href="#sec-story">Story</a><a href="#sec-product">Price and product</a><a href="#sec-spec">Specifications <span class="count">${s.spec.length}</span></a><a href="#sec-photos">Photos <span class="count">${s.photos.length}</span></a></nav>
 
-<fieldset><legend>Name and story</legend>
+<section class="sec" id="sec-story"><div class="sh"><h2>Name and story</h2><p>The opening of the series page.</p></div>
   <div class="two">${field('Meaning', 'mean', {hint: 'Shown in the menus, About page and share titles. Example: Star'})}${field('Series label', 'lvl', {hint: 'Small line above the name on the About page'})}</div>
   ${field('Story, first paragraph', 'story.0', {area: true, hint: 'Opening text of the page. Put *stars* around a word to make it copper, like *astrum*.'})}
   ${field('Story, second paragraph', 'story.1', {area: true})}
   ${field('Short description', 'd', {area: true, rows: 2, hint: 'Used on the About page and as the text when the page is shared'})}
-</fieldset>
+</section>
 
-<fieldset><legend>Price and product</legend>
+<section class="sec" id="sec-product"><div class="sh"><h2>Price and product</h2><p>The buttons and lines next to the product photo.</p></div>
   <div class="two">${field('Price', 'price', {ph: '$1300 USD', hint: 'Leave empty to show a “Distribution inquiry” button instead'})}${field('Product type', 'kind', {ph: 'Class AB power amplifier', hint: 'Small copper line on the specification page'})}</div>
   ${field('Short product line', 'subtitle', {ph: '4-channel amplifier', hint: 'Under the name on the specification page'})}
-</fieldset>
+</section>
 
-<fieldset><legend>Specifications</legend>
-  <p class="hint">Rows of the specification table, in order. A series with at least one row or photo gets the full product page.</p>
-  <div class="rows" id="specrows"></div>
-  <button class="b small addrow" type="button" id="addspec">+ Add row</button>
+<section class="sec" id="sec-spec"><div class="sh"><h2>Specifications</h2><p>Rows of the specification table, in order. A series with at least one row or photo gets the full product page.</p></div>
+  <div class="tbl spec"><div class="th"><span>#</span><span>Name</span><span>Value</span><span></span></div><div id="specrows"></div></div>
+  <button class="b ghost small addrow" type="button" id="addspec">${IC.plus} Add row</button>
   ${field('Note under the table', 'specNote', {area: true, rows: 2})}
-</fieldset>
+</section>
 
-<fieldset><legend>Photos</legend>
-  <p class="hint">The first photo opens the gallery. The photo marked <b>Main</b> also appears next to the name at the top of the page. Studio photos look best as PNG with a transparent background. Tick “Keep background” for photos in a car or room.</p>
+<section class="sec" id="sec-photos"><div class="sh"><h2>Photos</h2><p>The first photo opens the gallery. The <b>main</b> photo also appears next to the name at the top of the page. Studio photos look best as PNG with a transparent background; tick “Keep background” for photos in a car or room.</p></div>
   <div class="photos" id="photos"></div>
-</fieldset>`;
+</section>`;
     bind(p, s);
     liveHints = () => {
       const on = s.spec.some(r => r.label || r.value) || s.photos.length > 0;
@@ -243,15 +255,27 @@
     };
     liveHints();
     renderSpec(s); renderPhotos(s);
+    // in-page tabs: scroll without touching the URL, mark the section in view
+    const tabs = [...p.querySelectorAll('.subnav a')];
+    tabs.forEach(a => a.addEventListener('click', e => { e.preventDefault(); $(a.hash.slice(1)).scrollIntoView({behavior: 'smooth', block: 'start'}); }));
+    const mark = () => {
+      let cur = tabs[0];
+      tabs.forEach(a => { const t = $(a.hash.slice(1)); if (t && t.getBoundingClientRect().top < 170) cur = a; });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = tabs[tabs.length - 1];
+      tabs.forEach(a => a.classList.toggle('on', a === cur));
+    };
+    window.onscroll = mark; mark();
   }
+  const setCount = (id, n) => { const a = document.querySelector(`.subnav a[href="#${id}"] .count`); if (a) a.textContent = n; };
 
   function renderSpec(s) {
     const box = $('specrows');
     box.innerHTML = s.spec.map((r, i) => `<div class="rowe" data-i="${i}">
+  <span class="num">${i + 1}</span>
   <input type="text" aria-label="Row ${i + 1} name" placeholder="Name, e.g. Output power, 4 Ω" value="${esc(r.label)}" data-k="label">
   <input type="text" aria-label="Row ${i + 1} value" placeholder="Value, e.g. 100 W × 4 channels" value="${esc(r.value)}" data-k="value">
-  <span class="tools"><button class="b icon" type="button" data-a="up" aria-label="Move row ${i + 1} up"${i ? '' : ' disabled'}>↑</button><button class="b icon" type="button" data-a="down" aria-label="Move row ${i + 1} down"${i < s.spec.length - 1 ? '' : ' disabled'}>↓</button><button class="b icon danger" type="button" data-a="del" aria-label="Delete row ${i + 1}">✕</button></span>
-</div>`).join('') || '<p class="hint">No rows yet.</p>';
+  <span class="tools"><button class="ib" type="button" data-a="up" aria-label="Move row ${i + 1} up"${i ? '' : ' disabled'}>${IC.up}</button><button class="ib" type="button" data-a="down" aria-label="Move row ${i + 1} down"${i < s.spec.length - 1 ? '' : ' disabled'}>${IC.down}</button><button class="ib danger" type="button" data-a="del" aria-label="Delete row ${i + 1}">${IC.del}</button></span>
+</div>`).join('') || '<p class="empty">No rows yet. Add the first one below.</p>';
     box.oninput = e => { const row = e.target.closest('.rowe'); if (!row) return; s.spec[+row.dataset.i][e.target.dataset.k] = e.target.value; changed(); liveHints(); };
     box.onclick = e => {
       const b = e.target.closest('button[data-a]'); if (!b) return;
@@ -261,20 +285,22 @@
       if (a === 'down' && i < s.spec.length - 1) [s.spec[i + 1], s.spec[i]] = [s.spec[i], s.spec[i + 1]];
       renderSpec(s); changed(); liveHints();
     };
+    setCount('sec-spec', s.spec.length);
     $('addspec').onclick = () => { s.spec.push({label: '', value: ''}); renderSpec(s); changed(); box.querySelector('.rowe:last-child input').focus(); };
   }
 
   function renderPhotos(s) {
     const box = $('photos');
     box.innerHTML = s.photos.map((ph, i) => `<div class="ph${ph.scene ? ' scene' : ''}${s.heroPhoto === ph.src ? ' hero' : ''}" data-i="${i}">
-  <div class="img"><img src="${esc(imgUrl(ph.src))}" alt="">${i === 0 ? '<span class="tag">Opens the gallery</span>' : ''}${pending.has('web/' + ph.src) ? '<span class="tag new">New</span>' : ''}</div>
+  <div class="img"><img src="${esc(imgUrl(ph.src))}" alt="">${i === 0 ? '<span class="tag">First in gallery</span>' : ''}${pending.has('web/' + ph.src) ? '<span class="tag new">New</span>' : ''}</div>
   <div class="body">
     <textarea aria-label="Caption for photo ${i + 1}" placeholder="Caption" data-k="caption">${esc(ph.caption)}</textarea>
     <label><input type="radio" name="hero" data-k="hero"${s.heroPhoto === ph.src ? ' checked' : ''}> Main photo at the top</label>
     <label><input type="checkbox" data-k="scene"${ph.scene ? ' checked' : ''}> Keep background (car or room photo)</label>
-    <div class="tools"><span><button class="b icon" type="button" data-a="up" aria-label="Move photo ${i + 1} earlier"${i ? '' : ' disabled'}>←</button> <button class="b icon" type="button" data-a="down" aria-label="Move photo ${i + 1} later"${i < s.photos.length - 1 ? '' : ' disabled'}>→</button></span><button class="b small danger" type="button" data-a="del">Remove</button></div>
+    <div class="tools"><span><button class="ib" type="button" data-a="up" aria-label="Move photo ${i + 1} earlier"${i ? '' : ' disabled'}>${IC.left}</button><button class="ib" type="button" data-a="down" aria-label="Move photo ${i + 1} later"${i < s.photos.length - 1 ? '' : ' disabled'}>${IC.right}</button></span><button class="ib danger" type="button" data-a="del" aria-label="Remove photo ${i + 1}">${IC.del}</button></div>
   </div>
-</div>`).join('') + `<label class="drop" id="drop"><input type="file" id="file" accept="image/png,image/jpeg,image/webp" multiple hidden><span><b>+ Add photos</b><br>Click or drop PNG, JPG or WebP files</span><small class="hint">Resized to ${MAX_SIDE} px and saved as WebP</small></label>`;
+</div>`).join('') + `<label class="drop" id="drop"><input type="file" id="file" accept="image/png,image/jpeg,image/webp" multiple hidden><span class="dropic">${IC.img}</span><span><b>Add photos</b><br>Click or drop PNG, JPG or WebP files</span><small class="hint">Resized to ${MAX_SIDE} px and saved as WebP</small></label>`;
+    setCount('sec-photos', s.photos.length);
     box.oninput = e => { const c = e.target.closest('.ph'); if (!c || e.target.dataset.k !== 'caption') return; s.photos[+c.dataset.i].caption = e.target.value; changed(); };
     box.onchange = e => {
       const c = e.target.closest('.ph'); if (!c) return;
@@ -340,15 +366,13 @@
     const regions = [...new Set(['Asia', 'Europe', 'Middle East', 'North America', 'South America', 'Africa', 'Oceania', ...list.map(d => d.region)])];
     const p = $('panel');
     p.innerHTML = `
-<header><h1>Distributors</h1></header>
-<p class="lead">Shown on <a href="distribution.html" target="_blank" rel="noopener">distribution.html</a>, grouped by region in this order.</p>
-<fieldset class="dist"><legend>Official distributors</legend>
+${pageHead('Website', 'Distributors', 'Grouped by region on the Distribution page, in this order.', 'distribution.html')}
+<section class="sec"><div class="sh"><h2>Official distributors</h2><p>Country code: two letters (ID, JP, TH, VN, …). Flags are drawn for ${C.flagCodes.join(', ')}; other countries show their code until a flag is added.</p></div>
   <datalist id="regions">${regions.map(r => `<option value="${esc(r)}">`).join('')}</datalist>
   <datalist id="codes">${C.flagCodes.map(c => `<option value="${c}">`).join('')}</datalist>
-  <div class="rows" id="drows"></div>
-  <button class="b small addrow" type="button" id="adddist">+ Add distributor</button>
-  <p class="hint">Country code: two letters (ID, JP, TH, VN, …). Flags are drawn for ${C.flagCodes.join(', ')}; other countries show their code until a flag is added.</p>
-</fieldset>`;
+  <div class="tbl dist"><div class="th"><span>Region</span><span>Code</span><span>Country</span><span>Company</span><span></span></div><div id="drows"></div></div>
+  <button class="b ghost small addrow" type="button" id="adddist">${IC.plus} Add distributor</button>
+</section>`;
     const box = $('drows');
     const paint = () => {
       box.innerHTML = list.map((d, i) => `<div class="rowe" data-i="${i}">
@@ -356,8 +380,8 @@
   <span class="flagbox">${C.flag(d.code)}<input type="text" list="codes" aria-label="Country code" placeholder="ID" maxlength="2" value="${esc(d.code)}" data-k="code"></span>
   <input type="text" aria-label="Country" placeholder="Country" value="${esc(d.country)}" data-k="country">
   <input type="text" aria-label="Company" placeholder="Company" value="${esc(d.company)}" data-k="company">
-  <span class="tools"><button class="b icon" type="button" data-a="up" aria-label="Move up"${i ? '' : ' disabled'}>↑</button><button class="b icon" type="button" data-a="down" aria-label="Move down"${i < list.length - 1 ? '' : ' disabled'}>↓</button><button class="b icon danger" type="button" data-a="del" aria-label="Delete">✕</button></span>
-</div>`).join('') || '<p class="hint">No distributors yet.</p>';
+  <span class="tools"><button class="ib" type="button" data-a="up" aria-label="Move up"${i ? '' : ' disabled'}>${IC.up}</button><button class="ib" type="button" data-a="down" aria-label="Move down"${i < list.length - 1 ? '' : ' disabled'}>${IC.down}</button><button class="ib danger" type="button" data-a="del" aria-label="Delete">${IC.del}</button></span>
+</div>`).join('') || '<p class="empty">No distributors yet.</p>';
     };
     paint();
     box.oninput = e => {
@@ -386,16 +410,15 @@
   function renderContact() {
     const p = $('panel');
     p.innerHTML = `
-<header><h1>Contact</h1></header>
-<p class="lead">Shown on <a href="contact.html" target="_blank" rel="noopener">contact.html</a>. Every “Distribution inquiry” and price button opens WhatsApp with this number.</p>
-<fieldset><legend>Distribution contact</legend>
+${pageHead('Website', 'Contact', 'Every “Distribution inquiry” and price button opens WhatsApp with this number.', 'contact.html')}
+<section class="sec"><div class="sh"><h2>Distribution contact</h2><p>The person foreign distributors talk to.</p></div>
   <div class="two">${field('Name', 'person')}${field('WhatsApp number', 'whatsapp', {type: 'tel', ph: '+82 10-2369-1511', hint: 'With the country code'})}</div>
   ${field('Email', 'email', {type: 'email'})}
-</fieldset>
-<fieldset><legend>Factory</legend>
+</section>
+<section class="sec"><div class="sh"><h2>Factory</h2><p>Shown under the contact details.</p></div>
   ${field('Company', 'company')}
   ${field('Address', 'address', {area: true, rows: 2, hint: 'Opens in Google Maps from the website'})}
-</fieldset>`;
+</section>`;
     bind(p, doc.contact);
   }
 
@@ -433,10 +456,9 @@
   // ---------- access code settings (this device) ----------
   function renderAccess() {
     const lock = loadLock(), p = $('panel');
-    p.innerHTML = `<header><div><h1>Access code</h1></div></header>
-<p class="lead">Set an access code for this device. Next time, sign in with the code alone: the GitHub token stays locked in this browser, encrypted with the code, and is never sent anywhere.</p>
-<fieldset><legend>On this device</legend><p>${lock ? `An access code is set${lock.set ? ` since ${esc(new Date(lock.set).toLocaleString())}` : ''}.` : 'No access code yet. This device signs in with the GitHub token.'}</p></fieldset>
-<fieldset><legend>${lock ? 'Change the access code' : 'Set an access code'}</legend>
+    p.innerHTML = `${pageHead('Editor', 'Access code', 'Sign in on this device with a code instead of the GitHub token. The token stays locked in this browser, encrypted with the code, and is never sent anywhere.', '')}
+<section class="sec"><div class="sh"><h2>On this device</h2></div><p class="state">${lock ? '<span class="pill on">On</span>' : '<span class="pill">Off</span>'} ${lock ? `An access code is set${lock.set ? ` since ${esc(new Date(lock.set).toLocaleString())}` : ''}.` : 'No access code yet. This device signs in with the GitHub token.'}</p></section>
+<section class="sec"><div class="sh"><h2>${lock ? 'Change the access code' : 'Set an access code'}</h2></div>
   <form id="acform">
   <div class="two">
     <label class="f"><span>New access code</span><input id="ac1" type="password" autocomplete="new-password" spellcheck="false"><small>At least 6 characters. Letters, numbers or both.</small></label>
@@ -446,12 +468,12 @@
   <p class="err" id="acerr" role="alert"></p>
   <div class="row"><button class="b solid" type="submit">Save access code</button>${lock ? ' <button class="b" type="button" id="acdel">Remove access code</button>' : ''}</div>
   </form>
-</fieldset>
-<fieldset><legend>Good to know</legend><ul class="notes">
+</section>
+<section class="sec"><div class="sh"><h2>Good to know</h2></div><ul class="notes">
   <li>Each device has its own code. On another computer or phone, sign in once with the token, then set a code there.</li>
   <li>Forgot the code? Choose "Sign in with a GitHub token" on the sign-in screen and set a new code.</li>
   <li>The code works until the GitHub token expires. Then sign in with a new token and set the code again.</li>
-</ul></fieldset>`;
+</ul></section>`;
     $('acshow').onchange = () => { $('ac1').type = $('ac2').type = $('acshow').checked ? 'text' : 'password'; };
     $('acform').onsubmit = async e => {
       e.preventDefault();
