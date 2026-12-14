@@ -238,7 +238,7 @@ ${pageHead('Series', `${esc(s.name)} <img class="word" src="img/word-${k}.webp" 
   ${field('Short product line', 'subtitle', {ph: '4-channel amplifier', hint: 'Under the name on the specification page'})}
 </section>
 
-<section class="sec" id="sec-spec"><div class="sh"><h2>Specifications</h2><p>Rows of the specification table, in order. A series with at least one row or photo gets the full product page.</p></div>
+<section class="sec" id="sec-spec"><div class="sh"><h2>Specifications</h2><p>Rows of the specification table, in order. Leave the value empty to make a row a group heading, like <i>Power</i>. A series with at least one row or photo gets the full product page.</p></div>
   <div class="tbl spec"><div class="th"><span>#</span><span>Name</span><span>Value</span><span></span></div><div id="specrows"></div></div>
   <button class="b ghost small addrow" type="button" id="addspec">${IC.plus} Add row</button>
   ${field('Note under the table', 'specNote', {area: true, rows: 2})}
@@ -270,13 +270,13 @@ ${pageHead('Series', `${esc(s.name)} <img class="word" src="img/word-${k}.webp" 
 
   function renderSpec(s) {
     const box = $('specrows');
-    box.innerHTML = s.spec.map((r, i) => `<div class="rowe" data-i="${i}">
+    box.innerHTML = s.spec.map((r, i) => `<div class="rowe${r.label && !r.value ? ' grp' : ''}" data-i="${i}">
   <span class="num">${i + 1}</span>
   <input type="text" aria-label="Row ${i + 1} name" placeholder="Name, e.g. Output power, 4 Ω" value="${esc(r.label)}" data-k="label">
   <input type="text" aria-label="Row ${i + 1} value" placeholder="Value, e.g. 100 W × 4 channels" value="${esc(r.value)}" data-k="value">
   <span class="tools"><button class="ib" type="button" data-a="up" aria-label="Move row ${i + 1} up"${i ? '' : ' disabled'}>${IC.up}</button><button class="ib" type="button" data-a="down" aria-label="Move row ${i + 1} down"${i < s.spec.length - 1 ? '' : ' disabled'}>${IC.down}</button><button class="ib danger" type="button" data-a="del" aria-label="Delete row ${i + 1}">${IC.del}</button></span>
 </div>`).join('') || '<p class="empty">No rows yet. Add the first one below.</p>';
-    box.oninput = e => { const row = e.target.closest('.rowe'); if (!row) return; s.spec[+row.dataset.i][e.target.dataset.k] = e.target.value; changed(); liveHints(); };
+    box.oninput = e => { const row = e.target.closest('.rowe'); if (!row) return; const r = s.spec[+row.dataset.i]; r[e.target.dataset.k] = e.target.value; row.classList.toggle('grp', !!r.label && !r.value); changed(); liveHints(); };
     box.onclick = e => {
       const b = e.target.closest('button[data-a]'); if (!b) return;
       const i = +b.closest('.rowe').dataset.i, a = b.dataset.a;

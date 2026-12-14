@@ -22,7 +22,7 @@ window.CAELUM = (() => {
     // older names, kept for the layout preview pages
     spec: (a.spec || []).map(r => [r.label, r.value]),
     specNote: a.specNote || '',
-    figs: [['100 W', '× 4 channels at 4 Ω'], ['140 W', '× 4 channels at 2 Ω'], ['280 W', '× 2 channels, 4 Ω bridged'], ['>90 dB', 'signal-to-noise ratio']],
+    figs: [['480 W', 'total output power'], ['100 W', '× 4 channels at 4 Ω'], ['140 W', '× 4 channels at 2 Ω'], ['280 W', '× 2 channels, 4 Ω bridged']],
     shots: (a.photos || []).map(p => ({f: (p.src.match(/astrum-([\w-]+)\.webp$/) || [])[1] || '', c: p.caption})).filter(x => x.f),
   // Wire a contact form whose fields carry the ids <prefix>-nama and <prefix>-seri.
   form(formId, okId, prefix) {

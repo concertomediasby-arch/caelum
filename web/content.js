@@ -8,7 +8,7 @@ window.CAELUM_CONTENT = {
       "name": "Astrum",
       "mean": "Star",
       "lvl": "Series 1, the starting point",
-      "d": "The first series: a point of light, the start of the journey. A four-channel Class AB amplifier: 100 W × 4 at 4 Ω.",
+      "d": "The first series: a point of light, the start of the journey. A four-channel Class AB amplifier: 480 W in total, 100 W × 4 at 4 Ω.",
       "story": [
         "In Latin, *astrum* means a star: a single point of light in the night sky.",
         "It is where CAELUM begins. Astrum is the first series, the way into the CAELUM sound: a four-channel amplifier with every connection on one compact front panel."
@@ -19,36 +19,104 @@ window.CAELUM_CONTENT = {
       "heroPhoto": "img/astrum-side-left.webp",
       "spec": [
         {
-          "label": "Series",
-          "value": "Astrum, series 1 of 4"
+          "label": "Power",
+          "value": ""
         },
         {
-          "label": "Type",
-          "value": "4-channel Class AB amplifier"
+          "label": "Total output power",
+          "value": "480 W"
         },
         {
-          "label": "Output power, 4 Ω",
-          "value": "100 W × 4 channels"
+          "label": "4 Ω at 14.4 V",
+          "value": "100 W × 4 channels"
         },
         {
-          "label": "Output power, 2 Ω",
-          "value": "140 W × 4 channels"
+          "label": "2 Ω at 14.4 V",
+          "value": "140 W × 4 channels"
         },
         {
-          "label": "Output power, 4 Ω bridged",
-          "value": "280 W × 2 channels"
+          "label": "4 Ω bridged at 14.4 V",
+          "value": "280 W × 2 channels"
+        },
+        {
+          "label": "Operating voltage",
+          "value": "10–16 V"
+        },
+        {
+          "label": "Power supply",
+          "value": "PWM"
+        },
+        {
+          "label": "Output circuit",
+          "value": "Class AB"
+        },
+        {
+          "label": "Main PCB material",
+          "value": "FR-4"
+        },
+        {
+          "label": "Performance",
+          "value": ""
+        },
+        {
+          "label": "Soft start",
+          "value": "Yes"
+        },
+        {
+          "label": "Frequency response (−3 dB)",
+          "value": "10 Hz – 50 kHz"
+        },
+        {
+          "label": "S/N ratio (A-weighted)",
+          "value": "> 90 dB"
         },
         {
           "label": "THD (A-weighted)",
-          "value": "0.03%"
+          "value": "< 0.03%"
         },
         {
-          "label": "S/N ratio",
-          "value": "> 90 dB"
+          "label": "Damping factor",
+          "value": "> 100"
         },
         {
-          "label": "Gain",
-          "value": "0.25 V to 7 V"
+          "label": "Channel separation",
+          "value": "55 dB"
+        },
+        {
+          "label": "Input gain control (low)",
+          "value": "250 mV – 7 V"
+        },
+        {
+          "label": "LED",
+          "value": "Power: blue · Protect: red"
+        },
+        {
+          "label": "Protection",
+          "value": "Short circuit, thermal, DC offset, over-voltage"
+        },
+        {
+          "label": "Build and connections",
+          "value": ""
+        },
+        {
+          "label": "Dimensions (W × H × L)",
+          "value": "137 × 69 × 283 mm"
+        },
+        {
+          "label": "PCB size",
+          "value": "279 mm"
+        },
+        {
+          "label": "Power terminal",
+          "value": "4 gauge"
+        },
+        {
+          "label": "Speaker terminal",
+          "value": "8 gauge"
+        },
+        {
+          "label": "Fuse (ATC type)",
+          "value": "20 A × 2"
         },
         {
           "label": "Signal input",
@@ -59,14 +127,6 @@ window.CAELUM_CONTENT = {
           "value": "2 × LEVEL (MIN to MAX): CH1/CH2 and CH3/CH4"
         },
         {
-          "label": "Speaker output",
-          "value": "2 screw terminal blocks, (+) and (−) for each channel"
-        },
-        {
-          "label": "Power terminal",
-          "value": "On the side of the unit"
-        },
-        {
           "label": "Finish",
           "value": "Dark green top, black body, gold-colored badge and screws"
         },
@@ -75,7 +135,7 @@ window.CAELUM_CONTENT = {
           "value": "Slotted bracket feet at all four corners"
         }
       ],
-      "specNote": "Electrical figures from the CAELUM specification sheet; connections and finish described from the unit. Dimensions and weight to be added.",
+      "specNote": "Figures from the CAELUM Astrum feature list; power ratings at 14.4 V. Signal input, gain control, finish and mounting described from the unit.",
       "photos": [
         {
           "src": "img/astrum-front.webp",

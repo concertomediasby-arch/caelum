@@ -56,7 +56,7 @@ function build(el, k, i, t) {
       <h2>${esc(t.name)}</h2>${C.shareBtn(k + '-spec', 'icon')}
       <p class="pdsub">${t.subtitle ? esc(t.subtitle) + ' · ' : ''}Series ${t.n} of ${T.length}</p>
       <div class="sphead"><span>Specifications</span><span class="badge">✓ Official CAELUM data</span></div>
-      ${spec.length ? `<table id="specs" class="spt"><tbody>${spec.map(r => `<tr><th scope="row">${esc(r.label)}</th><td>${esc(r.value)}</td></tr>`).join('')}</tbody></table>`
+      ${spec.length ? `<table id="specs" class="spt"><tbody>${spec.map(r => r.value ? `<tr><th scope="row">${esc(r.label)}</th><td>${esc(r.value)}</td></tr>` : `<tr class="grp"><th colspan="2" scope="rowgroup">${esc(r.label)}</th></tr>`).join('')}</tbody></table>`
         : `<p class="note" id="specs">Specifications for ${esc(t.name)} will be published soon.</p>`}
       ${t.specNote ? `<p class="note">${esc(t.specNote)}</p>` : ''}
       <p class="maker"><span aria-hidden="true">✓</span> Official CAELUM product · made by ${esc(C.contact.company)}, Korea</p>

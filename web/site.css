@@ -451,9 +451,11 @@ th{padding-right:18px}
 .sphead>span:first-child{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
 .sphead .badge{font-size:12px;padding:3px 10px;border-radius:999px;background:rgba(247,199,162,.12);color:var(--hi);border:1px solid rgba(247,199,162,.3)}
 .spt{margin-top:10px;font-size:15px}
-.spt th{color:var(--mute);width:auto;padding-right:16px}
+.spt th{color:var(--mute);width:56%;padding-right:16px}
 .spt td{text-align:right;color:var(--ink)}
 .spt tr:last-child th,.spt tr:last-child td{border-bottom:0}
+.spt tr.grp th{padding-top:22px;color:var(--hi);font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;width:auto}
+.spt tr:first-child.grp th{padding-top:4px}
 .maker{margin:18px -32px -32px;padding:16px 32px;border-top:1px solid var(--line);border-radius:0 0 20px 20px;font-size:14px;color:var(--mute)}
 .maker span{display:inline-grid;place-items:center;width:20px;height:20px;margin-right:6px;border-radius:50%;background:var(--hi);color:#2a160b;font-size:12px}
 @media(max-width:1100px){.pdgrid{grid-template-columns:1fr}.pdinfo{position:static}}
@@ -465,7 +467,7 @@ th{padding-right:18px}
   .pdinfo{padding:22px 18px}
   .sphead{margin:20px -18px 0;padding:20px 18px 0}
   .maker{margin:16px -18px -22px;padding:14px 18px}
-  .spt th{width:44%}
+  .spt th{width:48%}
 }
 @media(max-width:480px){.pdacts{grid-template-columns:1fr}}
 
