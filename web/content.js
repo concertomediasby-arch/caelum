@@ -138,6 +138,15 @@ window.CAELUM_CONTENT = {
       "specNote": "Figures from the CAELUM Astrum feature list; power ratings at 14.4 V. Signal input, gain control, finish and mounting described from the unit.",
       "photos": [
         {
+          "type": "video",
+          "src": "media/astrum-caelum-opening-mxn08sf3.mp4",
+          "poster": "img/astrum-caelum-opening-mxn08sf3-cover.webp",
+          "caption": "",
+          "w": 1920,
+          "h": 1080,
+          "mb": 8.9
+        },
+        {
           "src": "img/astrum-astrum-caelum-4-mxmz6ewf.webp",
           "caption": "",
           "scene": false,
