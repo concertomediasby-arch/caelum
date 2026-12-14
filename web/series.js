@@ -15,6 +15,27 @@ function build(el, k, i, t) {
   const photos = (t.photos || []).filter(p => p && p.src).map(p => ({src: p.src, c: p.caption || '', scene: !!p.scene, video: p.type === 'video', poster: p.poster || ''}));
   const spec = (t.spec || []).filter(r => r && (r.label || r.value));
   const product = spec.length > 0 || photos.length > 0;
+
+  // Specification layouts (on trial, chosen with the "Spec layout" picker; kept per device)
+  const SP_LAYOUTS = ['Long list', 'Tabs', 'Two columns', 'Accordion', 'Tiles', 'Fit to screen'];
+  const qsp = +new URLSearchParams(location.search).get('sp');
+  let SP = qsp >= 1 && qsp <= SP_LAYOUTS.length ? qsp : (+localStorage.getItem('caelum-spec-layout') || 1);
+  if (!(SP >= 1 && SP <= SP_LAYOUTS.length)) SP = 1;
+  // the rows split into their groups (a row with a label and no value starts a group)
+  const groups = [];
+  spec.forEach(r => {
+    if (!r.value) groups.push({name: r.label, rows: []});
+    else { if (!groups.length) groups.push({name: 'Specifications', rows: []}); groups[groups.length - 1].rows.push(r); }
+  });
+  const dl = rows => `<dl class="spl">${rows.map(r => `<div><dt>${esc(r.label)}</dt><dd>${esc(r.value)}</dd></div>`).join('')}</dl>`;
+  const specHTML = n => {
+    if (n === 2) return `<div class="sptabs" role="tablist">${groups.map((g, i) => `<button type="button" role="tab" id="spt${i}" aria-controls="spp${i}" aria-selected="${i === 0}">${esc(g.name)} <small>${g.rows.length}</small></button>`).join('')}</div>
+${groups.map((g, i) => `<div class="sppane" role="tabpanel" id="spp${i}" aria-labelledby="spt${i}"${i ? ' hidden' : ''}>${dl(g.rows)}</div>`).join('')}`;
+    if (n === 4) return groups.map((g, i) => `<details class="spacc"${i ? '' : ' open'}><summary>${esc(g.name)} <small>${g.rows.length}</small></summary>${dl(g.rows)}</details>`).join('');
+    if (n === 5) return groups.map(g => `<section class="sptile"><h3>${esc(g.name)}</h3><div class="tiles">${g.rows.map(r => `<div><span>${esc(r.label)}</span><b>${esc(r.value)}</b></div>`).join('')}</div></section>`).join('');
+    if (n === 3 || n === 6) return groups.map(g => `<section class="spcol"><h3>${esc(g.name)}</h3>${dl(g.rows)}</section>`).join('');
+    return `<table class="spt"><tbody>${spec.map(r => r.value ? `<tr><th scope="row">${esc(r.label)}</th><td>${esc(r.value)}</td></tr>` : `<tr class="grp"><th colspan="2" scope="rowgroup">${esc(r.label)}</th></tr>`).join('')}</tbody></table>`;
+  };
   const stills = photos.filter(p => !p.video);
   const heroSrc = (stills.find(p => p.src === t.heroPhoto) || stills[0] || {}).src || '';
   const heroAlt = ((photos.find(p => p.src === heroSrc) || {}).c) || `CAELUM ${t.name}`;
@@ -38,7 +59,7 @@ function build(el, k, i, t) {
   // The gallery and specifications live in a full-screen page that only opens from
   // the Specification button; it is a history step, so Back and Close shut it
   const detail = product ? `
-<dialog class="specdlg" id="specdlg" aria-label="${esc(t.name)} specifications">
+<dialog class="specdlg" id="specdlg" data-sp="${SP}" aria-label="${esc(t.name)} specifications">
 <button class="btn x" id="specx" type="button">Close</button>
 <section class="detail pd" id="detail">
   <div class="wrap pdgrid${photos.length ? '' : ' nophoto'}">
@@ -58,13 +79,14 @@ function build(el, k, i, t) {
       <h2>${esc(t.name)}</h2>${C.shareBtn(k + '-spec', 'icon')}<a class="btn edonly" href="../editor/#${k}/spec">Edit specifications</a>
       ${t.subtitle ? `<p class="pdsub">${esc(t.subtitle)}</p>` : ''}
       <div class="sphead"><span>Specifications</span><span class="badge">✓ Official CAELUM data</span></div>
-      ${spec.length ? `<table id="specs" class="spt"><tbody>${spec.map(r => r.value ? `<tr><th scope="row">${esc(r.label)}</th><td>${esc(r.value)}</td></tr>` : `<tr class="grp"><th colspan="2" scope="rowgroup">${esc(r.label)}</th></tr>`).join('')}</tbody></table>`
+      ${spec.length ? `<div class="spwrap" id="specs">${specHTML(SP)}</div>`
         : `<p class="note" id="specs">Specifications for ${esc(t.name)} will be published soon.</p>`}
       ${t.specNote ? `<p class="note">${esc(t.specNote)}</p>` : ''}
       <p class="maker"><span aria-hidden="true">✓</span> Official CAELUM product · made by ${esc(C.contact.company)}, Korea</p>
     </aside>
   </div>
 </section>
+${spec.length ? `<div class="hp spick"><button type="button" id="spbtn" aria-expanded="false" aria-controls="splist"><b id="spnum">${SP}</b>Spec layout</button><div id="splist" hidden>${SP_LAYOUTS.map((n, i) => `<button type="button" data-sp="${i + 1}" aria-pressed="${i + 1 === SP}"><b>${i + 1}</b>${n}</button>`).join('')}</div></div>` : ''}
 </dialog>` : `
 <section class="detail soon" id="detail">
   <div class="wrap dgrid">
@@ -117,6 +139,22 @@ function build(el, k, i, t) {
       close(refocus) { viewer(null); const pv = $('pdvid'); if (pv) pv.pause(); if (sd.open) sd.close(); if (refocus) $('specbtn').focus({preventScroll: true}); }
     };
     $('specbtn').addEventListener('click', () => C.router.open('spec'));
+    // spec layout picker (trial) and the tabs of layout 2
+    const spw = $('specs'), spl = $('splist');
+    if (spl) {
+      const setSP = n => {
+        SP = n; localStorage.setItem('caelum-spec-layout', n);
+        sd.dataset.sp = n; spw.innerHTML = specHTML(n); $('spnum').textContent = n;
+        spl.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.sp === n));
+      };
+      $('spbtn').addEventListener('click', () => { spl.hidden = !spl.hidden; $('spbtn').setAttribute('aria-expanded', !spl.hidden); });
+      spl.addEventListener('click', e => { const b = e.target.closest('button[data-sp]'); if (b) { setSP(+b.dataset.sp); spl.hidden = true; $('spbtn').setAttribute('aria-expanded', 'false'); } });
+      spw.addEventListener('click', e => {
+        const tb = e.target.closest('[role=tab]'); if (!tb) return;
+        spw.querySelectorAll('[role=tab]').forEach(b => b.setAttribute('aria-selected', b === tb));
+        spw.querySelectorAll('[role=tabpanel]').forEach(p => { p.hidden = p.id !== tb.getAttribute('aria-controls'); });
+      });
+    }
     // a shared link to <series>.html#specs opens the specification page straight away
     if (location.hash === '#specs') setTimeout(() => C.router.open('spec'), 0);
     $('specx').addEventListener('click', () => C.router.close());
