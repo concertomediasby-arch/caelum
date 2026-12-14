@@ -9,14 +9,14 @@
   // other, drawn as a small solar system: the CAELUM emblem is the sun, each
   // series a planet on its own orbit, Astrum closest, Umbra on the outer edge.
   // r: orbit diameter (% of the system), a: starting angle, t: seconds per turn
-  const ORBIT = {astrum: {r: 42, a: 250, t: 70}, aurora: {r: 58, a: 138, t: 105}, nox: {r: 72, a: 36, t: 150}, umbra: {r: 86, a: 312, t: 210}};
+  const ORBIT = {astrum: {r: 42, a: 250, t: 28}, aurora: {r: 58, a: 138, t: 38}, nox: {r: 72, a: 36, t: 50}, umbra: {r: 86, a: 312, t: 64}};
   C.views.about = {
     title: 'CAELUM: About',
     render(el) {
       // each planet rides an invisible orbit that turns around the sun; the
       // planet turns back the other way at the same pace, so its name stays upright
       const planets = T.map((t, i) => {
-        const o = ORBIT[t.k] || {r: 34 + i * 16, a: i * 90, t: 70 + i * 40};
+        const o = ORBIT[t.k] || {r: 34 + i * 16, a: i * 90, t: 28 + i * 12};
         const st = `--d:${o.r}%;--t:${o.t}s;--o:-${(o.a / 360 * o.t).toFixed(2)}s`;
         return `<div class="orb" style="${st}"><a class="planet p-${t.k}" href="${t.k}.html" aria-label="${t.name}: ${C.esc(t.mean)}">
       <span class="plabel"><img class="copper" src="img/word-${t.k}.webp" alt=""><small>${C.esc(t.mean)}</small></span></a></div>`;
