@@ -440,7 +440,8 @@ ${pageHead('Website', 'Distributors', 'Grouped by region on the Distribution pag
   <input type="text" aria-label="Country" placeholder="Country" value="${esc(d.country)}" data-k="country">
   <input type="text" list="cities" aria-label="City for the map pin (optional)" placeholder="Optional" value="${esc(d.city || '')}" data-k="city">
   <input type="text" aria-label="Company" placeholder="Company" value="${esc(d.company)}" data-k="company">
-  <input class="addr" type="text" aria-label="Address (optional)" placeholder="Address (optional): shown under the company, opens in Google Maps" value="${esc(d.address || '')}" data-k="address">
+  <input class="wa" type="tel" aria-label="WhatsApp (optional)" placeholder="WhatsApp, e.g. +62 812 3456 7890" value="${esc(d.whatsapp || '')}" data-k="whatsapp">
+  <input class="addr" type="text" aria-label="Address (optional)" placeholder="Address (optional): opens in Google Maps" value="${esc(d.address || '')}" data-k="address">
   <span class="tools"><button class="ib" type="button" data-a="up" aria-label="Move up"${i ? '' : ' disabled'}>${IC.up}</button><button class="ib" type="button" data-a="down" aria-label="Move down"${i < list.length - 1 ? '' : ' disabled'}>${IC.down}</button><button class="ib danger" type="button" data-a="del" aria-label="Delete">${IC.del}</button></span>
 </div>`).join('') || '<p class="empty">No distributors yet.</p>';
     };

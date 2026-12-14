@@ -44,6 +44,14 @@
   // Section builders used by the About, Distribution and Contact pages (pages.js)
   // Official distributors, grouped by region (content.js, edited in admin.html)
   C.distributors = C.content.distributors || [];
+  const where = d => [d.city, d.country].filter(Boolean).join(', ');
+  C.distributors.forEach(d => {
+    C.shares['dist-' + d.code] = {title: `CAELUM distributor in ${d.country}: ${d.company}`,
+      text: `Official CAELUM distributor in ${where(d)}: ${d.company}.${d.address ? ' ' + d.address + '.' : ''}`,
+      path: `distribution.html#${d.code}`};
+  });
+  C.mapsUrl = d => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.company + ', ' + d.address)}`;
+  C.waUrl = n => `https://wa.me/${String(n).replace(/\D/g, '')}`;
   // Flags drawn as small SVGs (flag emoji do not show on Windows), 3:2, keyed
   // by ISO country code. A country without one here shows its code instead.
   const FLAGS = {
@@ -65,6 +73,7 @@
     <p class="lead2">Official CAELUM distributors, country by country.</p>
     <div class="shrow">${C.shareBtn('distribution')}</div>
     <div class="mapclip"><div class="worldmap"></div></div>
+    <dialog class="dcard" id="dcard" aria-labelledby="dcname"></dialog>
     <div class="join">
       <div>
         <h2>Your country is not on the map?</h2>
@@ -75,6 +84,17 @@
   </div>
   <div class="wrap line4" aria-hidden="true">${C.tiers.map(t => `<img class="copper" src="img/word-${t.k}.webp" alt="">`).join('')}</div>
 </section>`;
+  };
+  // The card a map label opens: the distributor's WhatsApp, address and a Share button.
+  C.distCard = code => {
+    const d = C.distributors.find(x => x.code === code); if (!d) return '';
+    const esc = v => String(v).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+    const row = (k, label, val, href) => `<a class="dcrow" href="${esc(href)}" target="_blank" rel="noopener">${ic(k, 20)}<span><small>${label}</small>${esc(val)}</span><i aria-hidden="true">↗</i></a>`;
+    return `
+<div class="dctop">${flag(d.code)}<div><p class="dcwhere">${esc(where(d))}</p><h2 id="dcname">${esc(d.company)}</h2><p class="dcrole">Official CAELUM distributor</p></div>
+  <button class="dcx" type="button" id="dcx" aria-label="Close">✕</button></div>
+<div class="dcrows">${d.whatsapp ? row('wa', 'WhatsApp', d.whatsapp, C.waUrl(d.whatsapp)) : ''}${d.address ? row('pin', 'Address · open in Google Maps', d.address, C.mapsUrl(d)) : ''}</div>
+<div class="dcacts">${d.whatsapp ? `<a class="btn solid" href="${esc(C.waUrl(d.whatsapp))}" target="_blank" rel="noopener">Chat on WhatsApp</a>` : ''}${C.shareBtn('dist-' + d.code)}</div>`;
   };
   // World map with a pin for every distributor country and a line from the
   // factory in Incheon to each. The map data (worldmap.js) loads on first use.
@@ -102,7 +122,7 @@
   ${pins.map(o => `<g class="mpin" transform="translate(${o.p[0]} ${o.p[1]})"><circle class="pulse" r="4"/><circle class="core" r="3.4"/></g>`).join('')}
 </svg>
 <div class="mlabel fac${fx > M.w * .78 ? ' left' : ''}" style="${pct(fx, fy)}"><b>Made in Incheon, Korea</b><span>${esc(C.contact.company)}</span></div>
-${pins.map(o => `<a class="mlabel${o.p[0] > M.w * .78 ? ' left' : ''}" href="${o.d.address ? `https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(o.d.company + ', ' + o.d.address)}` : C.ask()}" target="_blank" rel="noopener" style="${pct(o.p[0], o.p[1])}">${flag(o.d.code)}<span><b>${esc(o.d.country)}${o.d.city ? ` <small>· ${esc(o.d.city)}</small>` : ''}</b><span>${esc(o.d.company)}</span></span></a>`).join('')}`;
+${pins.map(o => `<a class="mlabel${o.p[0] > M.w * .78 ? ' left' : ''}" href="distribution.html#${esc(o.d.code)}" data-dist="${esc(o.d.code)}" aria-haspopup="dialog" style="${pct(o.p[0], o.p[1])}">${flag(o.d.code)}<span><b>${esc(o.d.country)}${o.d.city ? ` <small>· ${esc(o.d.city)}</small>` : ''}</b><span>${esc(o.d.company)}</span></span></a>`).join('')}`;
       // on a phone the map is wider than the screen: start with the factory and its partners in view
       const clip = box.parentElement;
       if (clip && clip.scrollWidth > clip.clientWidth) {

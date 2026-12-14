@@ -68,7 +68,29 @@
 
   C.views.distribution = {
     title: 'CAELUM: Distribution',
-    render(el) { el.innerHTML = C.distHTML(); C.drawMap(el.querySelector('.worldmap')); return {labels: {distribution: 'Distribution'}}; }
+    render(el) {
+      el.innerHTML = C.distHTML();
+      C.drawMap(el.querySelector('.worldmap'));
+      // a map label opens its distributor's card; the card is a step in the history,
+      // so Back, the ✕ button, Esc and a click outside all close it the same way
+      const dc = el.querySelector('#dcard');
+      let from = null;
+      const overlays = {dist: {
+        open(code) { from = document.activeElement; dc.innerHTML = C.distCard(code); if (!dc.open) dc.showModal(); },
+        update(code) { dc.innerHTML = C.distCard(code); },
+        close(refocus) { if (dc.open) dc.close(); if (refocus && from && from.isConnected) from.focus({preventScroll: true}); }
+      }};
+      el.addEventListener('click', e => {
+        const a = e.target.closest('[data-dist]');
+        if (a) { e.preventDefault(); C.router.open('dist', a.dataset.dist); return; }
+        if (e.target.closest('#dcx') || e.target === dc) C.router.close();
+      });
+      dc.addEventListener('cancel', e => { e.preventDefault(); C.router.close(); });
+      // a shared link to distribution.html#ID opens that distributor's card
+      const h = decodeURIComponent(location.hash.slice(1)).toUpperCase();
+      if (C.distributors.some(d => d.code === h)) setTimeout(() => C.router.open('dist', h), 0);
+      return {labels: {distribution: 'Distribution'}, overlays};
+    }
   };
 
   C.views.contact = {

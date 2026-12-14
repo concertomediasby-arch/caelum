@@ -599,3 +599,26 @@ a.mlabel:hover{box-shadow:0 0 0 1px var(--hi),0 10px 30px -12px rgba(0,0,0,.7)}
 .dlist .company .addr{display:block;margin-top:6px;font-size:14px;color:var(--mute);text-decoration:none;line-height:1.45}
 .dlist .company .addr:hover{color:var(--hi);text-decoration:underline}
 .mlabel b small{font-size:.82em;color:var(--mute)}
+
+/* distributor card, opened from a map label */
+.dcard{width:min(460px,calc(100vw - 32px));margin:auto;padding:22px;border:1px solid var(--line);border-radius:20px;background:#0a1430;color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.dcard::backdrop{background:rgba(2,6,16,.7);backdrop-filter:blur(4px)}
+.dcard[open]{animation:dcin .35s ease-out}
+@keyframes dcin{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.dctop{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:start}
+.dctop .flag{width:42px;height:28px;margin-top:4px;border-radius:4px;box-shadow:0 0 0 1px rgba(247,199,162,.35)}
+.dcwhere{margin:0;color:var(--hi);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.dcard h2{margin:4px 0 2px;font-weight:300;font-size:24px;line-height:1.2}
+.dcrole{margin:0;color:var(--mute);font-size:14px}
+.dcx{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:14px;cursor:pointer}
+.dcx:hover{border-color:var(--hi);color:var(--hi)}
+.dcrows{display:grid;gap:10px;margin:20px 0}
+.dcrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border:1px solid rgba(247,199,162,.18);border-radius:14px;color:var(--ink);text-decoration:none;transition:border-color .2s,background .2s}
+.dcrow:hover{border-color:var(--hi);background:rgba(247,199,162,.06)}
+.dcrow .ico{color:var(--hi)}
+.dcrow small{display:block;color:var(--mute);font-size:12px;letter-spacing:.04em;margin-bottom:2px}
+.dcrow span{font-size:15px;line-height:1.45}
+.dcrow i{font-style:normal;color:var(--mute)}
+.dcacts{display:flex;flex-wrap:wrap;gap:10px}
+.mlabel[data-dist]{cursor:pointer}
+@media(prefers-reduced-motion:reduce){.dcard[open]{animation:none}}
