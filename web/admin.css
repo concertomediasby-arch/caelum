@@ -59,7 +59,6 @@ main{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:calc(100v
 .side button:hover{background:rgba(148,163,196,.08);color:var(--ink)}
 .side button[aria-current]{background:rgba(242,194,157,.1);color:var(--ink)}
 .side button[aria-current]::before{content:"";position:absolute;left:-12px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--hi)}
-.side button i{width:12px;height:12px;margin:0 2px;border-radius:50%;flex:none}
 .side button svg{color:var(--dim)}
 .side button[aria-current] svg{color:var(--hi)}
 .side button .mark{margin-left:auto;width:7px;height:7px;border-radius:50%;background:var(--hi)}

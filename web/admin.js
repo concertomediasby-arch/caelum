@@ -19,7 +19,6 @@
   const $ = id => document.getElementById(id);
   const esc = C.esc;
   const clone = o => JSON.parse(JSON.stringify(o));
-  const SKY = {astrum: '#2b66ae', aurora: '#d29d85', nox: '#123869', umbra: '#000'};
   const svg = d => `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const IC = {
     up: svg('<path d="m6 15 6-6 6 6"/>'), down: svg('<path d="m6 9 6 6 6-6"/>'),
@@ -29,6 +28,7 @@
     plus: svg('<path d="M12 5v14M5 12h14"/>'), img: svg('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>'),
     globe: svg('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'),
     mail: svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'),
+    box: svg('<rect x="3" y="7" width="18" height="11" rx="2"/><path d="M7 11h2M11 11h2M7 14h10"/>'),
     key: svg('<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/>')
   };
   // page header: breadcrumb, title, subtitle and a link to the page on the website
@@ -181,7 +181,7 @@
 
   // ---------- navigation ----------
   const renderSide = () => {
-    $('side').innerHTML = `<h3>Series</h3>${doc.series.map(s => `<button type="button" data-s="${s.k}"><i style="background:${SKY[s.k] || '#888'};box-shadow:0 0 0 1px rgba(247,199,162,.6)"></i>${esc(s.name)}<span class="mark" hidden></span></button>`).join('')}
+    $('side').innerHTML = `<h3>Series</h3>${doc.series.map(s => `<button type="button" data-s="${s.k}">${IC.box}${esc(s.name)}<span class="mark" hidden></span></button>`).join('')}
 <h3>Website</h3><button type="button" data-s="distributors">${IC.globe}Distributors<span class="mark" hidden></span></button><button type="button" data-s="contact">${IC.mail}Contact<span class="mark" hidden></span></button>${token ? `
 <h3>Editor</h3><button type="button" data-s="access">${IC.key}Access code</button>` : ''}
 <div class="sfoot"><a href="index.html" target="_blank" rel="noopener">${IC.ext} Open the website</a>${user ? `<p class="who"><span class="av">${esc(user[0].toUpperCase())}</span><span>${esc(user)}<small>Can publish</small></span></p>` : '<p class="who"><small>Not signed in: changes cannot be published</small></p>'}</div>`;
