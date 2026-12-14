@@ -70,7 +70,7 @@
     <div class="region">
       <h2>${esc(r)}</h2>
       <ul class="dlist">${C.distributors.filter(d => d.region === r).map(d => `
-        <li id="dl-${esc(d.code)}">${flag(d.code)}<span class="country">${esc(d.country)}</span><span class="company">${esc(d.company)}${d.address ? `<a class="addr" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(d.company + ', ' + d.address)}" target="_blank" rel="noopener">${esc(d.address)}</a>` : ''}</span><span class="role">Official distributor</span></li>`).join('')}
+        <li id="dl-${esc(d.code)}">${flag(d.code)}<span class="country">${esc(d.country)}</span><span class="company">${esc(d.company)}${d.address ? `<a class="addr" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(d.company + ', ' + d.address)}" target="_blank" rel="noopener">${esc(d.address)}</a>` : ''}</span></li>`).join('')}
       </ul>
     </div>`).join('')}
     <div class="join">
