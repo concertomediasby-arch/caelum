@@ -9,6 +9,7 @@
   const API = 'https://api.github.com';
   const HEAD = '// CAELUM site content: series texts, prices, specifications, photos, contact and\n// distributors. Written by the editor (admin.html); it can also be edited by hand,\n// as long as everything after "window.CAELUM_CONTENT = " stays valid JSON.\n';
   const MAX_SIDE = 1600;            // longest side of an uploaded photo, in pixels
+  const MAX_VIDEO_MB = 50;          // GitHub takes files up to 100 MB; smaller keeps the site fast
   const DRAFT_KEY = 'caelum-editor-draft', TOKEN_KEY = 'caelum-gh-token';
   // Access code: on this device only, the GitHub token is kept encrypted with a
   // code, so signing in needs the code alone. The token never leaves the browser.
@@ -25,6 +26,7 @@
     left: svg('<path d="m15 6-6 6 6 6"/>'), right: svg('<path d="m9 6 6 6-6 6"/>'),
     del: svg('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/>'),
     ext: svg('<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>'),
+    video: svg('<rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/>'),
     plus: svg('<path d="M12 5v14M5 12h14"/>'), img: svg('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>'),
     globe: svg('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'),
     mail: svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'),
@@ -297,15 +299,15 @@ ${pageHead('Series', `${esc(s.name)} <img class="word" src="img/word-${k}.webp" 
 
   function renderPhotos(s) {
     const box = $('photos');
-    box.innerHTML = s.photos.map((ph, i) => `<div class="ph${ph.scene ? ' scene' : ''}${s.heroPhoto === ph.src ? ' hero' : ''}" data-i="${i}">
-  <div class="img"><img src="${esc(imgUrl(ph.src))}" alt="">${i === 0 ? '<span class="tag">First in gallery</span>' : ''}${pending.has('web/' + ph.src) ? '<span class="tag new">New</span>' : ''}</div>
+    box.innerHTML = s.photos.map((ph, i) => { const vid = ph.type === 'video'; return `<div class="ph${ph.scene || vid ? ' scene' : ''}${vid ? ' vid' : ''}${s.heroPhoto === ph.src ? ' hero' : ''}" data-i="${i}">
+  <div class="img">${vid ? `<video src="${esc(imgUrl(ph.src))}" poster="${esc(imgUrl(ph.poster || ''))}" preload="metadata" muted playsinline controls></video>` : `<img src="${esc(imgUrl(ph.src))}" alt="">`}${i === 0 ? '<span class="tag">First in gallery</span>' : ''}${pending.has('web/' + ph.src) ? '<span class="tag new">New</span>' : ''}</div>
   <div class="body">
-    <textarea aria-label="Caption for photo ${i + 1}" placeholder="Caption" data-k="caption">${esc(ph.caption)}</textarea>
-    <label><input type="radio" name="hero" data-k="hero"${s.heroPhoto === ph.src ? ' checked' : ''}> Main photo at the top</label>
-    <label><input type="checkbox" data-k="scene"${ph.scene ? ' checked' : ''}> Keep background (car or room photo)</label>
-    <div class="tools"><span><button class="ib" type="button" data-a="up" aria-label="Move photo ${i + 1} earlier"${i ? '' : ' disabled'}>${IC.left}</button><button class="ib" type="button" data-a="down" aria-label="Move photo ${i + 1} later"${i < s.photos.length - 1 ? '' : ' disabled'}>${IC.right}</button></span><button class="ib danger" type="button" data-a="del" aria-label="Remove photo ${i + 1}">${IC.del}</button></div>
+    <textarea aria-label="Caption for item ${i + 1}" placeholder="Caption" data-k="caption">${esc(ph.caption)}</textarea>
+    ${vid ? `<p class="vmeta">${IC.video} Video${ph.mb ? ` · ${ph.mb} MB` : ''}</p><p class="hint">Plays in the gallery with its sound, starting from this cover frame.</p>` : `<label><input type="radio" name="hero" data-k="hero"${s.heroPhoto === ph.src ? ' checked' : ''}> Main photo at the top</label>
+    <label><input type="checkbox" data-k="scene"${ph.scene ? ' checked' : ''}> Keep background (car or room photo)</label>`}
+    <div class="tools"><span><button class="ib" type="button" data-a="up" aria-label="Move photo ${i + 1} earlier"${i ? '' : ' disabled'}>${IC.left}</button><button class="ib" type="button" data-a="down" aria-label="Move photo ${i + 1} later"${i < s.photos.length - 1 ? '' : ' disabled'}>${IC.right}</button></span><button class="ib danger" type="button" data-a="del" aria-label="Remove item ${i + 1}">${IC.del}</button></div>
   </div>
-</div>`).join('') + `<label class="drop" id="drop"><input type="file" id="file" accept="image/png,image/jpeg,image/webp" multiple hidden><span class="dropic">${IC.img}</span><span><b>Add photos</b><br>Click or drop PNG, JPG or WebP files</span><small class="hint">Resized to ${MAX_SIDE} px and saved as WebP</small></label>`;
+</div>`; }).join('') + `<label class="drop" id="drop"><input type="file" id="file" accept="image/png,image/jpeg,image/webp,video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov" multiple hidden><span class="dropic">${IC.img}</span><span><b>Add photos or videos</b><br>Click or drop PNG, JPG or WebP photos, or MP4 videos</span><small class="hint">Photos are resized to ${MAX_SIDE} px. Videos up to ${MAX_VIDEO_MB} MB, MP4 (H.264) plays everywhere.</small></label>`;
     setCount('sec-photos', s.photos.length);
     box.oninput = e => { const c = e.target.closest('.ph'); if (!c || e.target.dataset.k !== 'caption') return; s.photos[+c.dataset.i].caption = e.target.value; changed(); };
     box.onchange = e => {
@@ -319,11 +321,12 @@ ${pageHead('Series', `${esc(s.name)} <img class="word" src="img/word-${k}.webp" 
       const b = e.target.closest('button[data-a]'); if (!b) return;
       const i = +b.closest('.ph').dataset.i, a = b.dataset.a;
       if (a === 'del') {
-        const ok = await ask('Remove this photo?', 'It disappears from the website when you publish. You can add it again later.', 'Remove', 'Keep');
+        const what = s.photos[i].type === 'video' ? 'video' : 'photo';
+        const ok = await ask(`Remove this ${what}?`, 'It disappears from the website when you publish. You can add it again later.', 'Remove', 'Keep');
         if (!ok) return;
         const [gone] = s.photos.splice(i, 1);
-        if (s.heroPhoto === gone.src) s.heroPhoto = s.photos[0] ? s.photos[0].src : '';
-        if (pending.has('web/' + gone.src)) { URL.revokeObjectURL(pending.get('web/' + gone.src).url); pending.delete('web/' + gone.src); }
+        if (s.heroPhoto === gone.src) { const p0 = s.photos.find(p => p.type !== 'video'); s.heroPhoto = p0 ? p0.src : ''; }
+        [gone.src, gone.poster].filter(Boolean).forEach(src => { if (pending.has('web/' + src)) { URL.revokeObjectURL(pending.get('web/' + src).url); pending.delete('web/' + src); } });
       }
       if (a === 'up' && i > 0) [s.photos[i - 1], s.photos[i]] = [s.photos[i], s.photos[i - 1]];
       if (a === 'down' && i < s.photos.length - 1) [s.photos[i + 1], s.photos[i]] = [s.photos[i], s.photos[i + 1]];
@@ -333,7 +336,7 @@ ${pageHead('Series', `${esc(s.name)} <img class="word" src="img/word-${k}.webp" 
     file.onchange = () => { addFiles(s, [...file.files]); file.value = ''; };
     drop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); };
     drop.ondragleave = () => drop.classList.remove('over');
-    drop.ondrop = e => { e.preventDefault(); drop.classList.remove('over'); addFiles(s, [...e.dataTransfer.files].filter(f => /^image\//.test(f.type))); };
+    drop.ondrop = e => { e.preventDefault(); drop.classList.remove('over'); addFiles(s, [...e.dataTransfer.files].filter(f => /^(image|video)\//.test(f.type) || /\.(mp4|webm|mov)$/i.test(f.name))); };
   }
 
   // resize in the browser and encode as WebP (PNG/JPEG where WebP is not available)
@@ -350,17 +353,50 @@ ${pageHead('Series', `${esc(s.name)} <img class="word" src="img/word-${k}.webp" 
     if (!blob || blob.type !== 'image/webp') { const png = file.type === 'image/png'; blob = await enc(png ? 'image/png' : 'image/jpeg'); ext = png ? 'png' : 'jpg'; }
     return {blob, w, h, ext};
   };
+  // a video is uploaded as it is; its cover is the frame at one second, as WebP.
+  // A browser that cannot draw the frame cannot play the file either.
+  const prepareVideo = file => new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), v = document.createElement('video');
+    let done = false;
+    const fail = () => { if (done) return; done = true; URL.revokeObjectURL(url); rej(new Error('unplayable')); };
+    v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = url;
+    v.onerror = fail; setTimeout(fail, 20000);
+    v.onloadedmetadata = () => { if (!v.videoWidth) return fail(); v.currentTime = Math.min(1, (v.duration || 2) / 3); };
+    v.onseeked = async () => {
+      if (done) return;
+      const k = Math.min(1, MAX_SIDE / Math.max(v.videoWidth, v.videoHeight));
+      const w = Math.round(v.videoWidth * k), h = Math.round(v.videoHeight * k);
+      const cv = document.createElement('canvas'); cv.width = w; cv.height = h; cv.getContext('2d').drawImage(v, 0, 0, w, h);
+      let poster = await new Promise(r => cv.toBlob(r, 'image/webp', 0.82)), pext = 'webp';
+      if (!poster || poster.type !== 'image/webp') { poster = await new Promise(r => cv.toBlob(r, 'image/jpeg', 0.85)); pext = 'jpg'; }
+      done = true;
+      res({url, w: v.videoWidth, h: v.videoHeight, poster, pext, ext: (file.name.match(/\.(mp4|webm|mov)$/i) || ['', file.type === 'video/webm' ? 'webm' : 'mp4'])[1].toLowerCase()});
+    };
+  });
   const slug = n => n.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'photo';
   async function addFiles(s, files) {
     if (!files.length) return;
-    toast(`Preparing ${files.length} photo${files.length > 1 ? 's' : ''}…`);
+    toast(`Preparing ${files.length} file${files.length > 1 ? 's' : ''}…`);
     for (const f of files) {
+      if (/^video\//.test(f.type) || /\.(mp4|webm|mov)$/i.test(f.name)) {
+        const mb = f.size / 1048576;
+        if (mb > MAX_VIDEO_MB) { toast(`${f.name} is ${mb.toFixed(0)} MB. Videos can be up to ${MAX_VIDEO_MB} MB: export it smaller, for example 1080p MP4.`); continue; }
+        try {
+          const v = await prepareVideo(f);
+          const base = `${s.k}-${slug(f.name)}-${Date.now().toString(36)}`;
+          const src = `media/${base}.${v.ext}`, poster = `img/${base}-cover.${v.pext}`;
+          pending.set('web/' + src, {blob: f, url: v.url, w: v.w, h: v.h});
+          pending.set('web/' + poster, {blob: v.poster, url: URL.createObjectURL(v.poster), w: v.w, h: v.h});
+          s.photos.push({type: 'video', src, poster, caption: '', w: v.w, h: v.h, mb: +mb.toFixed(1)});
+        } catch (e) { toast(`${f.name} cannot be played in a browser. Export it as MP4 (H.264) and add it again.`); }
+        continue;
+      }
       try {
         const {blob, w, h, ext} = await prepare(f);
         const src = `img/${s.k}-${slug(f.name)}-${Date.now().toString(36)}.${ext}`;
         pending.set('web/' + src, {blob, url: URL.createObjectURL(blob), w, h});
         s.photos.push({src, caption: '', scene: false, w, h});
-        if (!s.heroPhoto) s.heroPhoto = src;
+        if (!s.heroPhoto || !s.photos.some(p => p.src === s.heroPhoto && p.type !== 'video')) s.heroPhoto = src;
       } catch (e) { toast(`Could not read ${f.name}`); }
     }
     renderPhotos(s); changed(); liveHints();
@@ -455,7 +491,9 @@ ${pageHead('Website', 'Contact', 'Every “Distribution inquiry” and price but
     });
     if (!same(doc.distributors, base.distributors)) out.push('Distributors');
     if (!same(doc.contact, base.contact)) out.push('Contact');
-    if (pending.size) out.push(`${pending.size} new photo${pending.size > 1 ? 's' : ''} to upload`);
+    const nv = [...pending.keys()].filter(k => k.startsWith('web/media/')).length, np = pending.size - 2 * nv;
+    if (np) out.push(`${np} new photo${np > 1 ? 's' : ''} to upload`);
+    if (nv) out.push(`${nv} new video${nv > 1 ? 's' : ''} to upload`);
     return out;
   };
 
@@ -510,7 +548,7 @@ ${pageHead('Website', 'Contact', 'Every “Distribution inquiry” and price but
       if (!go) throw Object.assign(new Error('Cancelled'), {quiet: true});
     }
     // only photos still used are uploaded
-    const used = new Set(doc.series.flatMap(s => (s.photos || []).map(p => 'web/' + p.src)));
+    const used = new Set(doc.series.flatMap(s => (s.photos || []).flatMap(p => [p.src, p.poster].filter(Boolean).map(x => 'web/' + x))));
     const files = [];
     for (const [path, p] of pending) if (used.has(path)) files.push({path, b64: await blob64(p.blob)});
     const cfile = {path: CONTENT_PATH, b64: b64(serialize(doc))};
@@ -526,8 +564,8 @@ ${pageHead('Website', 'Contact', 'Every “Distribution inquiry” and price but
     if (!token) { showGate(); return; }
     const d = $('pubdlg'), probs = problems(), sum = summary();
     $('pubbody').innerHTML = `<p>These changes go live on the website:</p><ul>${sum.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${probs.length ? `<p class="err">Please fix first:</p><ul>${probs.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`;
-    const names = sum.filter(x => !/new photo/.test(x)).map(x => x.split(':')[0]);
-    $('pubmsg').value = `Editor: update ${names.join(', ') || 'photos'}`;
+    const names = sum.filter(x => !/^\d+ new /.test(x)).map(x => x.split(':')[0]);
+    $('pubmsg').value = `Editor: update ${names.join(', ') || 'media'}`;
     $('puberr').textContent = '';
     $('pubgo').disabled = probs.length > 0; $('pubgo').innerHTML = 'Publish to the website';
     d.showModal();
@@ -554,7 +592,10 @@ ${pageHead('Website', 'Contact', 'Every “Distribution inquiry” and price but
     let inlined = true;
     for (const s of copy.series) for (const p of s.photos || []) {
       const pend = pending.get('web/' + p.src);
-      if (pend) { const url = await blobUrl64(pend.blob); if (s.heroPhoto === p.src) s.heroPhoto = url; p.src = url; }
+      // a new video plays from this editor's memory (same site), so it is not copied
+      if (pend) { const url = p.type === 'video' ? pend.url : await blobUrl64(pend.blob); if (s.heroPhoto === p.src) s.heroPhoto = url; p.src = url; }
+      const pp = p.poster && pending.get('web/' + p.poster);
+      if (pp) p.poster = await blobUrl64(pp.blob);
     }
     try { localStorage.setItem('caelum-preview', JSON.stringify(copy)); }
     catch (e) {

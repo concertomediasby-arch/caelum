@@ -150,6 +150,12 @@ input[type=checkbox],input[type=radio]{accent-color:var(--cu);width:15px;height:
 .ph.scene .img img{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:cover}
 .ph .tag{position:absolute;top:8px;left:8px;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:500;background:rgba(7,11,23,.82);color:var(--hi);backdrop-filter:blur(6px)}
 .ph .tag.new{left:auto;right:8px;color:var(--ok)}
+.ph .tag.kind{top:auto;bottom:8px;display:flex;align-items:center;gap:6px;color:var(--ink)}
+.ph .tag.kind svg{width:14px;height:14px;color:var(--hi)}
+.ph.vid .img video{width:100%;height:100%;object-fit:contain;background:#000}
+.ph .body .hint{margin:0}
+.vmeta{display:flex;align-items:center;gap:6px;margin:0;font-size:12.5px;font-weight:500;color:var(--ink)}
+.vmeta svg{width:15px;height:15px;color:var(--hi)}
 .ph .body{padding:12px;display:grid;gap:10px}
 .ph textarea{min-height:56px;font-size:13px}
 .ph label{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);cursor:pointer}

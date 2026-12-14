@@ -12,10 +12,11 @@ function build(el, k, i, t) {
   // Everything below comes from content.js (edited in admin.html). A series with
   // specifications or photos gets the product layout: price, Specification page
   // and photo gallery. One without either shows "details coming soon".
-  const photos = (t.photos || []).filter(p => p && p.src).map(p => ({src: p.src, c: p.caption || '', scene: !!p.scene}));
+  const photos = (t.photos || []).filter(p => p && p.src).map(p => ({src: p.src, c: p.caption || '', scene: !!p.scene, video: p.type === 'video', poster: p.poster || ''}));
   const spec = (t.spec || []).filter(r => r && (r.label || r.value));
   const product = spec.length > 0 || photos.length > 0;
-  const heroSrc = t.heroPhoto || (photos[0] && photos[0].src) || '';
+  const stills = photos.filter(p => !p.video);
+  const heroSrc = (stills.find(p => p.src === t.heroPhoto) || stills[0] || {}).src || '';
   const heroAlt = ((photos.find(p => p.src === heroSrc) || {}).c) || `CAELUM ${t.name}`;
 
   const heading = `<h1 class="hword"><img class="word copper" src="img/word-${k}.webp" alt="${esc(t.name.toUpperCase())}"></h1>`;
@@ -44,6 +45,7 @@ function build(el, k, i, t) {
     ${photos.length ? `<div class="pdgal">
       <div class="pdstage" id="pdstage" tabindex="0" aria-roledescription="carousel" aria-label="${esc(t.name)} photos">
         <button class="pdimg" type="button" id="pdopen" aria-label="Open the photo full screen"><img id="pdimg" alt=""></button>
+        <video class="pdvid" id="pdvid" controls playsinline preload="metadata" hidden></video>
         <button class="pdnav prev" type="button" id="pdp" aria-label="Previous photo">‹</button>
         <button class="pdnav nextp" type="button" id="pdn" aria-label="Next photo">›</button>
         <span class="pdcount" id="pdcount" aria-live="polite"></span>
@@ -80,7 +82,7 @@ function build(el, k, i, t) {
   const viewer = `
 <dialog class="lb" id="lb" aria-label="${esc(t.name)} photo viewer">
   <button class="btn x" id="lbx" type="button">Close</button>
-  <figure><img id="lbimg" alt=""><figcaption><span id="lbcap"></span><small id="lbn"></small></figcaption></figure>
+  <figure><img id="lbimg" alt=""><video id="lbvid" controls playsinline preload="metadata" hidden></video><figcaption><span id="lbcap"></span><small id="lbn"></small></figcaption></figure>
   <button class="btn lbnav prev" id="lbp" type="button" aria-label="Previous photo">‹</button><button class="btn lbnav nextp" id="lbnx" type="button" aria-label="Next photo">›</button>
 </dialog>`;
 
@@ -95,21 +97,24 @@ function build(el, k, i, t) {
     let cur = 0;
     const show = n => {
       cur = (n + photos.length) % photos.length;
-      const p = photos[cur];
-      $('lbimg').src = p.src; $('lbimg').alt = p.c || `${t.name} photo ${cur + 1}`;
-      lb.classList.toggle('scene', !!p.scene);
+      const p = photos[cur], lv = $('lbvid'), li = $('lbimg');
+      lv.pause();
+      li.hidden = p.video; lv.hidden = !p.video;
+      if (p.video) { if (lv.getAttribute('src') !== p.src) { lv.src = p.src; lv.poster = p.poster; } li.removeAttribute('src'); }
+      else { li.src = p.src; li.alt = p.c || `${t.name} photo ${cur + 1}`; lv.removeAttribute('src'); lv.load(); }
+      lb.classList.toggle('scene', !!p.scene || p.video);
       $('lbcap').textContent = p.c || '';
       $('lbn').textContent = `${cur + 1} / ${photos.length}`;
     };
     const viewer = n => {
       if (!lb) return;
-      if (n === null || n === undefined) { if (lb.open) { lb.close(); $('pdopen').focus({preventScroll: true}); } return; }
+      if (n === null || n === undefined) { if (lb.open) { $('lbvid').pause(); lb.close(); $('pdopen').focus({preventScroll: true}); } return; }
       show(+n); if (!lb.open) lb.showModal();
     };
     overlays.spec = {
       open(n) { if (!sd.open) { sd.showModal(); sd.scrollTop = 0; } viewer(n); },
       update(n) { viewer(n); },
-      close(refocus) { viewer(null); if (sd.open) sd.close(); if (refocus) $('specbtn').focus({preventScroll: true}); }
+      close(refocus) { viewer(null); const pv = $('pdvid'); if (pv) pv.pause(); if (sd.open) sd.close(); if (refocus) $('specbtn').focus({preventScroll: true}); }
     };
     $('specbtn').addEventListener('click', () => C.router.open('spec'));
     // a shared link to <series>.html#specs opens the specification page straight away
@@ -135,12 +140,17 @@ function build(el, k, i, t) {
   if (stage && photos.length) {
     const pimg = $('pdimg'), thumbs = $('thumbs');
     let pc = 0;
-    thumbs.innerHTML = photos.map((p, n) => `<button type="button" data-n="${n}" aria-label="Photo ${n + 1}: ${(p.c || '').replace(/"/g, '&quot;')}"><img src="${p.src}" alt="" loading="lazy"></button>`).join('');
+    const pvid = $('pdvid');
+    thumbs.innerHTML = photos.map((p, n) => `<button type="button" data-n="${n}"${p.video ? ' class="tv"' : ''} aria-label="${p.video ? 'Video' : 'Photo'} ${n + 1}: ${(p.c || '').replace(/"/g, '&quot;')}"><img src="${p.video ? p.poster : p.src}" alt="" loading="lazy"></button>`).join('');
     const showP = n => {
       pc = (n + photos.length) % photos.length;
       const p = photos[pc];
-      pimg.src = p.src; pimg.alt = p.c || `${t.name} photo ${pc + 1}`;
+      pvid.pause();
+      $('pdopen').hidden = p.video; pvid.hidden = !p.video;
+      if (p.video) { if (pvid.getAttribute('src') !== p.src) { pvid.src = p.src; pvid.poster = p.poster; } }
+      else { pimg.src = p.src; pimg.alt = p.c || `${t.name} photo ${pc + 1}`; if (pvid.getAttribute('src')) { pvid.removeAttribute('src'); pvid.load(); } }
       stage.classList.toggle('scene', !!p.scene);
+      stage.classList.toggle('isvid', p.video);
       $('pdcount').textContent = `${pc + 1} / ${photos.length}`;
       $('pdcap').textContent = p.c || '';
       thumbs.querySelectorAll('button').forEach((b, i) => b.toggleAttribute('aria-current', i === pc));

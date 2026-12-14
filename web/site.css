@@ -521,3 +521,12 @@ html.editing .sharebox{z-index:70}
 .edonly{display:none!important}
 html.editing .edonly{display:inline-flex!important}
 .pdinfo .edonly{margin:10px 0 0;min-height:34px;font-size:13px}
+
+/* videos in the product gallery and the viewer */
+.pdvid{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;border:0}
+.pdstage.isvid .pdcount{bottom:auto;top:16px}
+.pdstage.isvid .pdnav{top:42%}
+.thumbs button.tv{position:relative}
+.thumbs button.tv::after{content:"";position:absolute;left:50%;top:50%;width:26px;height:26px;transform:translate(-50%,-50%);border-radius:50%;background:rgba(3,10,28,.75) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7v10l8-5z' fill='%23f7c7a2'/%3E%3C/svg%3E") center/16px no-repeat;box-shadow:0 0 0 1px rgba(247,199,162,.5)}
+.thumbs button.tv img{object-fit:cover}
+.lb video{width:100%;max-height:78vh;border-radius:12px;background:#000}
