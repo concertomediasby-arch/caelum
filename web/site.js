@@ -74,13 +74,6 @@
     <div class="shrow">${C.shareBtn('distribution')}</div>
     <div class="mapclip"><div class="worldmap"></div></div>
     <dialog class="dcard" id="dcard" aria-labelledby="dcname"></dialog>
-    <div class="join">
-      <div>
-        <h2>Your country is not on the map?</h2>
-        <p>CAELUM is looking for distribution partners in more countries. All four series are made by ${C.contact.company} in Incheon, Korea; talk directly with ${C.contact.person} at the factory.</p>
-      </div>
-      <div class="cta"><a class="btn solid ask" href="${C.ask()}" target="_blank" rel="noopener">Distribution inquiry</a><a class="btn" href="mailto:${C.contact.em}?subject=${encodeURIComponent('CAELUM distribution inquiry')}" target="_blank" rel="noopener">Email David</a></div>
-    </div>
   </div>
   <div class="wrap line4" aria-hidden="true">${C.tiers.map(t => `<img class="copper" src="img/word-${t.k}.webp" alt="">`).join('')}</div>
 </section>`;
