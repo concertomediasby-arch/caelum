@@ -238,7 +238,8 @@ ${pins.map(o => `<a class="mlabel${o.p[0] > M.w * .78 ? ' left' : ''}" href="dis
 <div class="overlay" id="overlay" hidden role="dialog" aria-modal="true" aria-label="Menu">
   <div class="top">${brand()}<button class="menu x" type="button" id="closemenu">Close <span aria-hidden="true">✕</span></button></div>
   <ol id="olist">${T.map(t => `<li><a href="${t.k}.html" data-v="${t.k}"><b>${t.n}</b><span>${t.name}</span><small>${C.esc(t.mean)}</small></a></li>`).join('')}</ol>
-  <div class="foot"><a class="btn" href="about.html">About</a><a class="btn" href="distribution.html">Distribution</a><a class="btn solid" href="contact.html">Contact</a></div>
+  <nav class="abparts" aria-label="About">${C.aboutParts.map(x => `<a href="about.html${x.id === 'about' ? '' : '#' + x.id}">${x.tab}</a>`).join('')}</nav>
+  <div class="foot"><a class="btn" href="distribution.html">Distribution</a><a class="btn solid" href="contact.html">Contact</a></div>
 </div>`);
       app.insertAdjacentHTML('afterend', `
 <footer>

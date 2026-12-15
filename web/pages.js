@@ -79,7 +79,6 @@
 <section class="solarpage pagetop" id="about"><div class="solarin">
   <div class="abtext abslides">
     <div class="abpanes">${SLIDES.map((x, i) => `<div class="abpane${i ? '' : ' on'}" id="abp-${x.id}" role="group" aria-roledescription="slide" aria-label="${x.tab}"${i ? ' aria-hidden="true"' : ''}>${x.html()}</div>`).join('')}</div>
-    <div class="abnav"><button type="button" class="abprev" aria-label="Previous">‹</button><button type="button" class="abnext" aria-label="Next">›</button></div>
   </div>
   <div class="solar" role="group" aria-label="The CAELUM series lineup"><canvas class="gal" aria-hidden="true"></canvas>
     <img class="sun copper" src="img/emblem.webp" alt="CAELUM">${T.map(planet).join('')}</div>
@@ -97,8 +96,6 @@
       };
       // the arrows, keys and swipes change the part in place and keep the address in step
       const go = n => { if (set(n)) C.router.hash(cur ? SLIDES[cur].id : ''); };
-      el.querySelector('.abprev').addEventListener('click', () => go(cur - 1));
-      el.querySelector('.abnext').addEventListener('click', () => go(cur + 1));
       const onKey = ev => {
         if (document.body.dataset.view !== 'about' || ev.target.closest('input,textarea,dialog,[role=tablist]')) return;
         if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') { ev.preventDefault(); go(cur + (ev.key === 'ArrowRight' ? 1 : -1)); }
