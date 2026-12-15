@@ -32,6 +32,7 @@
   C.shares = {
     about: {title: 'CAELUM: the sky, in four amplifier series', text: 'CAELUM amplifiers: Astrum, Aurora, Nox and Umbra. The higher the series, the darker the sky.', path: 'about.html'},
     distribution: {title: 'Official CAELUM distributors', text: 'Official CAELUM distributors, country by country.', path: 'distribution.html'},
+    'about-layered': {title: 'About CAELUM: the sky, in four series', text: 'Caelum is Latin for the sky. Made in Korea, handcrafted, designed from scratch.', path: 'about-layered.html'},
     contact: {title: 'Contact CAELUM', text: `Contact CAELUM: ${C.contact.person}, ${C.contact.company}, Korea.`, path: 'contact.html'}
   };
   T.forEach(t => {

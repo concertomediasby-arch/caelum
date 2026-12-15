@@ -66,6 +66,87 @@
     }
   };
 
+  // About, in two layers (preview for review, about-layered.html): a short, calm
+  // first screen, then the longer story further down for those who scroll.
+  C.views['about-layered'] = {
+    title: 'CAELUM: About (layered preview)',
+    render(el) {
+      const LINE = {
+        astrum: 'The first star, and the doorway into Caelum.',
+        aurora: 'Light moving gently through the dark, carried into sound.',
+        nox: 'The deep, quiet night, built on proven foundations.',
+        umbra: 'The deepest shadow, where sound speaks to the soul.'
+      };
+      el.innerHTML = `
+<section class="ab1 pagetop" id="about"><div class="ab1in">
+  <div class="ab1text rv">
+    <span class="abeye">About CAELUM</span>
+    <h1>The sky, in four series.</h1>
+    <p>Caelum is Latin for the sky: a wide space that holds many moments. Each series is one of them. From Astrum, the first star, to Umbra, the deepest shadow, the higher the series, the darker the sky.</p>
+    <p class="abmarks"><span>Made in Korea</span> <i>·</i> <span>Handcrafted</span> <i>·</i> <span>Designed from scratch</span></p>
+  </div>
+  <figure class="ab1ph rv"><img src="img/astrum-astrum-caelum-3-mxmz6gjr.webp" alt="CAELUM Astrum amplifier, green top with the gold CAELUM badge"></figure>
+  <a class="abdown" href="#craft">Our story <span aria-hidden="true">↓</span></a>
+</div></section>
+
+<section class="abs" id="craft"><div class="wrap abgrid">
+  <div class="abcopy rv">
+    <span class="abeye">CAELUM Craftsmanship</span>
+    <h2>Under one sky, every sound finds its place.</h2>
+    <p>Some amplifiers are made to follow the market. Others are made because someone has something they want to share through sound. Caelum is the second kind.</p>
+    <p>Every circuit is designed from scratch, with care and without copying anyone. In a small place in Korea, each unit is assembled by hand, one at a time. We choose every component slowly, not because it is the most expensive, but because it feels right for the sound.</p>
+    <p>Nothing is added just because it can be. Every signal path has a reason, and we are always happy to explain it.</p>
+    <p>It is calm on the outside and carefully arranged within. It does not say much about itself. But when people sit down and listen, they often go quiet for a moment.</p>
+  </div>
+  <div class="abpics rv">
+    <figure class="big"><img src="img/astrum-astrum-caelum-5-mxn6kt06.webp" alt="Inside an Astrum: the hand-assembled circuit board" loading="lazy"></figure>
+    <figure class="small"><img src="img/astrum-astrum-caelum-6-mxn6kv2n.webp" alt="The Astrum circuit layout" loading="lazy"></figure>
+  </div>
+</div></section>
+
+<section class="abs abphil" id="philosophy"><div class="wrap abgrid flip">
+  <div class="abcopy rv">
+    <span class="abeye">CAELUM Philosophy</span>
+    <p class="ab300"><b>300</b><span>numbered units<br>per model</span></p>
+    <h2>Each Caelum model is made in only 300 numbered units.</h2>
+    <p>Not to make it hard to find, but so every unit can be given the same care.</p>
+    <p class="abquote">One number, one owner, one story.</p>
+    <p>We grow slowly, one step at a time. We would rather be right than first, and we are glad to take the time it needs.</p>
+  </div>
+  <div class="abpics rv">
+    <figure class="big"><img src="img/astrum-astrum-caelum-4-mxmz6ewf.webp" alt="The gold CAELUM badge on an Astrum" loading="lazy"></figure>
+  </div>
+</div></section>
+
+<section class="abs" id="lineup"><div class="wrap">
+  <div class="abhead rv"><span class="abeye">The CAELUM Line-up</span><h2>From the first star to the deepest shadow.</h2></div>
+  <ol class="abtiers">${T.map((t, i) => `
+    <li class="s${i + 1} rv" style="--d:${i * 90}ms"><a href="${t.k}.html">
+      <small>Series ${i + 1}</small>
+      <img class="copper" src="img/word-${t.k}.webp" alt="${C.esc(t.name.toUpperCase())}">
+      <p>${LINE[t.k] || C.esc(t.d || '')}</p>
+      <span class="abgo">Explore ${C.esc(t.name)} <span aria-hidden="true">→</span></span>
+    </a></li>`).join('')}
+  </ol>
+</div></section>
+
+<section class="abend" id="welcome"><div class="wrap rv">
+  <img class="copper" src="img/emblem.webp" alt="">
+  <h2>Meet Caelum.</h2>
+  <p>Welcome to our sky.</p>
+  <div class="cta"><a class="btn solid" href="${T[0].k}.html">Start with ${T[0].name}</a>${C.shareBtn('about-layered')}</div>
+</div></section>`;
+      // sections rise in as they come into view
+      const items = el.querySelectorAll('.rv');
+      if (matchMedia('(prefers-reduced-motion:reduce)').matches || !('IntersectionObserver' in window)) items.forEach(n => n.classList.add('in'));
+      else {
+        const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px', threshold: .12});
+        items.forEach(n => io.observe(n));
+      }
+      return {labels: {about: 'About', craft: 'Craftsmanship', philosophy: 'Philosophy', lineup: 'Line-up'}};
+    }
+  };
+
   C.views.distribution = {
     title: 'CAELUM: Distribution',
     render(el) {
