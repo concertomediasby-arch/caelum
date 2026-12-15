@@ -53,7 +53,6 @@
     <h1>The sky, in four amplifier series</h1>
     <p>Caelum is Latin for the sky, the heavens: the umbrella over every series, each one a body or phase of the sky.</p>
     <p>Follow the series round from Astrum, the star, to Umbra, the core shadow: the higher the series, the darker the sky.</p>
-    <div class="cta"><a class="btn solid" href="${T[0].k}.html">Start with ${T[0].name}</a><a class="btn" href="distribution.html">Distribution</a>${C.shareBtn('about')}</div>
   </div>
   <div class="solar" role="group" aria-label="The CAELUM series lineup">
     <canvas class="gal" aria-hidden="true"></canvas>
