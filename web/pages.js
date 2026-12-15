@@ -55,7 +55,7 @@
       'It is calm on the outside and carefully arranged within. It does not say much about itself. But when people sit down and listen, they often go quiet for a moment.'],
       img: 'img/astrum-astrum-caelum-5-mxn6kt06.webp', alt: 'Inside an Astrum: the hand-assembled circuit board',
       img2: 'img/astrum-astrum-caelum-6-mxn6kv2n.webp', alt2: 'The Astrum circuit layout'},
-    phil: {eye: 'CAELUM Philosophy', h2: 'Each Caelum model is made in only 300 numbered units.',
+    phil: {eye: 'CAELUM Philosophy', h2: 'Each Caelum model is made in only <span class="gold">300</span> numbered units.',
       p1: 'Not to make it hard to find, but so every unit can be given the same care. <strong><em>One number, one owner, one story.</em></strong>',
       p2: 'We grow slowly, one step at a time. We would rather be right than first, and we are glad to take the time it needs.',
       img: 'img/astrum-astrum-caelum-4-mxmz6ewf.webp', alt: 'The gold CAELUM badge on an Astrum'},
