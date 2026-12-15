@@ -45,9 +45,9 @@
   // Official distributors, grouped by region (content.js, edited in admin.html)
   // the three parts of About, shown one at a time; the header's About panel lists them
   C.aboutParts = [
-    {id: 'about', tab: 'About CAELUM', sub: 'The sky, in four series.'},
-    {id: 'craft', tab: 'Craftsmanship', sub: 'Under one sky, every sound finds its place.'},
-    {id: 'philosophy', tab: 'Philosophy', sub: 'One number, one owner, one story.'}
+    {id: 'about', tab: 'About CAELUM'},
+    {id: 'craft', tab: 'Craftsmanship'},
+    {id: 'philosophy', tab: 'Philosophy'}
   ];
   C.distributors = C.content.distributors || [];
   const where = d => [d.city, d.country].filter(Boolean).join(', ');
@@ -232,7 +232,7 @@ ${pins.map(o => `<a class="mlabel${o.p[0] > M.w * .78 ? ' left' : ''}" href="dis
     <p class="cur off" id="cur" aria-live="polite"></p>
     <button class="menu" type="button" id="menubtn" aria-controls="overlay" aria-expanded="false"><i></i><span>Menu</span></button>
   </div>
-  <div class="sermenu abmenu" id="abmenu" hidden>${C.aboutParts.map(x => `<a href="about.html${x.id === 'about' ? '' : '#' + x.id}" data-a="${x.id}"><b>${x.tab}</b><small>${C.esc(x.sub)}</small></a>`).join('')}</div>
+  <div class="sermenu abmenu" id="abmenu" hidden>${C.aboutParts.map(x => `<a href="about.html${x.id === 'about' ? '' : '#' + x.id}" data-a="${x.id}"><b>${x.tab}</b></a>`).join('')}</div>
   <div class="sermenu" id="sermenu" hidden>${T.map(t => `<a href="${t.k}.html" data-v="${t.k}"><img class="copper" src="img/word-${t.k}.webp" alt="${t.name.toUpperCase()}"><small>${C.esc(t.mean)}</small></a>`).join('')}</div>
 </header>
 <div class="overlay" id="overlay" hidden role="dialog" aria-modal="true" aria-label="Menu">
