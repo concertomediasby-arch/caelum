@@ -237,9 +237,14 @@ ${pins.map(o => `<a class="mlabel${o.p[0] > M.w * .78 ? ' left' : ''}" href="dis
 </header>
 <div class="overlay" id="overlay" hidden role="dialog" aria-modal="true" aria-label="Menu">
   <div class="top">${brand()}<button class="menu x" type="button" id="closemenu">Close <span aria-hidden="true">✕</span></button></div>
-  <ol id="olist">${T.map(t => `<li><a href="${t.k}.html" data-v="${t.k}"><b>${t.n}</b><span>${t.name}</span><small>${C.esc(t.mean)}</small></a></li>`).join('')}</ol>
-  <nav class="abparts" aria-label="About">${C.aboutParts.map(x => `<a href="about.html${x.id === 'about' ? '' : '#' + x.id}">${x.tab}</a>`).join('')}</nav>
-  <div class="foot"><a class="btn" href="distribution.html">Distribution</a><a class="btn solid" href="contact.html">Contact</a></div>
+  <div class="mmenu">
+    <section><span class="mlab">Series</span>
+      <div class="mser" id="olist">${T.map(t => `<a href="${t.k}.html" data-v="${t.k}"><img class="copper" src="img/word-${t.k}.webp" alt="${t.name.toUpperCase()}"><small>${C.esc(t.mean)}</small></a>`).join('')}</div></section>
+    <section><span class="mlab">About</span>
+      <nav class="mab" aria-label="About">${C.aboutParts.map(x => `<a href="about.html${x.id === 'about' ? '' : '#' + x.id}" data-a="${x.id}">${x.tab}</a>`).join('')}</nav></section>
+    <a class="mdist" href="distribution.html" data-k="distribution">Distribution</a>
+  </div>
+  <div class="foot"><a class="btn solid" href="contact.html">Contact</a></div>
 </div>`);
       app.insertAdjacentHTML('afterend', `
 <footer>
@@ -316,7 +321,8 @@ ${pins.map(o => `<a class="mlabel${o.p[0] > M.w * .78 ? ' left' : ''}" href="dis
       });
       document.getElementById('serbtn').classList.toggle('on', !!T.find(x => x.k === k));
       document.getElementById('abbtn').classList.toggle('on', k === 'about');
-      if (k !== 'about') document.querySelectorAll('#abmenu a').forEach(a => { a.classList.remove('on'); a.removeAttribute('aria-current'); });
+      document.querySelector('.mdist').classList.toggle('on', k === 'distribution');
+      if (k !== 'about') document.querySelectorAll('#abmenu a, .mab a').forEach(a => { a.classList.remove('on'); a.removeAttribute('aria-current'); });
       const t = T.find(x => x.k === k);
       document.querySelectorAll('a.ask').forEach(a => { a.href = C.ask(t && t.name); });
       this.watch(k === 'about', labels || {});

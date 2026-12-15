@@ -85,7 +85,7 @@
 </div></section>`;
       galaxy(el.querySelector('.gal'));
       const panes = [...el.querySelectorAll('.abpane')];
-      const items = () => document.querySelectorAll('#abmenu a');
+      const items = () => document.querySelectorAll('#abmenu a, .mab a');
       let cur = 0;
       const set = n => {
         n = (n + SLIDES.length) % SLIDES.length;
