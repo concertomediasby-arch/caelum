@@ -250,8 +250,8 @@ ${pins.map(o => `<a class="mlabel${o.p[0] > M.w * .78 ? ' left' : ''}" href="dis
 <footer>
   <div class="wrap">
     <a class="brand" href="index.html"><img class="em" src="img/emblem.webp" alt="" style="width:22px"><img src="img/wordmark.webp" alt="CAELUM home" style="width:130px"></a>
-    <nav>${T.map(t => `<a href="${t.k}.html">${t.name}</a>`).join('')}<a href="about.html">About</a><a href="distribution.html">Distribution</a><a href="contact.html">Contact</a></nav>
-    <span>© 2026 CAELUM by MOTION CO., LTD, Incheon, Korea. Caelum: the sky, the heavens.</span>
+    <nav aria-label="Footer">${T.map(t => `<a class="fs" href="${t.k}.html">${t.name}</a>`).join('')}<a class="fp" href="about.html">About</a><a class="fp" href="distribution.html">Distribution</a><a class="fp" href="contact.html">Contact</a></nav>
+    <span class="fcopy"><span>© 2026 CAELUM by MOTION CO., LTD, Incheon, Korea.</span> <span>Caelum: the sky, the heavens.</span></span>
   </div>
 </footer>`);
       this.editorDock();
