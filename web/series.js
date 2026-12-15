@@ -38,7 +38,7 @@ ${groups.map((g, i) => `<div class="sppane" role="tabpanel" id="spp${i}" aria-la
   const hero = product ? `
 <section class="screen s${i + 1} shero" id="hero"><div class="in${heroSrc ? ' split' : ''}">
   <div>${heading}${storyP}
-  <div class="cta${heroSrc ? '' : ' center'}">${price}<button class="btn" type="button" id="specbtn" aria-haspopup="dialog">Specification</button>${C.shareBtn(k)}</div></div>
+  <div class="cta${heroSrc ? '' : ' center'}">${t.price ? '' : ask}<button class="btn${t.price ? ' solid' : ''}" type="button" id="specbtn" aria-haspopup="dialog">Specification</button>${C.shareBtn(k)}</div></div>
   ${heroSrc ? `<div class="ph"><img src="${esc(heroSrc)}" alt="${esc(heroAlt)}"></div>` : ''}
 </div></section>` : `
 <section class="screen s${i + 1} shero" id="hero"><div class="in">
@@ -72,6 +72,7 @@ ${groups.map((g, i) => `<div class="sppane" role="tabpanel" id="spp${i}" aria-la
       ${spec.length ? `<div class="spwrap" id="specs">${specHTML()}</div>`
         : `<p class="note" id="specs">Specifications for ${esc(t.name)} will be published soon.</p>`}
       ${t.specNote ? `<p class="note">${esc(t.specNote)}</p>` : ''}
+      ${t.price ? `<div class="pdprice"><span>Price</span>${price}</div>` : ''}
       <p class="maker"><span aria-hidden="true">✓</span> Official CAELUM product · made by ${esc(C.contact.company)}, Korea</p>
     </aside>
   </div>
