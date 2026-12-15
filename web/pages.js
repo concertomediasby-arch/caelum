@@ -43,9 +43,8 @@
     requestAnimationFrame(draw);
   };
 
-  // About (about.html), in two layers: a short, calm first screen, then the
-  // longer story further down for those who scroll. The words are the same in
-  // every style; the "About style" picker (or ?as=1..7) changes only the layout.
+  // About (about.html), in two layers: a short, calm first screen beside the
+  // galaxy, then the longer story further down for those who scroll.
   const AB = {
     eye: 'About CAELUM', h1: 'The sky, in four series.',
     intro: 'Caelum is Latin for the sky: a wide space that holds many moments. Each series is one of them. From Astrum, the first star, to Umbra, the deepest shadow, the higher the series, the darker the sky.',
@@ -65,7 +64,6 @@
       nox: 'The deep, quiet night, built on proven foundations.', umbra: 'The deepest shadow, where sound speaks to the soul.'},
     hero: 'img/astrum-astrum-caelum-3-mxmz6gjr.webp', heroAlt: 'CAELUM Astrum amplifier, green top with the gold CAELUM badge'
   };
-  const AB_STYLES = ['Editorial', 'Cinematic', 'Minimal', 'Into the dark sky', 'Sticky photo', 'Chapters in tabs', 'Galaxy and story'];
   const e = C.esc;
   const marks = () => `<p class="abmarks">${AB.marks.map(m => `<span>${m}</span>`).join(' <i>·</i> ')}</p>`;
   const lead = (h = 'h1') => `<span class="abeye">${AB.eye}</span><${h} class="abh1">${AB.h1}</${h}><p class="abintro">${AB.intro}</p>${marks()}`;
@@ -76,7 +74,6 @@
     <li class="s${i + 1} rv" style="--d:${i * 90}ms"><a href="${t.k}.html"><small>Series ${i + 1}</small>
       <img class="copper" src="img/word-${t.k}.webp" alt="${e(t.name.toUpperCase())}"><p>${AB.line[t.k] || e(t.d || '')}</p>
       <span class="abgo">Explore ${e(t.name)} <span aria-hidden="true">→</span></span></a></li>`).join('')}</ol>`;
-  const rows = () => `<ol class="abrows">${T.map(t => `<li class="rv"><a href="${t.k}.html"><img class="copper" src="img/word-${t.k}.webp" alt="${e(t.name.toUpperCase())}"><span>${AB.line[t.k]}</span><i aria-hidden="true">→</i></a></li>`).join('')}</ol>`;
   const ending = () => `<section class="abend" id="welcome"><div class="wrap rv"><img class="copper" src="img/emblem.webp" alt=""><h2>Meet Caelum.</h2><p>Welcome to our sky.</p>
   <div class="cta"><a class="btn solid" href="${T[0].k}.html">Start with ${T[0].name}</a>${C.shareBtn('about')}</div></div></section>`;
   const fig = (src, alt, cls = 'big') => `<figure class="${cls}"><img src="${src}" alt="${alt}" loading="lazy"></figure>`;
@@ -86,111 +83,26 @@
 <section class="abs" id="philosophy"><div class="wrap abgrid flip"><div class="abcopy rv">${philText()}</div>
   <div class="abpics rv">${fig(AB.phil.img, AB.phil.alt)}</div></div></section>
 <section class="abs" id="lineup"><div class="wrap">${lineHead()}${cards()}</div></section>`;
-  const heroSplit = () => `
-<section class="ab1 pagetop" id="about"><div class="ab1in">
-  <div class="ab1text rv">${lead()}</div>
-  <figure class="ab1ph rv"><img src="${AB.hero}" alt="${AB.heroAlt}"></figure>
-  <a class="abdown" href="#craft">Our story <span aria-hidden="true">↓</span></a>
-</div></section>`;
-
-  const AB_RENDER = {
-    // 1 editorial: text and a large photo side by side, then the story in alternating rows
-    1: () => heroSplit() + editorialBody() + ending(),
-    // 2 cinematic: the brand film behind the opening words, every chapter a full screen
-    2: () => `
-<section class="abcin pagetop" id="about"><video class="abvid" src="media/caelum-opening.mp4" poster="media/caelum-opening-poster.webp" muted autoplay loop playsinline aria-hidden="true"></video>
-  <div class="abcinin rv">${lead()}</div><a class="abdown" href="#craft">Our story <span aria-hidden="true">↓</span></a></section>
-<section class="abpanel" id="craft" style="--img:url('${AB.craft.img}')"><div class="abpanelin rv">${craftText()}</div></section>
-<section class="abpanel right" id="philosophy" style="--img:url('${AB.phil.img}')"><div class="abpanelin rv">${philText()}</div></section>
-<section class="abs" id="lineup"><div class="wrap">${lineHead()}${cards()}</div></section>` + ending(),
-    // 3 minimal: words first, numbered chapters, small photos, lots of air
-    3: () => `
-<section class="abmin abmintop pagetop" id="about"><div class="abminin rv">${lead()}<figure class="abminph"><img src="${AB.hero}" alt="${AB.heroAlt}"></figure></div></section>
-<section class="abmin" id="craft"><div class="abminin rv"><span class="abnum">I</span>${craftText()}${fig(AB.craft.img, AB.craft.alt, 'abminph')}</div></section>
-<section class="abmin" id="philosophy"><div class="abminin rv"><span class="abnum">II</span>${philText(false)}${fig(AB.phil.img, AB.phil.alt, 'abminph')}</div></section>
-<section class="abmin" id="lineup"><div class="abminin rv"><span class="abnum">III</span><span class="abeye">${AB.lineEye}</span>${rows()}</div></section>` + ending(),
-    // 4 into the dark sky: the background darkens as you scroll, Astrum blue to Umbra black
-    4: () => `<div class="abdescent">${heroSplit()}${editorialBody()}${ending()}</div>`,
-    // 5 sticky photo: on wide screens the photo stays and changes with the chapter
-    5: () => heroSplit() + `
-<section class="abstick"><div class="wrap abstickin">
-  <div class="abstickph" aria-hidden="true">
-    <img src="${AB.craft.img}" alt="" data-for="craft" class="on"><img src="${AB.phil.img}" alt="" data-for="philosophy">
-    <div class="abstickwords" data-for="lineup">${T.map(t => `<img class="copper" src="img/word-${t.k}.webp" alt="">`).join('')}</div>
-  </div>
-  <div class="abstickcopy">
-    <div class="abstep" id="craft">${fig(AB.craft.img, AB.craft.alt, 'abinline')}<div class="abcopy">${craftText()}</div></div>
-    <div class="abstep" id="philosophy">${fig(AB.phil.img, AB.phil.alt, 'abinline')}<div class="abcopy">${philText()}</div></div>
-    <div class="abstep" id="lineup"><div class="abcopy"><span class="abeye">${AB.lineEye}</span>${rows()}</div></div>
-  </div>
-</div></section>` + ending(),
-    // 6 chapters in tabs: the long story kept to one screen
-    6: () => heroSplit() + `
-<section class="abs" id="craft"><div class="wrap">
-  <div class="abtabs" role="tablist"><button type="button" role="tab" aria-selected="true" aria-controls="abp1" id="abt1">Craftsmanship</button><button type="button" role="tab" aria-selected="false" aria-controls="abp2" id="abt2" tabindex="-1">Philosophy</button><button type="button" role="tab" aria-selected="false" aria-controls="abp3" id="abt3" tabindex="-1">Line-up</button></div>
-  <div class="abpane" role="tabpanel" id="abp1" aria-labelledby="abt1"><div class="abgrid"><div class="abcopy">${craftText()}</div><div class="abpics">${fig(AB.craft.img, AB.craft.alt)}${fig(AB.craft.img2, AB.craft.alt2, 'small')}</div></div></div>
-  <div class="abpane" role="tabpanel" id="abp2" aria-labelledby="abt2" hidden><div class="abgrid flip"><div class="abcopy">${philText()}</div><div class="abpics">${fig(AB.phil.img, AB.phil.alt)}</div></div></div>
-  <div class="abpane" role="tabpanel" id="abp3" aria-labelledby="abt3" hidden><div class="abhead"><span class="abeye">${AB.lineEye}</span></div>${cards()}</div>
-</div></section>` + ending(),
-    // 7 galaxy and story: the turning galaxy as the first screen, the story below
-    7: () => `
+  C.views.about = {
+    title: 'CAELUM: About',
+    render(el) {
+      // first screen: the words beside the turning galaxy (the series names orbit
+      // the emblem); then the story, then the closing line
+      el.innerHTML = `
 <section class="solarpage pagetop" id="about"><div class="solarin">
   <div class="abtext rv">${lead()}</div>
   <div class="solar" role="group" aria-label="The CAELUM series lineup"><canvas class="gal" aria-hidden="true"></canvas>
     <img class="sun copper" src="img/emblem.webp" alt="CAELUM">${T.map(planet).join('')}</div>
-</div><a class="abdown" href="#craft">Our story <span aria-hidden="true">↓</span></a></section>` + editorialBody() + ending()
-  };
-
-  C.views.about = {
-    title: 'CAELUM: About',
-    render(el) {
-      const q = +new URLSearchParams(location.search).get('as');
-      let st = q >= 1 && q <= AB_STYLES.length ? q : (+localStorage.getItem('caelum-about-style') || 1);
-      if (!(st >= 1 && st <= AB_STYLES.length)) st = 1;
-      el.innerHTML = `<div class="abroot"></div>
-<div class="hp abpick"><button type="button" id="abpb" aria-expanded="false" aria-controls="abpl"><b id="abpn"></b>About style</button>
-  <div id="abpl" hidden>${AB_STYLES.map((n, i) => `<button type="button" data-as="${i + 1}"><b>${i + 1}</b>${n}</button>`).join('')}</div></div>`;
-      const root = el.querySelector('.abroot'), pl = el.querySelector('#abpl'), pb = el.querySelector('#abpb');
-      let io = null;
-      const paint = n => {
-        st = n; localStorage.setItem('caelum-about-style', n);
-        if (io) io.disconnect();
-        root.className = 'abroot as' + n;
-        root.innerHTML = AB_RENDER[n]();
-        el.querySelector('#abpn').textContent = n;
-        pl.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.as === n));
-        // sections rise in as they come into view
-        const items = root.querySelectorAll('.rv');
-        if (still() || !('IntersectionObserver' in window)) items.forEach(x => x.classList.add('in'));
-        else {
-          io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), {rootMargin: '0px 0px -8% 0px', threshold: .12});
-          items.forEach(x => io.observe(x));
-        }
-        const cv = root.querySelector('.gal'); if (cv) galaxy(cv);
-        // 5: the sticky photo follows the chapter being read
-        const steps = root.querySelectorAll('.abstep');
-        if (steps.length) {
-          const ph = root.querySelectorAll('.abstickph [data-for]');
-          const so = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) ph.forEach(p => p.classList.toggle('on', p.dataset.for === x.target.id)); }), {rootMargin: '-45% 0px -45% 0px'});
-          steps.forEach(x => so.observe(x));
-        }
-        // 6: tabs
-        const tabs = [...root.querySelectorAll('.abtabs [role=tab]')];
-        const pick = tb => { tabs.forEach(b => { const on = b === tb; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; }); root.querySelectorAll('.abpane').forEach(p => { p.hidden = p.id !== tb.getAttribute('aria-controls'); }); };
-        tabs.forEach((b, i) => {
-          b.addEventListener('click', () => pick(b));
-          b.addEventListener('keydown', ev => { const d = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0; if (d) { ev.preventDefault(); const t = tabs[(i + d + tabs.length) % tabs.length]; pick(t); t.focus(); } });
-        });
-        // 2: the film plays only while it is on screen
-        const v = root.querySelector('.abvid');
-        if (v) { v.muted = true; if (still()) v.removeAttribute('autoplay'); else v.play().catch(() => {}); }
-      };
-      pb.addEventListener('click', () => { pl.hidden = !pl.hidden; pb.setAttribute('aria-expanded', !pl.hidden); });
-      pl.addEventListener('click', ev => { const b = ev.target.closest('[data-as]'); if (!b) return; pl.hidden = true; pb.setAttribute('aria-expanded', 'false'); paint(+b.dataset.as); scrollTo({top: 0}); });
-      paint(st);
-      return {labels: {about: 'About', craft: 'Craftsmanship', philosophy: 'Philosophy', lineup: 'Line-up'},
-        hide() { const v = root.querySelector('.abvid'); if (v) v.pause(); },
-        show() { const v = root.querySelector('.abvid'); if (v && !still()) v.play().catch(() => {}); }};
+</div><a class="abdown" href="#craft">Our story <span aria-hidden="true">↓</span></a></section>` + editorialBody() + ending();
+      galaxy(el.querySelector('.gal'));
+      // sections rise in as they come into view
+      const items = el.querySelectorAll('.rv');
+      if (still() || !('IntersectionObserver' in window)) items.forEach(x => x.classList.add('in'));
+      else {
+        const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), {rootMargin: '0px 0px -8% 0px', threshold: .12});
+        items.forEach(x => io.observe(x));
+      }
+      return {labels: {about: 'About', craft: 'Craftsmanship', philosophy: 'Philosophy', lineup: 'Line-up'}};
     }
   };
 
