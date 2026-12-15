@@ -637,73 +637,49 @@ a.mlabel:hover{box-shadow:0 0 0 1px var(--hi),0 10px 30px -12px rgba(0,0,0,.7)}
 @media(max-width:760px){.sptabs{border-radius:18px}.sptabs button{padding:6px 8px;font-size:13px;border-radius:14px}}
 .pdinfo .eyebrow,.pdinfo h2{padding-right:52px}
 
-/* About, two layers (preview): a calm first screen, then the story */
-.abeye{display:block;color:var(--hi);font-size:13px;letter-spacing:.24em;text-transform:uppercase;margin-bottom:18px}
-.abh1{font-weight:300;font-size:clamp(40px,5.4vw,80px);line-height:1.04;margin:0 0 28px;letter-spacing:-.01em}
-.abintro{color:var(--mute);font-size:clamp(17px,1.35vw,20px);line-height:1.7;max-width:34em;margin:0}
-.abmarks{margin:34px 0 0;color:var(--hi);font-size:13px;letter-spacing:.22em;text-transform:uppercase;line-height:2}
+/* About: one screen. The words sit in three slides beside the galaxy */
+.abeye{display:block;color:var(--hi);font-size:clamp(14px,1.1vw,17px);font-weight:400;letter-spacing:.26em;text-transform:uppercase;margin-bottom:20px}
+.abh1{font-weight:300;line-height:1.06;margin:0 0 24px;letter-spacing:-.01em}
+.abtext .abh1{font-size:clamp(36px,4.2vw,62px)}
+.abintro{color:var(--mute);font-size:clamp(16px,1.25vw,19px);line-height:1.7;max-width:32em;margin:0}
+.abmarks{margin:30px 0 0;color:var(--hi);font-size:13px;letter-spacing:.22em;text-transform:uppercase;line-height:2}
 .abmarks i{font-style:normal;margin:0 .6em;opacity:.6}
 .abmarks span{white-space:nowrap}
-.abdown{position:absolute;left:50%;bottom:clamp(20px,3vw,34px);transform:translateX(-50%);color:var(--mute);font-size:14px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
-.abdown:hover{color:var(--hi)}
-.abdown span{display:inline-block;margin-left:6px;animation:abbob 2.4s ease-in-out infinite}
-@keyframes abbob{50%{transform:translateY(5px)}}
-.abs,.abend{background:var(--stars),#040a18}
-.abs{padding:clamp(80px,10vw,150px) max(5vw,16px);border-top:1px solid rgba(247,199,162,.08)}
-.abgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
-.abgrid.flip .abcopy{order:2}
-.abcopy h2,.abhead h2{font-weight:300;font-size:clamp(30px,3.4vw,50px);line-height:1.12;margin:0 0 26px}
-.abcopy p{color:var(--mute);font-size:clamp(16px,1.2vw,18px);line-height:1.8;margin:0 0 18px;max-width:36em}
-.abpics{position:relative}
-.abpics figure{margin:0;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#000}
-.abpics img{display:block;width:100%;height:auto}
-.abpics .small{position:absolute;width:52%;right:-4%;bottom:-14%;box-shadow:0 30px 60px rgba(0,0,0,.55)}
-#craft .abpics{margin-bottom:8%}
-.ab300{display:flex;align-items:flex-end;gap:16px;margin:0 0 22px!important}
-.ab300 b{font-weight:300;font-size:clamp(80px,9vw,140px);line-height:.85;background:linear-gradient(180deg,#f9e0b9,#d39775 60%,#8c6750);-webkit-background-clip:text;background-clip:text;color:transparent}
-.ab300 span{color:var(--hi);font-size:13px;letter-spacing:.2em;text-transform:uppercase;line-height:1.6;padding-bottom:10px}
-.abhead{text-align:center;max-width:760px;margin:0 auto clamp(36px,5vw,60px)}
-.abtiers{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.abtiers li{position:relative;isolation:isolate;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.12);transition-delay:var(--d)}
-.abtiers a{position:relative;z-index:1;display:flex;flex-direction:column;gap:14px;height:100%;min-height:300px;padding:26px 24px;color:var(--ink);text-decoration:none;background:linear-gradient(180deg,transparent 40%,rgba(2,6,16,.55));box-sizing:border-box}
-.abtiers small{color:rgba(255,255,255,.75);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
-.abtiers img{height:clamp(22px,2vw,30px);width:auto;max-width:100%;align-self:flex-start;margin-top:auto}
-.abtiers p{margin:0;color:rgba(244,247,252,.9);font-size:16px;line-height:1.6}
-.abgo{color:var(--hi);font-size:14px}
-.abtiers a:hover .abgo span{display:inline-block;transform:translateX(4px)}
-.abtiers li:hover{border-color:rgba(247,199,162,.5)}
-.abend{text-align:center;padding:clamp(90px,11vw,160px) max(5vw,16px);background:var(--stars),radial-gradient(50% 60% at 50% 40%,#0f2a52,#040a18 70%)}
-.abend img{width:64px;height:auto;margin:0 auto 26px;display:block}
-.abend h2{font-weight:300;font-size:clamp(40px,5vw,72px);margin:0}
-.abend p{color:var(--hi);font-size:clamp(20px,2vw,28px);font-weight:300;margin:10px 0 34px}
-.abend .cta{justify-content:center}
-.rv{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
-.rv.in{opacity:1;transform:none}
-@media(max-width:1000px){.abtiers{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:860px){
-  .abgrid{grid-template-columns:minmax(0,1fr)}
-  .abgrid.flip .abcopy{order:0}
-  .abpics .small{right:-2%;bottom:-10%}
+#about.solarpage{position:relative;overflow:clip;height:100svh;min-height:600px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center}
+#about .solarin{min-height:0;width:100%}
+body[data-view=about] footer{display:none}
+.abslides{display:flex;flex-direction:column;gap:clamp(18px,2.4vh,28px);text-align:left;max-width:600px}
+.abtabs{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;align-self:flex-start;background:rgba(3,10,28,.45)}
+.abtabs button{font:inherit;font-size:13px;letter-spacing:.06em;color:var(--mute);background:none;border:0;border-radius:999px;padding:8px 16px;cursor:pointer;transition:color .3s,background .3s}
+.abtabs button:hover{color:var(--ink)}
+.abtabs button[aria-selected=true]{background:linear-gradient(180deg,var(--hi),var(--cu));color:#2a160b}
+.abtabs button:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+.abpanes{display:grid;touch-action:pan-y}
+.abpane{grid-area:1/1;opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.abpane:not(.on){visibility:hidden;transition:opacity .6s ease,transform .6s,visibility 0s .6s}
+.abpane.on{opacity:1;transform:none;visibility:visible}
+.abpane h2{font-weight:300;font-size:clamp(26px,2.6vw,40px);line-height:1.15;margin:0 0 20px}
+.abpane p{color:var(--mute);font-size:clamp(15px,1.05vw,17px);line-height:1.75;margin:0 0 14px;max-width:36em}
+.abpane strong em{color:var(--ink);font-weight:500}
+.abnav{display:flex;align-items:center;gap:14px;color:var(--mute);font-size:13px;letter-spacing:.14em}
+.abnav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(3,10,28,.45);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;transition:border-color .3s,color .3s}
+.abnav button:hover{border-color:var(--hi);color:var(--hi)}
+@media(max-width:900px){
+  /* phone and tablet: still one screen; the galaxy turns softly behind the words */
+  #about.solarpage{min-height:0;padding-top:88px;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+  #about .solarin{display:block;height:100%}
+  .abslides{position:relative;z-index:1;max-width:none;height:100%}
+  .abpanes{flex:1;min-height:0;align-content:start;overflow-y:auto;overscroll-behavior:contain}
+  .abnav{margin-top:auto}
+  #about .solar{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);width:min(150vw,640px);margin:0;opacity:.18;pointer-events:none}
+  #about .solar .planet{pointer-events:none}
 }
-@media(max-width:520px){.abtiers{grid-template-columns:minmax(0,1fr)}.abtiers a{min-height:0}.abtiers img{margin-top:8px}.abmarks{letter-spacing:.14em}}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.abdown span{animation:none}}
-.abtiers .s3::after{width:46px;top:12%;right:12%;box-shadow:inset 12px -5px 0 0 #f1e2c6,0 0 30px rgba(241,226,198,.12)}
-.abtiers .s1::after{top:10%;right:10%}
-.abcopy,.abtiers{text-align:left}
-.abtiers li,.abtiers a,.abtiers p{text-align:left}
-
-.abdown{z-index:2}
-/* About first screen: the words beside the galaxy */
-#about.solarpage{position:relative;min-height:100svh}
-.abtext .abh1{font-size:clamp(36px,4.4vw,64px)}
+@media(max-width:520px){.abtabs button{padding:7px 11px;font-size:12px}.abmarks{letter-spacing:.14em}}
+@media(prefers-reduced-motion:reduce){.abpane{transition:none}}
 /* price, at the foot of the specification card */
 .pdprice{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:18px -32px 0;padding:16px 32px;border-top:1px solid var(--line)}
 .pdprice>span{color:var(--mute);font-size:13px;letter-spacing:.2em;text-transform:uppercase}
 .pdprice .price{min-height:44px;font-size:17px}
 .pdprice+.maker{margin-top:0}
 @media(max-width:760px){.pdprice{margin:16px -18px 0;padding:14px 18px}}
-/* About: the section names are the headlines */
-.abeye{font-size:clamp(14px,1.1vw,17px);font-weight:400;letter-spacing:.26em;margin-bottom:20px}
-.abhead .abeye{margin-bottom:0}
-.abcopy strong em{color:var(--ink);font-weight:500}
-.abtext{text-align:left}.abtext .abintro{max-width:32em}
+@media(max-width:900px) and (max-height:700px){.abpane p{font-size:14px;line-height:1.6;margin-bottom:10px}.abpane h2{font-size:24px;margin-bottom:14px}.abeye{margin-bottom:12px}}

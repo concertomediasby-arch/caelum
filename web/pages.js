@@ -59,9 +59,6 @@
       p1: 'Not to make it hard to find, but so every unit can be given the same care. <strong><em>One number, one owner, one story.</em></strong>',
       p2: 'We grow slowly, one step at a time. We would rather be right than first, and we are glad to take the time it needs.',
       img: 'img/astrum-astrum-caelum-4-mxmz6ewf.webp', alt: 'The gold CAELUM badge on an Astrum'},
-    lineEye: 'The CAELUM Line-up',
-    line: {astrum: 'The first star, and the doorway into Caelum.', aurora: 'Light moving gently through the dark, carried into sound.',
-      nox: 'The deep, quiet night, built on proven foundations.', umbra: 'The deepest shadow, where sound speaks to the soul.'},
     hero: 'img/astrum-astrum-caelum-3-mxmz6gjr.webp', heroAlt: 'CAELUM Astrum amplifier, green top with the gold CAELUM badge'
   };
   const e = C.esc;
@@ -69,40 +66,61 @@
   const lead = (h = 'h1') => `<span class="abeye">${AB.eye}</span><${h} class="abh1">${AB.h1}</${h}><p class="abintro">${AB.intro}</p>${marks()}`;
   const craftText = () => `<span class="abeye">${AB.craft.eye}</span><h2>${AB.craft.h2}</h2>${AB.craft.ps.map(p => `<p>${p}</p>`).join('')}`;
   const philText = (big = true) => `<span class="abeye">${AB.phil.eye}</span>${big ? '<p class="ab300"><b>300</b><span>numbered units<br>per model</span></p>' : ''}<h2>${AB.phil.h2}</h2><p>${AB.phil.p1}</p><p>${AB.phil.p2}</p>`;
-  const lineHead = () => `<div class="abhead rv"><span class="abeye">${AB.lineEye}</span></div>`;
-  const cards = () => `<ol class="abtiers">${T.map((t, i) => `
-    <li class="s${i + 1} rv" style="--d:${i * 90}ms"><a href="${t.k}.html"><small>Series ${i + 1}</small>
-      <img class="copper" src="img/word-${t.k}.webp" alt="${e(t.name.toUpperCase())}"><p>${AB.line[t.k] || e(t.d || '')}</p>
-      <span class="abgo">Explore ${e(t.name)} <span aria-hidden="true">→</span></span></a></li>`).join('')}</ol>`;
-  const ending = () => `<section class="abend" id="welcome"><div class="wrap rv"><img class="copper" src="img/emblem.webp" alt=""><h2>Meet Caelum.</h2><p>Welcome to our sky.</p>
-  <div class="cta"><a class="btn solid" href="${T[0].k}.html">Start with ${T[0].name}</a>${C.shareBtn('about')}</div></div></section>`;
-  const fig = (src, alt, cls = 'big') => `<figure class="${cls}"><img src="${src}" alt="${alt}" loading="lazy"></figure>`;
-  const editorialBody = () => `
-<section class="abs" id="craft"><div class="wrap abgrid"><div class="abcopy rv">${craftText()}</div>
-  <div class="abpics rv">${fig(AB.craft.img, AB.craft.alt)}${fig(AB.craft.img2, AB.craft.alt2, 'small')}</div></div></section>
-<section class="abs" id="philosophy"><div class="wrap abgrid flip"><div class="abcopy rv">${philText()}</div>
-  <div class="abpics rv">${fig(AB.phil.img, AB.phil.alt)}</div></div></section>
-<section class="abs" id="lineup"><div class="wrap">${lineHead()}${cards()}</div></section>`;
+  // About is one screen, no scrolling: the words sit in three slides beside the
+  // turning galaxy, chosen with the headline tabs, the arrows, the keyboard or a swipe
+  const SLIDES = [
+    {id: 'about', tab: 'About', html: () => lead()},
+    {id: 'craft', tab: 'Craftsmanship', html: () => craftText()},
+    {id: 'philosophy', tab: 'Philosophy', html: () => philText(false)}
+  ];
   C.views.about = {
     title: 'CAELUM: About',
     render(el) {
-      // first screen: the words beside the turning galaxy (the series names orbit
-      // the emblem); then the story, then the closing line
       el.innerHTML = `
 <section class="solarpage pagetop" id="about"><div class="solarin">
-  <div class="abtext rv">${lead()}</div>
+  <div class="abtext abslides">
+    <div class="abtabs" role="tablist" aria-label="About CAELUM">${SLIDES.map((x, i) => `<button type="button" role="tab" id="abt-${x.id}" aria-controls="abp-${x.id}" aria-selected="${i ? 'false' : 'true'}" tabindex="${i ? -1 : 0}">${x.tab}</button>`).join('')}</div>
+    <div class="abpanes">${SLIDES.map((x, i) => `<div class="abpane${i ? '' : ' on'}" role="tabpanel" id="abp-${x.id}" aria-labelledby="abt-${x.id}">${x.html(i ? 'h2' : 'h1')}</div>`).join('')}</div>
+    <div class="abnav"><button type="button" class="abprev" aria-label="Previous">‹</button><span class="abcount" aria-live="polite">1 / ${SLIDES.length}</span><button type="button" class="abnext" aria-label="Next">›</button></div>
+  </div>
   <div class="solar" role="group" aria-label="The CAELUM series lineup"><canvas class="gal" aria-hidden="true"></canvas>
     <img class="sun copper" src="img/emblem.webp" alt="CAELUM">${T.map(planet).join('')}</div>
-</div><a class="abdown" href="#craft">Our story <span aria-hidden="true">↓</span></a></section>` + editorialBody() + ending();
+</div></section>`;
       galaxy(el.querySelector('.gal'));
-      // sections rise in as they come into view
-      const items = el.querySelectorAll('.rv');
-      if (still() || !('IntersectionObserver' in window)) items.forEach(x => x.classList.add('in'));
-      else {
-        const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), {rootMargin: '0px 0px -8% 0px', threshold: .12});
-        items.forEach(x => io.observe(x));
-      }
-      return {labels: {about: 'About', craft: 'Craftsmanship', philosophy: 'Philosophy', lineup: 'Line-up'}};
+      const tabs = [...el.querySelectorAll('.abtabs [role=tab]')], panes = [...el.querySelectorAll('.abpane')];
+      const count = el.querySelector('.abcount');
+      let cur = 0;
+      const go = (n, focus) => {
+        n = (n + SLIDES.length) % SLIDES.length;
+        if (n === cur) return;
+        panes[cur].classList.remove('on');
+        tabs[cur].setAttribute('aria-selected', 'false'); tabs[cur].tabIndex = -1;
+        cur = n;
+        panes[n].classList.add('on');
+        tabs[n].setAttribute('aria-selected', 'true'); tabs[n].tabIndex = 0;
+        if (focus) tabs[n].focus();
+        count.textContent = `${n + 1} / ${SLIDES.length}`;
+        history.replaceState(history.state, '', location.pathname + location.search + (n ? '#' + SLIDES[n].id : ''));
+      };
+      tabs.forEach((b, i) => b.addEventListener('click', () => go(i)));
+      el.querySelector('.abtabs').addEventListener('keydown', ev => {
+        if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') { ev.preventDefault(); go(cur + (ev.key === 'ArrowRight' ? 1 : -1), true); }
+      });
+      el.querySelector('.abprev').addEventListener('click', () => go(cur - 1));
+      el.querySelector('.abnext').addEventListener('click', () => go(cur + 1));
+      // swipe left or right on the words (not from the left edge, which means Back)
+      const box = el.querySelector('.abpanes');
+      let x0 = null, y0 = 0;
+      box.addEventListener('pointerdown', ev => { if (ev.pointerType === 'mouse' || ev.clientX < 28) return; x0 = ev.clientX; y0 = ev.clientY; });
+      box.addEventListener('pointerup', ev => {
+        if (x0 === null) return;
+        const dx = ev.clientX - x0, dy = ev.clientY - y0; x0 = null;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) go(cur + (dx < 0 ? 1 : -1));
+      });
+      box.addEventListener('pointercancel', () => { x0 = null; });
+      const start = SLIDES.findIndex(x => '#' + x.id === location.hash);
+      if (start > 0) go(start);
+      return {labels: {about: 'About'}};
     }
   };
 
