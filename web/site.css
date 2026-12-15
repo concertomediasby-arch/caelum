@@ -776,3 +776,7 @@ a.mlabel:hover{box-shadow:0 0 0 1px var(--hi),0 10px 30px -12px rgba(0,0,0,.7)}
 .pdprice .price{min-height:44px;font-size:17px}
 .pdprice+.maker{margin-top:0}
 @media(max-width:760px){.pdprice{margin:16px -18px 0;padding:14px 18px}}
+/* About: the section names are the headlines */
+.abeye{font-size:clamp(14px,1.1vw,17px);font-weight:400;letter-spacing:.26em;margin-bottom:20px}
+.abhead .abeye{margin-bottom:0}
+.abcopy strong em,.abminin strong em,.abpanelin strong em{color:var(--ink);font-weight:500}

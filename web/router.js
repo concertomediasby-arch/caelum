@@ -12,7 +12,7 @@
 // Instagram / WhatsApp / Facebook in-app browsers), a left-edge swipe goes back.
 (() => {
   const C = window.CAELUM, T = C.tiers;
-  const VIEWS = ['index', ...T.map(t => t.k), 'about', 'about-layered', 'distribution', 'contact'];
+  const VIEWS = ['index', ...T.map(t => t.k), 'about', 'distribution', 'contact'];
   const root = document.documentElement;
   const app = document.getElementById('app');
   const reduce = () => matchMedia('(prefers-reduced-motion:reduce)').matches;

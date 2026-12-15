@@ -43,48 +43,24 @@
     requestAnimationFrame(draw);
   };
 
-  C.views.about = {
-    title: 'CAELUM: About',
-    render(el) {
-      el.innerHTML = `
-<section class="solarpage pagetop" id="about"><div class="solarin">
-  <div class="abtext">
-    <span class="tag">About CAELUM</span>
-    <h1>The sky, in four amplifier series</h1>
-    <p>Caelum is Latin for the sky, the heavens: the umbrella over every series, each one a body or phase of the sky.</p>
-    <p>Follow the series round from Astrum, the star, to Umbra, the core shadow: the higher the series, the darker the sky.</p>
-  </div>
-  <div class="solar" role="group" aria-label="The CAELUM series lineup">
-    <canvas class="gal" aria-hidden="true"></canvas>
-    <img class="sun copper" src="img/emblem.webp" alt="CAELUM">
-    ${T.map(planet).join('')}
-  </div>
-</div></section>`;
-      galaxy(el.querySelector('.gal'));
-      return {labels: {about: 'About'}};
-    }
-  };
-
-  // About, in two layers (preview for review, about-layered.html): a short, calm
-  // first screen, then the longer story further down for those who scroll.
-  // The words are the same in every style; the "About style" picker (or
-  // ?as=1..7) changes only how they are laid out.
+  // About (about.html), in two layers: a short, calm first screen, then the
+  // longer story further down for those who scroll. The words are the same in
+  // every style; the "About style" picker (or ?as=1..7) changes only the layout.
   const AB = {
     eye: 'About CAELUM', h1: 'The sky, in four series.',
     intro: 'Caelum is Latin for the sky: a wide space that holds many moments. Each series is one of them. From Astrum, the first star, to Umbra, the deepest shadow, the higher the series, the darker the sky.',
     marks: ['Made in Korea', 'Handcrafted', 'Designed from scratch'],
     craft: {eye: 'CAELUM Craftsmanship', h2: 'Under one sky, every sound finds its place.', ps: [
-      'Some amplifiers are made to follow the market. Others are made because someone has something they want to share through sound. Caelum is the second kind.',
       'Every circuit is designed from scratch, with care and without copying anyone. In a small place in Korea, each unit is assembled by hand, one at a time. We choose every component slowly, not because it is the most expensive, but because it feels right for the sound.',
       'Nothing is added just because it can be. Every signal path has a reason, and we are always happy to explain it.',
       'It is calm on the outside and carefully arranged within. It does not say much about itself. But when people sit down and listen, they often go quiet for a moment.'],
       img: 'img/astrum-astrum-caelum-5-mxn6kt06.webp', alt: 'Inside an Astrum: the hand-assembled circuit board',
       img2: 'img/astrum-astrum-caelum-6-mxn6kv2n.webp', alt2: 'The Astrum circuit layout'},
     phil: {eye: 'CAELUM Philosophy', h2: 'Each Caelum model is made in only 300 numbered units.',
-      p1: 'Not to make it hard to find, but so every unit can be given the same care.', quote: 'One number, one owner, one story.',
+      p1: 'Not to make it hard to find, but so every unit can be given the same care. <strong><em>One number, one owner, one story.</em></strong>',
       p2: 'We grow slowly, one step at a time. We would rather be right than first, and we are glad to take the time it needs.',
       img: 'img/astrum-astrum-caelum-4-mxmz6ewf.webp', alt: 'The gold CAELUM badge on an Astrum'},
-    lineEye: 'The CAELUM Line-up', lineH: 'From the first star to the deepest shadow.',
+    lineEye: 'The CAELUM Line-up',
     line: {astrum: 'The first star, and the doorway into Caelum.', aurora: 'Light moving gently through the dark, carried into sound.',
       nox: 'The deep, quiet night, built on proven foundations.', umbra: 'The deepest shadow, where sound speaks to the soul.'},
     hero: 'img/astrum-astrum-caelum-3-mxmz6gjr.webp', heroAlt: 'CAELUM Astrum amplifier, green top with the gold CAELUM badge'
@@ -94,15 +70,15 @@
   const marks = () => `<p class="abmarks">${AB.marks.map(m => `<span>${m}</span>`).join(' <i>·</i> ')}</p>`;
   const lead = (h = 'h1') => `<span class="abeye">${AB.eye}</span><${h} class="abh1">${AB.h1}</${h}><p class="abintro">${AB.intro}</p>${marks()}`;
   const craftText = () => `<span class="abeye">${AB.craft.eye}</span><h2>${AB.craft.h2}</h2>${AB.craft.ps.map(p => `<p>${p}</p>`).join('')}`;
-  const philText = (big = true) => `<span class="abeye">${AB.phil.eye}</span>${big ? '<p class="ab300"><b>300</b><span>numbered units<br>per model</span></p>' : ''}<h2>${AB.phil.h2}</h2><p>${AB.phil.p1}</p><p class="abquote">${AB.phil.quote}</p><p>${AB.phil.p2}</p>`;
-  const lineHead = () => `<div class="abhead rv"><span class="abeye">${AB.lineEye}</span><h2>${AB.lineH}</h2></div>`;
+  const philText = (big = true) => `<span class="abeye">${AB.phil.eye}</span>${big ? '<p class="ab300"><b>300</b><span>numbered units<br>per model</span></p>' : ''}<h2>${AB.phil.h2}</h2><p>${AB.phil.p1}</p><p>${AB.phil.p2}</p>`;
+  const lineHead = () => `<div class="abhead rv"><span class="abeye">${AB.lineEye}</span></div>`;
   const cards = () => `<ol class="abtiers">${T.map((t, i) => `
     <li class="s${i + 1} rv" style="--d:${i * 90}ms"><a href="${t.k}.html"><small>Series ${i + 1}</small>
       <img class="copper" src="img/word-${t.k}.webp" alt="${e(t.name.toUpperCase())}"><p>${AB.line[t.k] || e(t.d || '')}</p>
       <span class="abgo">Explore ${e(t.name)} <span aria-hidden="true">→</span></span></a></li>`).join('')}</ol>`;
   const rows = () => `<ol class="abrows">${T.map(t => `<li class="rv"><a href="${t.k}.html"><img class="copper" src="img/word-${t.k}.webp" alt="${e(t.name.toUpperCase())}"><span>${AB.line[t.k]}</span><i aria-hidden="true">→</i></a></li>`).join('')}</ol>`;
   const ending = () => `<section class="abend" id="welcome"><div class="wrap rv"><img class="copper" src="img/emblem.webp" alt=""><h2>Meet Caelum.</h2><p>Welcome to our sky.</p>
-  <div class="cta"><a class="btn solid" href="${T[0].k}.html">Start with ${T[0].name}</a>${C.shareBtn('about-layered')}</div></div></section>`;
+  <div class="cta"><a class="btn solid" href="${T[0].k}.html">Start with ${T[0].name}</a>${C.shareBtn('about')}</div></div></section>`;
   const fig = (src, alt, cls = 'big') => `<figure class="${cls}"><img src="${src}" alt="${alt}" loading="lazy"></figure>`;
   const editorialBody = () => `
 <section class="abs" id="craft"><div class="wrap abgrid"><div class="abcopy rv">${craftText()}</div>
@@ -132,7 +108,7 @@
 <section class="abmin abmintop pagetop" id="about"><div class="abminin rv">${lead()}<figure class="abminph"><img src="${AB.hero}" alt="${AB.heroAlt}"></figure></div></section>
 <section class="abmin" id="craft"><div class="abminin rv"><span class="abnum">I</span>${craftText()}${fig(AB.craft.img, AB.craft.alt, 'abminph')}</div></section>
 <section class="abmin" id="philosophy"><div class="abminin rv"><span class="abnum">II</span>${philText(false)}${fig(AB.phil.img, AB.phil.alt, 'abminph')}</div></section>
-<section class="abmin" id="lineup"><div class="abminin rv"><span class="abnum">III</span><span class="abeye">${AB.lineEye}</span><h2>${AB.lineH}</h2>${rows()}</div></section>` + ending(),
+<section class="abmin" id="lineup"><div class="abminin rv"><span class="abnum">III</span><span class="abeye">${AB.lineEye}</span>${rows()}</div></section>` + ending(),
     // 4 into the dark sky: the background darkens as you scroll, Astrum blue to Umbra black
     4: () => `<div class="abdescent">${heroSplit()}${editorialBody()}${ending()}</div>`,
     // 5 sticky photo: on wide screens the photo stays and changes with the chapter
@@ -145,7 +121,7 @@
   <div class="abstickcopy">
     <div class="abstep" id="craft">${fig(AB.craft.img, AB.craft.alt, 'abinline')}<div class="abcopy">${craftText()}</div></div>
     <div class="abstep" id="philosophy">${fig(AB.phil.img, AB.phil.alt, 'abinline')}<div class="abcopy">${philText()}</div></div>
-    <div class="abstep" id="lineup"><div class="abcopy"><span class="abeye">${AB.lineEye}</span><h2>${AB.lineH}</h2>${rows()}</div></div>
+    <div class="abstep" id="lineup"><div class="abcopy"><span class="abeye">${AB.lineEye}</span>${rows()}</div></div>
   </div>
 </div></section>` + ending(),
     // 6 chapters in tabs: the long story kept to one screen
@@ -154,7 +130,7 @@
   <div class="abtabs" role="tablist"><button type="button" role="tab" aria-selected="true" aria-controls="abp1" id="abt1">Craftsmanship</button><button type="button" role="tab" aria-selected="false" aria-controls="abp2" id="abt2" tabindex="-1">Philosophy</button><button type="button" role="tab" aria-selected="false" aria-controls="abp3" id="abt3" tabindex="-1">Line-up</button></div>
   <div class="abpane" role="tabpanel" id="abp1" aria-labelledby="abt1"><div class="abgrid"><div class="abcopy">${craftText()}</div><div class="abpics">${fig(AB.craft.img, AB.craft.alt)}${fig(AB.craft.img2, AB.craft.alt2, 'small')}</div></div></div>
   <div class="abpane" role="tabpanel" id="abp2" aria-labelledby="abt2" hidden><div class="abgrid flip"><div class="abcopy">${philText()}</div><div class="abpics">${fig(AB.phil.img, AB.phil.alt)}</div></div></div>
-  <div class="abpane" role="tabpanel" id="abp3" aria-labelledby="abt3" hidden><div class="abhead"><span class="abeye">${AB.lineEye}</span><h2>${AB.lineH}</h2></div>${cards()}</div>
+  <div class="abpane" role="tabpanel" id="abp3" aria-labelledby="abt3" hidden><div class="abhead"><span class="abeye">${AB.lineEye}</span></div>${cards()}</div>
 </div></section>` + ending(),
     // 7 galaxy and story: the turning galaxy as the first screen, the story below
     7: () => `
@@ -165,8 +141,8 @@
 </div><a class="abdown" href="#craft">Our story <span aria-hidden="true">↓</span></a></section>` + editorialBody() + ending()
   };
 
-  C.views['about-layered'] = {
-    title: 'CAELUM: About (layered preview)',
+  C.views.about = {
+    title: 'CAELUM: About',
     render(el) {
       const q = +new URLSearchParams(location.search).get('as');
       let st = q >= 1 && q <= AB_STYLES.length ? q : (+localStorage.getItem('caelum-about-style') || 1);
