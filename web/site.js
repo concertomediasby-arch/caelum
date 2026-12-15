@@ -43,6 +43,12 @@
 
   // Section builders used by the About, Distribution and Contact pages (pages.js)
   // Official distributors, grouped by region (content.js, edited in admin.html)
+  // the three parts of About, shown one at a time; the header's About panel lists them
+  C.aboutParts = [
+    {id: 'about', tab: 'About CAELUM', sub: 'The sky, in four series.'},
+    {id: 'craft', tab: 'Craftsmanship', sub: 'Under one sky, every sound finds its place.'},
+    {id: 'philosophy', tab: 'Philosophy', sub: 'One number, one owner, one story.'}
+  ];
   C.distributors = C.content.distributors || [];
   const where = d => [d.city, d.country].filter(Boolean).join(', ');
   C.distributors.forEach(d => {
@@ -221,11 +227,12 @@ ${pins.map(o => `<a class="mlabel${o.p[0] > M.w * .78 ? ' left' : ''}" href="dis
 <header class="nav" id="nav">
   <div class="hv">
     ${brand()}
-    <nav class="topics" aria-label="Sections"><button type="button" id="serbtn" aria-expanded="false" aria-controls="sermenu">Series <span aria-hidden="true">▾</span></button><a href="about.html" data-k="about">About</a><a href="distribution.html" data-k="distribution">Distribution</a></nav>
+    <nav class="topics" aria-label="Sections"><button type="button" id="serbtn" aria-expanded="false" aria-controls="sermenu">Series <span aria-hidden="true">▾</span></button><button type="button" id="abbtn" aria-expanded="false" aria-controls="abmenu">About <span aria-hidden="true">▾</span></button><a href="distribution.html" data-k="distribution">Distribution</a></nav>
     <a class="btn solid hcta" href="contact.html">Contact</a>
     <p class="cur off" id="cur" aria-live="polite"></p>
     <button class="menu" type="button" id="menubtn" aria-controls="overlay" aria-expanded="false"><i></i><span>Menu</span></button>
   </div>
+  <div class="sermenu abmenu" id="abmenu" hidden>${C.aboutParts.map(x => `<a href="about.html${x.id === 'about' ? '' : '#' + x.id}" data-a="${x.id}"><b>${x.tab}</b><small>${C.esc(x.sub)}</small></a>`).join('')}</div>
   <div class="sermenu" id="sermenu" hidden>${T.map(t => `<a href="${t.k}.html" data-v="${t.k}"><img class="copper" src="img/word-${t.k}.webp" alt="${t.name.toUpperCase()}"><small>${C.esc(t.mean)}</small></a>`).join('')}</div>
 </header>
 <div class="overlay" id="overlay" hidden role="dialog" aria-modal="true" aria-label="Menu">
@@ -252,6 +259,13 @@ ${pins.map(o => `<a class="mlabel${o.p[0] > M.w * .78 ? ' left' : ''}" href="dis
         open() { overlay.hidden = false; menubtn.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; document.getElementById('closemenu').focus({preventScroll: true}); },
         close(refocus) { overlay.hidden = true; menubtn.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; if (refocus) menubtn.focus({preventScroll: true}); }
       });
+      const abmenu = document.getElementById('abmenu'), abbtn = document.getElementById('abbtn');
+      C.router.overlay('aboutmenu', {
+        open() { abmenu.hidden = false; abbtn.setAttribute('aria-expanded', 'true'); },
+        close(refocus) { abmenu.hidden = true; abbtn.setAttribute('aria-expanded', 'false'); if (refocus) abbtn.focus({preventScroll: true}); }
+      });
+      abbtn.addEventListener('click', e => { e.stopPropagation(); abmenu.hidden ? C.router.open('aboutmenu') : C.router.close(); });
+      document.addEventListener('click', e => { if (!abmenu.hidden && !e.target.closest('#abmenu,#abbtn')) C.router.close(); });
       C.router.overlay('series', {
         open() { sermenu.hidden = false; serbtn.setAttribute('aria-expanded', 'true'); },
         close(refocus) { sermenu.hidden = true; serbtn.setAttribute('aria-expanded', 'false'); if (refocus) serbtn.focus({preventScroll: true}); }
@@ -300,6 +314,8 @@ ${pins.map(o => `<a class="mlabel${o.p[0] > M.w * .78 ? ' left' : ''}" href="dis
         on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
       });
       document.getElementById('serbtn').classList.toggle('on', !!T.find(x => x.k === k));
+      document.getElementById('abbtn').classList.toggle('on', k === 'about');
+      if (k !== 'about') document.querySelectorAll('#abmenu a').forEach(a => { a.classList.remove('on'); a.removeAttribute('aria-current'); });
       const t = T.find(x => x.k === k);
       document.querySelectorAll('a.ask').forEach(a => { a.href = C.ask(t && t.name); });
       this.watch(k === 'about', labels || {});

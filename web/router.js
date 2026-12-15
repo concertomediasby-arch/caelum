@@ -86,6 +86,7 @@
     Object.entries({...globalOv, ...viewOv}).forEach(([n, o]) => { if (n !== s.ov && o.isOpen) { o.isOpen = false; o.close(how === 'pop'); } });
     const changed = showView(s.v);
     C.chrome.setView(s.v, current.api.labels, s.i > 0);
+    current.api.hash && current.api.hash(s.h || '');
     stepFns.forEach(f => f(s.step || null));
     if (s.ov && ov(s.ov)) { const o = ov(s.ov); if (o.isOpen) o.update && o.update(s.arg); else { o.isOpen = true; o.open(s.arg); } }
 
@@ -163,6 +164,8 @@
       if (state.i > 0) history.back();
       else if (state.v !== 'index') push({v: 'index', h: '', ov: null, step: null}, true);
     },
+    // a view that shows its parts one at a time (About) keeps the address in step
+    hash(h) { state = {...state, h}; history.replaceState(state, '', urlFor(state)); },
     get state() { return state; }
   };
 

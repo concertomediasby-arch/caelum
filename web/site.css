@@ -48,6 +48,9 @@ p{margin:0}
 .hcta.btn{min-height:40px;padding:0 20px;font-size:15px}
 .sermenu{pointer-events:auto;width:min(760px,100%);margin:10px auto 0;padding:10px;border-radius:24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;background:rgba(8,22,46,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 0 0 1px rgba(247,199,162,.22),0 24px 50px -20px rgba(0,0,0,.8)}
 .sermenu[hidden]{display:none}
+.abmenu{grid-template-columns:repeat(3,minmax(0,1fr))}
+.abmenu a{align-content:start}
+.abmenu b{color:var(--hi);font-weight:400;font-size:clamp(15px,1.25vw,19px);letter-spacing:.24em;text-transform:uppercase}
 .sermenu a{display:grid;gap:8px;padding:18px 14px 14px;border-radius:16px;color:var(--ink);text-decoration:none;text-align:center}
 .sermenu a:hover,.sermenu a.on{background:rgba(247,199,162,.1)}
 .sermenu img{width:100%;aspect-ratio:1440/240}
@@ -649,11 +652,6 @@ a.mlabel:hover{box-shadow:0 0 0 1px var(--hi),0 10px 30px -12px rgba(0,0,0,.7)}
 #about .solarin{min-height:0;width:100%}
 body[data-view=about] footer{display:none}
 .abslides{display:flex;flex-direction:column;gap:clamp(18px,2.4vh,28px);text-align:left;max-width:600px}
-.abtabs{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;align-self:flex-start;background:rgba(3,10,28,.45)}
-.abtabs button{font:inherit;font-size:13px;letter-spacing:.06em;color:var(--mute);background:none;border:0;border-radius:999px;padding:8px 16px;cursor:pointer;transition:color .3s,background .3s}
-.abtabs button:hover{color:var(--ink)}
-.abtabs button[aria-selected=true]{background:linear-gradient(180deg,var(--hi),var(--cu));color:#2a160b}
-.abtabs button:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
 .abpanes{display:grid;touch-action:pan-y}
 .abpane{grid-area:1/1;opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
 .abpane:not(.on){visibility:hidden;transition:opacity .6s ease,transform .6s,visibility 0s .6s}
@@ -674,7 +672,7 @@ body[data-view=about] footer{display:none}
   #about .solar{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);width:min(150vw,640px);margin:0;opacity:.18;pointer-events:none}
   #about .solar .planet{pointer-events:none}
 }
-@media(max-width:520px){.abtabs button{padding:7px 11px;font-size:12px}.abmarks{letter-spacing:.14em}}
+@media(max-width:520px){.abmarks{letter-spacing:.14em}}
 @media(prefers-reduced-motion:reduce){.abpane{transition:none}}
 /* price, at the foot of the specification card */
 .pdprice{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:18px -32px 0;padding:16px 32px;border-top:1px solid var(--line)}

@@ -68,46 +68,42 @@
   const philText = (big = true) => `<span class="abeye">${AB.phil.eye}</span>${big ? '<p class="ab300"><b>300</b><span>numbered units<br>per model</span></p>' : ''}<h2>${AB.phil.h2}</h2><p>${AB.phil.p1}</p><p>${AB.phil.p2}</p>`;
   // About is one screen, no scrolling: the words sit in three slides beside the
   // turning galaxy, chosen with the headline tabs, the arrows, the keyboard or a swipe
-  const SLIDES = [
-    {id: 'about', tab: 'About', html: () => lead()},
-    {id: 'craft', tab: 'Craftsmanship', html: () => craftText()},
-    {id: 'philosophy', tab: 'Philosophy', html: () => philText(false)}
-  ];
+  const PART_HTML = {about: () => lead(), craft: () => craftText(), philosophy: () => philText(false)};
+  const SLIDES = C.aboutParts.map(x => ({...x, html: PART_HTML[x.id]}));
   C.views.about = {
     title: 'CAELUM: About',
     render(el) {
+      // one screen: the words, one part at a time (chosen in the header's About
+      // panel, with the arrows, the keyboard or a swipe), beside the turning galaxy
       el.innerHTML = `
 <section class="solarpage pagetop" id="about"><div class="solarin">
   <div class="abtext abslides">
-    <div class="abtabs" role="tablist" aria-label="About CAELUM">${SLIDES.map((x, i) => `<button type="button" role="tab" id="abt-${x.id}" aria-controls="abp-${x.id}" aria-selected="${i ? 'false' : 'true'}" tabindex="${i ? -1 : 0}">${x.tab}</button>`).join('')}</div>
-    <div class="abpanes">${SLIDES.map((x, i) => `<div class="abpane${i ? '' : ' on'}" role="tabpanel" id="abp-${x.id}" aria-labelledby="abt-${x.id}">${x.html(i ? 'h2' : 'h1')}</div>`).join('')}</div>
+    <div class="abpanes">${SLIDES.map((x, i) => `<div class="abpane${i ? '' : ' on'}" id="abp-${x.id}" role="group" aria-roledescription="slide" aria-label="${x.tab}"${i ? ' aria-hidden="true"' : ''}>${x.html()}</div>`).join('')}</div>
     <div class="abnav"><button type="button" class="abprev" aria-label="Previous">‹</button><span class="abcount" aria-live="polite">1 / ${SLIDES.length}</span><button type="button" class="abnext" aria-label="Next">›</button></div>
   </div>
   <div class="solar" role="group" aria-label="The CAELUM series lineup"><canvas class="gal" aria-hidden="true"></canvas>
     <img class="sun copper" src="img/emblem.webp" alt="CAELUM">${T.map(planet).join('')}</div>
 </div></section>`;
       galaxy(el.querySelector('.gal'));
-      const tabs = [...el.querySelectorAll('.abtabs [role=tab]')], panes = [...el.querySelectorAll('.abpane')];
-      const count = el.querySelector('.abcount');
+      const panes = [...el.querySelectorAll('.abpane')], count = el.querySelector('.abcount');
+      const items = () => document.querySelectorAll('#abmenu a');
       let cur = 0;
-      const go = (n, focus) => {
+      const set = n => {
         n = (n + SLIDES.length) % SLIDES.length;
-        if (n === cur) return;
-        panes[cur].classList.remove('on');
-        tabs[cur].setAttribute('aria-selected', 'false'); tabs[cur].tabIndex = -1;
-        cur = n;
-        panes[n].classList.add('on');
-        tabs[n].setAttribute('aria-selected', 'true'); tabs[n].tabIndex = 0;
-        if (focus) tabs[n].focus();
+        panes.forEach((p, i) => { p.classList.toggle('on', i === n); i === n ? p.removeAttribute('aria-hidden') : p.setAttribute('aria-hidden', 'true'); });
+        items().forEach(a => { const on = a.dataset.a === SLIDES[n].id; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
         count.textContent = `${n + 1} / ${SLIDES.length}`;
-        history.replaceState(history.state, '', location.pathname + location.search + (n ? '#' + SLIDES[n].id : ''));
+        const changed = n !== cur; cur = n;
+        return changed;
       };
-      tabs.forEach((b, i) => b.addEventListener('click', () => go(i)));
-      el.querySelector('.abtabs').addEventListener('keydown', ev => {
-        if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') { ev.preventDefault(); go(cur + (ev.key === 'ArrowRight' ? 1 : -1), true); }
-      });
+      // the arrows, keys and swipes change the part in place and keep the address in step
+      const go = n => { if (set(n)) C.router.hash(cur ? SLIDES[cur].id : ''); };
       el.querySelector('.abprev').addEventListener('click', () => go(cur - 1));
       el.querySelector('.abnext').addEventListener('click', () => go(cur + 1));
+      const onKey = ev => {
+        if (document.body.dataset.view !== 'about' || ev.target.closest('input,textarea,dialog,[role=tablist]')) return;
+        if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') { ev.preventDefault(); go(cur + (ev.key === 'ArrowRight' ? 1 : -1)); }
+      };
       // swipe left or right on the words (not from the left edge, which means Back)
       const box = el.querySelector('.abpanes');
       let x0 = null, y0 = 0;
@@ -118,9 +114,13 @@
         if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) go(cur + (dx < 0 ? 1 : -1));
       });
       box.addEventListener('pointercancel', () => { x0 = null; });
-      const start = SLIDES.findIndex(x => '#' + x.id === location.hash);
-      if (start > 0) go(start);
-      return {labels: {about: 'About'}};
+      return {
+        labels: {about: 'About'},
+        // the address names the part: about.html, about.html#craft, about.html#philosophy
+        hash(h) { set(Math.max(0, SLIDES.findIndex(x => x.id === h))); },
+        show() { addEventListener('keydown', onKey); },
+        hide() { removeEventListener('keydown', onKey); }
+      };
     }
   };
 
