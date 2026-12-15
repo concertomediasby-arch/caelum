@@ -683,3 +683,7 @@ body[data-view=about] footer{display:none}
 @media(max-width:900px) and (max-height:700px){.abpane p{font-size:14px;line-height:1.6;margin-bottom:10px}.abpane h2{font-size:24px;margin-bottom:14px}.abeye{margin-bottom:12px}}
 /* the 300 in the Philosophy headline, in copper gold */
 .abpane .gold{background:linear-gradient(180deg,#f9e0b9,#d39775 60%,#b07a5a);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:400}
+/* home: the three marks under the opening film */
+.filmmarks{position:absolute;left:0;right:0;bottom:clamp(22px,4vh,44px);margin:0;padding:0 80px;text-align:center;color:var(--hi);font-size:clamp(12px,1vw,15px);letter-spacing:.3em;text-transform:uppercase;pointer-events:none;text-shadow:0 1px 12px rgba(0,0,0,.7)}
+.filmmarks i{font-style:normal;margin:0 .7em;opacity:.6}
+@media(max-width:600px){.filmmarks{letter-spacing:.18em;font-size:11px;padding:0 64px 0 16px;bottom:calc(24px + env(safe-area-inset-bottom))}.filmmarks i{margin:0 .4em}}

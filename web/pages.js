@@ -79,20 +79,19 @@
 <section class="solarpage pagetop" id="about"><div class="solarin">
   <div class="abtext abslides">
     <div class="abpanes">${SLIDES.map((x, i) => `<div class="abpane${i ? '' : ' on'}" id="abp-${x.id}" role="group" aria-roledescription="slide" aria-label="${x.tab}"${i ? ' aria-hidden="true"' : ''}>${x.html()}</div>`).join('')}</div>
-    <div class="abnav"><button type="button" class="abprev" aria-label="Previous">‹</button><span class="abcount" aria-live="polite">1 / ${SLIDES.length}</span><button type="button" class="abnext" aria-label="Next">›</button></div>
+    <div class="abnav"><button type="button" class="abprev" aria-label="Previous">‹</button><button type="button" class="abnext" aria-label="Next">›</button></div>
   </div>
   <div class="solar" role="group" aria-label="The CAELUM series lineup"><canvas class="gal" aria-hidden="true"></canvas>
     <img class="sun copper" src="img/emblem.webp" alt="CAELUM">${T.map(planet).join('')}</div>
 </div></section>`;
       galaxy(el.querySelector('.gal'));
-      const panes = [...el.querySelectorAll('.abpane')], count = el.querySelector('.abcount');
+      const panes = [...el.querySelectorAll('.abpane')];
       const items = () => document.querySelectorAll('#abmenu a');
       let cur = 0;
       const set = n => {
         n = (n + SLIDES.length) % SLIDES.length;
         panes.forEach((p, i) => { p.classList.toggle('on', i === n); i === n ? p.removeAttribute('aria-hidden') : p.setAttribute('aria-hidden', 'true'); });
         items().forEach(a => { const on = a.dataset.a === SLIDES[n].id; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
-        count.textContent = `${n + 1} / ${SLIDES.length}`;
         const changed = n !== cur; cur = n;
         return changed;
       };

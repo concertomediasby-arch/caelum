@@ -15,6 +15,7 @@
       el.innerHTML = `
 <section class="hero stage" id="top">
   <video id="film" src="media/caelum-opening.mp4" poster="media/caelum-opening-poster.webp" playsinline loop preload="auto" aria-label="CAELUM opening film: Astrum, Aurora, Nox, Umbra, then the CAELUM logo"></video>
+  <p class="filmmarks">Made in Korea <i aria-hidden="true">·</i> Handcrafted <i aria-hidden="true">·</i> Designed from scratch</p>
   <button class="snd" type="button" id="snd" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></svg><span class="sr"></span></button>
 </section>`;
       const v = el.querySelector('#film'), btn = el.querySelector('#snd');
