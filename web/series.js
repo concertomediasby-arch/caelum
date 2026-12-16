@@ -3,7 +3,7 @@
 (() => {
   const C = window.CAELUM, T = C.tiers;
   C.views = C.views || {};
-  T.forEach((t, i) => { C.views[t.k] = {title: `CAELUM ${t.name}: ${t.mean}`, render: el => build(el, t.k, i, t)}; });
+  T.forEach((t, i) => { C.views[t.k] = {title: `CAELUM ${t.name}: ${t.mean} | Car audio amplifier`, render: el => build(el, t.k, i, t)}; });
 
 function build(el, k, i, t) {
   const $ = id => el.querySelector('#' + id);

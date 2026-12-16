@@ -71,7 +71,7 @@
   const PART_HTML = {about: () => lead(), craft: () => craftText(), philosophy: () => philText(false)};
   const SLIDES = C.aboutParts.map(x => ({...x, html: PART_HTML[x.id]}));
   C.views.about = {
-    title: 'CAELUM: About',
+    title: 'About CAELUM | The sky, in four series',
     render(el) {
       // one screen: the words, one part at a time (chosen in the header's About
       // panel, with the arrows, the keyboard or a swipe), beside the turning galaxy
@@ -121,7 +121,7 @@
   };
 
   C.views.distribution = {
-    title: 'CAELUM: Distribution',
+    title: 'CAELUM Distributors | Official distributors by country',
     render(el) {
       el.innerHTML = C.distHTML();
       C.drawMap(el.querySelector('.worldmap'));
@@ -175,7 +175,7 @@
   };
 
   C.views.contact = {
-    title: 'CAELUM: Contact',
+    title: 'Contact CAELUM | MOTION CO., LTD, Incheon, Korea',
     render(el) {
       el.innerHTML = '<section class="reach pagetop" id="contact"><div class="wrap"><div id="constellation"></div><div class="shrow center">' + C.shareBtn('contact') + '</div></div></section>';
       C.renderContact(el.querySelector('#constellation'));

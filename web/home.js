@@ -8,11 +8,12 @@
   C.views = C.views || {};
 
   C.views.index = {
-    title: 'CAELUM',
+    title: 'CAELUM | Handcrafted car audio amplifiers from Korea',
     render(el) {
       el.innerHTML = `
 <section class="hero stage" id="top">
   <video id="film" src="media/caelum-opening.mp4" poster="media/caelum-opening-poster.webp" playsinline loop preload="auto" aria-label="CAELUM opening film: Astrum, Aurora, Nox, Umbra, then the CAELUM logo"></video>
+  <h1 class="sr">CAELUM: handcrafted car audio amplifiers from Korea, in four series: Astrum, Aurora, Nox and Umbra</h1>
   <p class="filmmarks"><span>Made in Korea</span><i aria-hidden="true">·</i><span>Handcrafted</span><i class="br" aria-hidden="true">·</i><span>Designed from scratch</span></p>
 </section>`;
       const v = el.querySelector('#film');

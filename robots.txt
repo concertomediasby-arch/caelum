@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /editor/
+Disallow: /web/admin.html
+Disallow: /motion/
+
+Sitemap: https://www.caelum-audio.co.kr/sitemap.xml
