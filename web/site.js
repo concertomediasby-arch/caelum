@@ -169,7 +169,7 @@ ${pins.map(o => `<a class="mlabel${o.p[0] > M.w * .78 ? ' left' : ''}" href="dis
 
   C.chrome = {
     // Share: on phones and tablets the system share sheet; elsewhere (or if it is not
-    // allowed) a small sheet with WhatsApp, Facebook, LinkedIn, X, email and copy link.
+    // allowed) a small sheet with WhatsApp, Facebook, LinkedIn, X, Instagram, email and copy link.
     // The sheet is a modal dialog so it also works above the specification page.
     shareSheet() {
       document.body.insertAdjacentHTML('beforeend', `
@@ -177,23 +177,33 @@ ${pins.map(o => `<a class="mlabel${o.p[0] > M.w * .78 ? ' left' : ''}" href="dis
   <div class="shtop"><h2 id="shttl">Share</h2><button class="menu x" type="button" id="shx">Close <span aria-hidden="true">✕</span></button></div>
   <p class="shwhat" id="shwhat"></p>
   <div class="shgrid" id="shgrid"></div>
+  <p class="shnote" id="shnote" role="status" hidden></p>
   <div class="shcopy"><input id="shurl" readonly aria-label="Link"><button class="btn solid" type="button" id="shcopy">Copy link</button></div>
 </dialog>`);
       const box = document.getElementById('sharebox'), url = document.getElementById('shurl'), cp = document.getElementById('shcopy');
       const enc = encodeURIComponent;
+      const note = document.getElementById('shnote');
       const close = () => { if (box.open) box.close(); };
+      // clipboard first, then the old select-and-copy for browsers that refuse it
+      const copy = async text => {
+        try { await navigator.clipboard.writeText(text); return true; } catch (err) {
+          url.select(); try { return document.execCommand('copy'); } catch (e2) { return false; }
+        }
+      };
       const sheet = it => {
         const u = C.siteUrl + it.path;
         document.getElementById('shwhat').textContent = it.title;
-        url.value = u; cp.textContent = 'Copy link';
+        url.value = u; cp.textContent = 'Copy link'; note.hidden = true;
         const links = [
           ['WhatsApp', `https://wa.me/?text=${enc(it.title + '\n' + u)}`],
           ['Facebook', `https://www.facebook.com/sharer/sharer.php?u=${enc(u)}`],
           ['LinkedIn', `https://www.linkedin.com/sharing/share-offsite/?url=${enc(u)}`],
           ['X', `https://twitter.com/intent/tweet?text=${enc(it.title)}&url=${enc(u)}`],
+          // Instagram has no web share link: the link is copied and Instagram opens
+          ['Instagram', 'https://www.instagram.com/'],
           ['Email', `mailto:?subject=${enc(it.title)}&body=${enc(it.text + '\n\n' + u)}`]
         ];
-        document.getElementById('shgrid').innerHTML = links.map(([n, h]) => `<a class="btn" href="${h}"${n === 'Email' ? '' : ' target="_blank" rel="noopener"'}>${n}</a>`).join('');
+        document.getElementById('shgrid').innerHTML = links.map(([n, h]) => `<a class="btn" href="${h}"${n === 'Email' ? '' : ' target="_blank" rel="noopener"'}${n === 'Instagram' ? ' data-ig' : ''}>${n}</a>`).join('');
         box.showModal();
       };
       document.addEventListener('click', async e => {
@@ -208,13 +218,20 @@ ${pins.map(o => `<a class="mlabel${o.p[0] > M.w * .78 ? ' left' : ''}" href="dis
       document.getElementById('shx').addEventListener('click', close);
       box.addEventListener('click', e => { if (e.target === box) close(); });
       box.addEventListener('cancel', e => e.stopPropagation());
-      box.addEventListener('click', e => { if (e.target.closest('#shgrid a')) setTimeout(close, 0); });
+      box.addEventListener('click', e => {
+        const a = e.target.closest('#shgrid a'); if (!a) return;
+        if (!a.hasAttribute('data-ig')) { setTimeout(close, 0); return; }
+        // Instagram opens in a new tab (the link's own default); the sheet stays
+        // open with the notice, so the visitor sees what to do when they come back
+        copy(url.value).then(ok => {
+          note.textContent = ok ? 'Link copied, paste it in Instagram' : 'Copy the link below, then paste it in Instagram';
+          note.hidden = false;
+          if (!ok) url.select();
+        });
+      });
       window.addEventListener('popstate', close);
       cp.addEventListener('click', async () => {
-        let ok = false;
-        try { await navigator.clipboard.writeText(url.value); ok = true; } catch (err) {
-          url.select(); try { ok = document.execCommand('copy'); } catch (e2) {}
-        }
+        const ok = await copy(url.value);
         cp.textContent = ok ? 'Link copied' : 'Select and copy';
         if (!ok) url.select();
       });
