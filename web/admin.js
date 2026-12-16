@@ -4,7 +4,7 @@
 // the editor's own fine-grained token, kept in this browser only.
 (() => {
   const REPO = {owner: 'concertomediasby-arch', name: 'caelum', branch: 'claude/fervent-hamilton-c4j1om'};
-  const SITE = 'https://concertomediasby-arch.github.io/caelum/web/';
+  const SITE = 'https://www.caelum-audio.co.kr/web/';
   const CONTENT_PATH = 'web/content.js';
   const API = 'https://api.github.com';
   const HEAD = '// CAELUM site content: series texts, prices, specifications, photos, contact and\n// distributors. Written by the editor (admin.html); it can also be edited by hand,\n// as long as everything after "window.CAELUM_CONTENT = " stays valid JSON.\n';
