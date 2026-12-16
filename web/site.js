@@ -118,7 +118,7 @@
   <path class="land" d="${M.dots}"/>
   ${pins.map(o => arc(o.p)).join('')}
   <image class="fac" href="img/emblem.webp" x="${fx - 6}" y="${fy - 11}" width="12" height="21.4"/>
-  ${pins.map(o => `<g class="mpin" transform="translate(${o.p[0]} ${o.p[1]})"><circle class="pulse" r="4"/><circle class="core" r="3.4"/></g>`).join('')}
+  ${pins.map(o => `<g class="mpin" data-pin="${esc(o.d.code)}" transform="translate(${o.p[0]} ${o.p[1]})"><circle class="pulse" r="4"/><circle class="core" r="3.4"/></g>`).join('')}
 </svg>
 <div class="mlabel fac${fx > M.w * .78 ? ' left' : ''}" style="${pct(fx, fy)}"><b>Made in Incheon, Korea</b><span>${esc(C.contact.company)}</span></div>
 ${pins.map(o => `<a class="mlabel${o.p[0] > M.w * .78 ? ' left' : ''}" href="distribution.html#${esc(o.d.code)}" data-dist="${esc(o.d.code)}" aria-haspopup="dialog" style="${pct(o.p[0], o.p[1])}">${flag(o.d.code)}<span><b>${esc(o.d.country)}${o.d.city ? ` <small>· ${esc(o.d.city)}</small>` : ''}</b><span>${esc(o.d.company)}</span></span></a>`).join('')}`;
