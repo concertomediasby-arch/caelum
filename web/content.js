@@ -257,7 +257,9 @@ window.CAELUM_CONTENT = {
       "region": "Asia",
       "code": "ID",
       "country": "Indonesia",
-      "company": "CV Concerto Audio Indonesia"
+      "company": "CV Concerto Audio Indonesia",
+      "city": "Surabaya",
+      "address": "Jl. Sukosemolo No.12, Semolowaru, Kec. Sukolilo, Surabaya, Jawa Timur 60119"
     }
   ]
 };

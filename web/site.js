@@ -92,7 +92,7 @@
     return `
 <div class="dctop">${flag(d.code)}<div><p class="dcwhere">${esc(where(d))}</p><h2 id="dcname">${esc(d.company)}</h2><p class="dcrole">Official CAELUM distributor</p></div>
   <button class="dcx" type="button" id="dcx" aria-label="Close">✕</button></div>
-<div class="dcrows">${d.whatsapp ? row('wa', 'WhatsApp', d.whatsapp, C.waUrl(d.whatsapp)) : ''}${d.address ? row('pin', 'Address · open in Google Maps', d.address, C.mapsUrl(d)) : ''}</div>
+<div class="dcrows">${d.whatsapp ? row('wa', 'WhatsApp', d.whatsapp, C.waUrl(d.whatsapp)) : ''}${d.email ? row('em', 'Email', d.email, 'mailto:' + d.email) : ''}${d.address ? row('pin', 'Address · open in Google Maps', d.address, C.mapsUrl(d)) : ''}</div>
 <div class="dcacts">${d.whatsapp ? `<a class="btn solid" href="${esc(C.waUrl(d.whatsapp))}" target="_blank" rel="noopener">Chat on WhatsApp</a>` : ''}${C.shareBtn('dist-' + d.code)}</div>`;
   };
   // World map with a pin for every distributor country and a line from the

@@ -154,8 +154,8 @@
       const overlays = {dist: {
         open(code) {
           from = document.activeElement;
-          // on a phone the map sits low on the page: bring it up under the header first
-          if (innerWidth <= 600 && clip) { const t = clip.getBoundingClientRect().top; if (t > 80) window.scrollBy({top: t - 72, behavior: 'instant'}); }
+          // bring the map up under the header first, so the pin has room above the card
+          if (clip) { const t = clip.getBoundingClientRect().top; if (t > 80) window.scrollBy({top: t - 72, behavior: 'instant'}); }
           dc.innerHTML = C.distCard(code); if (!dc.open) dc.showModal(); place(code);
         },
         update(code) { dc.innerHTML = C.distCard(code); place(code); },

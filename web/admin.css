@@ -251,5 +251,5 @@ input[type=checkbox],input[type=radio]{accent-color:var(--cu);width:15px;height:
 .eye[aria-pressed=true] .slash{display:inline}
 
 /* distributor address: its own full-width line under the row */
-@media(min-width:761px){.tbl.dist .rowe .wa{grid-column:1/3;grid-row:2;border-left:0!important}.tbl.dist .rowe .addr{grid-column:3/-1;grid-row:2}.tbl.dist .rowe .tools{grid-row:1;grid-column:-2}}
-@media(max-width:760px){.tbl.dist .rowe .addr,.tbl.dist .rowe .wa{grid-column:1/-1}}
+@media(min-width:761px){.tbl.dist .rowe .wa{grid-column:1/3;grid-row:2;border-left:0!important}.tbl.dist .rowe .em{grid-column:3/4;grid-row:2}.tbl.dist .rowe .addr{grid-column:4/-1;grid-row:2}.tbl.dist .rowe .tools{grid-row:1;grid-column:-2}}
+@media(max-width:760px){.tbl.dist .rowe .addr,.tbl.dist .rowe .wa,.tbl.dist .rowe .em{grid-column:1/-1}}
