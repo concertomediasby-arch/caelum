@@ -43,8 +43,8 @@ ${groups.map((g, i) => `<div class="sppane" role="tabpanel" id="spp${i}" aria-la
 </div></section>` : `
 <section class="screen s${i + 1} shero" id="hero"><div class="in">
   ${heading}${storyP}
-  <div class="cta center">${ask}${C.shareBtn(k)}</div>
-</div><a class="next" href="#detail">↓ Details</a></section>`;
+  <div class="cta center">${ask}<button class="btn" type="button" id="specbtn" aria-haspopup="dialog">Specification</button>${C.shareBtn(k)}</div>
+</div></section>`;
 
   // The gallery and specifications live in a full-screen page that only opens from
   // the Specification button; it is a history step, so Back and Close shut it
@@ -78,6 +78,8 @@ ${groups.map((g, i) => `<div class="sppane" role="tabpanel" id="spp${i}" aria-la
   </div>
 </section>
 </dialog>` : `
+<dialog class="specdlg" id="specdlg" aria-label="${esc(t.name)} specifications">
+<button class="btn x" id="specx" type="button">Close</button>
 <section class="detail soon" id="detail">
   <div class="wrap dgrid">
     <div>
@@ -89,7 +91,8 @@ ${groups.map((g, i) => `<div class="sppane" role="tabpanel" id="spp${i}" aria-la
       <table><tbody>${['Channels', 'Power output', 'Minimum impedance', 'Signal input', 'Dimensions', 'Finish'].map(r => `<tr><th scope="row">${r}</th><td>To be announced</td></tr>`).join('')}</tbody></table>
     </div>
   </div>
-</section>`;
+</section>
+</dialog>`;
 
   const viewer = `
 <dialog class="lb" id="lb" aria-label="${esc(t.name)} photo viewer">

@@ -737,3 +737,20 @@ body[data-view=about] footer{display:none}
 @media(max-width:600px){.dcard{inset:auto 0 calc(16px + env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){.dcard[open]{animation:none}.worldmap{transition:none}}
 @media(max-width:600px){.dcard{padding:18px}.dcrows{gap:8px;margin:16px 0}.dcrow{padding:10px 12px}.dcard h2{font-size:22px}}
+
+/* laptop and desktop: every page is one screen, nothing to scroll.
+   The header carries the navigation, so the footer is left to phones. */
+@media(min-width:901px){
+  footer{display:none}
+  .dist.pagetop,.reach.pagetop{box-sizing:border-box;height:100svh;min-height:560px;display:flex;flex-direction:column;overflow:hidden;padding-top:clamp(92px,12svh,140px);padding-bottom:clamp(14px,3svh,32px)}
+  .dist.pagetop>.wrap:first-child{flex:1;min-height:0;width:100%;display:flex;flex-direction:column}
+  .dist .lead2{margin-top:8px}
+  .dist .mapclip{flex:1;min-height:0;display:grid;place-items:center;container-type:size;margin-top:clamp(8px,2svh,20px)}
+  .dist .worldmap{margin:0;width:min(100cqw,calc(100cqh * 1000 / 435))}
+  .dist .line4{margin-top:clamp(10px,2.4svh,28px)}
+  .reach.pagetop>.wrap{flex:1;min-height:0;width:100%;display:flex;flex-direction:column}
+  .reach #constellation{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center}
+  .reach .sky{flex:none;width:min(900px,100%,calc((100svh - 330px) * 16 / 9));margin:auto}
+  .reach .shrow{margin-top:8px}
+  .specdlg .soon{display:grid;align-content:center}
+}
