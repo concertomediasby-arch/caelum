@@ -739,10 +739,23 @@ body[data-view=about] footer{display:none}
 @media(max-width:600px){.dcard{padding:18px}.dcrows{gap:8px;margin:16px 0}.dcrow{padding:10px 12px}.dcard h2{font-size:22px}}
 
 /* laptop and desktop: every page is one screen, nothing to scroll.
-   The header carries the navigation, so the footer is left to phones. */
+   The footer stays on every page as a slim bar, and each page fills the
+   window above it (--foot is the bar's height). */
 @media(min-width:901px){
-  footer{display:none}
-  .dist.pagetop,.reach.pagetop{box-sizing:border-box;height:100svh;min-height:560px;display:flex;flex-direction:column;overflow:hidden;padding-top:clamp(92px,12svh,140px);padding-bottom:clamp(14px,3svh,32px)}
+  :root{--foot:clamp(46px,6svh,58px)}
+  body[data-view] footer{display:flex}
+  footer{box-sizing:border-box;height:var(--foot);padding:0 max(5vw,16px);align-items:center;font-size:13px;overflow:hidden}
+  footer .wrap{flex:1;flex-wrap:nowrap;gap:clamp(16px,2.4vw,40px);min-width:0}
+  footer .brand img{width:auto!important;height:16px}
+  footer .brand img.em{height:20px}
+  footer nav{flex-wrap:nowrap;gap:clamp(12px,1.6vw,24px);white-space:nowrap}
+  footer nav .fs{color:var(--hi);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase}
+  .fcopy{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px}
+  .hero.stage{min-height:calc(100svh - var(--foot))}
+  .hero.stage video{width:min(100%,calc((100svh - var(--foot)) * 16 / 9))}
+  .shero.screen{min-height:calc(100svh - var(--foot))}
+  #about.solarpage{height:calc(100svh - var(--foot));min-height:560px}
+  .dist.pagetop,.reach.pagetop{box-sizing:border-box;height:calc(100svh - var(--foot));min-height:520px;display:flex;flex-direction:column;overflow:hidden;padding-top:clamp(88px,12svh,136px);padding-bottom:clamp(12px,2.4svh,28px)}
   .dist.pagetop>.wrap:first-child{flex:1;min-height:0;width:100%;display:flex;flex-direction:column}
   .dist .lead2{margin-top:8px}
   .dist .mapclip{flex:1;min-height:0;display:grid;place-items:center;container-type:size;margin-top:clamp(8px,2svh,20px)}
@@ -750,7 +763,8 @@ body[data-view=about] footer{display:none}
   .dist .line4{margin-top:clamp(10px,2.4svh,28px)}
   .reach.pagetop>.wrap{flex:1;min-height:0;width:100%;display:flex;flex-direction:column}
   .reach #constellation{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center}
-  .reach .sky{flex:none;width:min(900px,100%,calc((100svh - 330px) * 16 / 9));margin:auto}
+  .reach .sky{flex:none;width:min(900px,100%,calc((100svh - var(--foot) - 330px) * 16 / 9));margin:auto}
   .reach .shrow{margin-top:8px}
   .specdlg .soon{display:grid;align-content:center}
 }
+@media(min-width:901px) and (max-width:1180px){footer .fcopy>span+span{display:none}}
