@@ -145,9 +145,29 @@ ${pins.map(o => `<a class="mlabel${o.p[0] > M.w * .78 ? ' left' : ''}" href="dis
         ['pin', 'Factory', `${D.company}<br>${D.addr}`, 82, D.ig ? 22 : 50, maps, `Factory: ${D.company}, ${D.addr}, open in Google Maps`]
       ];
       if (D.ig) nodes.splice(2, 0, ['ig', 'Instagram', `@${C.esc(D.ig)}<br><i>Follow CAELUM</i>`, 82, 80, D.igLink, `CAELUM on Instagram, @${C.esc(D.ig)}, opens in a new tab`]);
-      el.innerHTML = `<h2>Reach the sky</h2><div class="sky"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${nodes.map(n => `<line x1="50" y1="50" x2="${n[3]}" y2="${n[4]}" vector-effect="non-scaling-stroke"/>`).join('')}</svg>
-<img class="core copper" src="img/emblem.webp" alt="">${nodes.map(n => n[5] ? `<a class="node n-${n[0]}" href="${n[5]}" target="_blank" rel="noopener" aria-label="${n[6]}" style="left:${n[3]}%;top:${n[4]}%">${ic(n[0], 22)}<b>${n[1]}</b><span>${n[2]}</span></a>` : `<div class="node" style="left:${n[3]}%;top:${n[4]}%">${ic(n[0], 22)}<b>${n[1]}</b><span>${n[2]}</span></div>`).join('')}</div>`;
+      el.innerHTML = `<h2>Reach the sky</h2><div class="sky"><svg class="lines-m" aria-hidden="true"></svg><svg class="lines-d" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${nodes.map(n => `<line x1="50" y1="50" x2="${n[3]}" y2="${n[4]}" vector-effect="non-scaling-stroke"/>`).join('')}</svg>
+<img class="core copper" src="img/emblem.webp" alt="">${nodes.map(n => n[5] ? `<a class="node n-${n[0]}" href="${n[5]}" target="_blank" rel="noopener" aria-label="${n[6]}" style="left:${n[3]}%;top:${n[4]}%">${ic(n[0], 22)}<b>${n[1]}</b><span>${n[2]}</span></a>` : `<div class="node n-${n[0]}" style="left:${n[3]}%;top:${n[4]}%">${ic(n[0], 22)}<b>${n[1]}</b><span>${n[2]}</span></div>`).join('')}</div>`;
 
+      // phones stack the contacts above and below the emblem; their dashed lines are
+      // drawn from the emblem to each icon wherever the layout puts them
+      const sky = el.querySelector('.sky'), lm = sky.querySelector('.lines-m'), core = sky.querySelector('.core');
+      const draw = () => {
+        if (getComputedStyle(lm).display === 'none') return;
+        const b = sky.getBoundingClientRect(), c = core.getBoundingClientRect();
+        const cx = c.left + c.width / 2 - b.left, cy = c.top + c.height / 2 - b.top;
+        lm.setAttribute('viewBox', `0 0 ${b.width} ${b.height}`);
+        // a contact above the emblem is met under its text, one below at its icon
+        lm.innerHTML = [...sky.querySelectorAll('.node')].map(n => {
+          const r = n.getBoundingClientRect(), i = n.querySelector('.ico').getBoundingClientRect();
+          const x = i.left + i.width / 2 - b.left;
+          const y = r.bottom < c.top ? r.bottom + 10 - b.top : i.top + i.height / 2 - b.top;
+          return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}"/>`;
+        }).join('');
+      };
+      if (window.ResizeObserver) new ResizeObserver(draw).observe(sky);
+      core.addEventListener('load', draw);
+      if (document.fonts) document.fonts.ready.then(draw);
+      draw();
   };
 
   const ICONS = {
