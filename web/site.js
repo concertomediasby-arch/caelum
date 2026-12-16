@@ -23,8 +23,11 @@
   const K = C.content.contact || {};
   C.contact = {
     person: K.person || '', wa: K.whatsapp || '', waLink: 'https://wa.me/' + String(K.whatsapp || '').replace(/\D/g, ''),
-    em: K.email || '', company: K.company || '', addr: K.address || ''
+    em: K.email || '', company: K.company || '', addr: K.address || '',
+    // Instagram: the account name, with or without @ or the full profile link
+    ig: String(K.instagram || '').trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/^@/, '').replace(/[/?#].*$/, '')
   };
+  C.contact.igLink = C.contact.ig ? `https://www.instagram.com/${encodeURIComponent(C.contact.ig)}/` : '';
 
   // Sharing. Every page or block worth passing on gets a Share button. Links always
   // point at the public site, not at whatever frame the page is shown in.
@@ -139,10 +142,11 @@ ${pins.map(o => `<a class="mlabel${o.p[0] > M.w * .78 ? ' left' : ''}" href="dis
       const nodes = [
         ['wa', 'WhatsApp', `${D.person}<br>${D.wa}<br><i>Distribution inquiries</i>`, 18, 22, D.waLink, `Chat with ${D.person} on WhatsApp, ${D.wa}`],
         ['em', 'Email', `${D.em}<br><i>Distribution inquiries</i>`, 18, 80, `mailto:${D.em}`, `Email ${D.em}`],
-        ['pin', 'Factory', `${D.company}<br>${D.addr}`, 82, 50, maps, `Factory: ${D.company}, ${D.addr}, open in Google Maps`]
+        ['pin', 'Factory', `${D.company}<br>${D.addr}`, 82, D.ig ? 22 : 50, maps, `Factory: ${D.company}, ${D.addr}, open in Google Maps`]
       ];
+      if (D.ig) nodes.splice(2, 0, ['ig', 'Instagram', `@${C.esc(D.ig)}<br><i>Follow CAELUM</i>`, 82, 80, D.igLink, `CAELUM on Instagram, @${C.esc(D.ig)}, opens in a new tab`]);
       el.innerHTML = `<h2>Reach the sky</h2><div class="sky"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${nodes.map(n => `<line x1="50" y1="50" x2="${n[3]}" y2="${n[4]}" vector-effect="non-scaling-stroke"/>`).join('')}</svg>
-<img class="core copper" src="img/emblem.webp" alt="">${nodes.map(n => n[5] ? `<a class="node" href="${n[5]}" target="_blank" rel="noopener" aria-label="${n[6]}" style="left:${n[3]}%;top:${n[4]}%">${ic(n[0], 22)}<b>${n[1]}</b><span>${n[2]}</span></a>` : `<div class="node" style="left:${n[3]}%;top:${n[4]}%">${ic(n[0], 22)}<b>${n[1]}</b><span>${n[2]}</span></div>`).join('')}</div>`;
+<img class="core copper" src="img/emblem.webp" alt="">${nodes.map(n => n[5] ? `<a class="node n-${n[0]}" href="${n[5]}" target="_blank" rel="noopener" aria-label="${n[6]}" style="left:${n[3]}%;top:${n[4]}%">${ic(n[0], 22)}<b>${n[1]}</b><span>${n[2]}</span></a>` : `<div class="node" style="left:${n[3]}%;top:${n[4]}%">${ic(n[0], 22)}<b>${n[1]}</b><span>${n[2]}</span></div>`).join('')}</div>`;
 
   };
 

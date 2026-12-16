@@ -249,6 +249,7 @@ window.CAELUM_CONTENT = {
     "person": "David J. Baek",
     "whatsapp": "+82 10-2369-1511",
     "email": "bjhpolo@naver.com",
+    "instagram": "nrg_caelum_onsync",
     "company": "MOTION CO., LTD",
     "address": "B-1002, Guwol-Dong 1550-2, Namdong-Gu, Incheon City, 21582, Korea"
   },

@@ -384,7 +384,7 @@ a.node:focus-visible{outline:2px solid var(--hi);outline-offset:4px}
 .line4 img{height:clamp(14px,1.6vw,20px);width:auto}
 .node span i{font-style:normal;color:var(--mute);font-size:13.5px}
 @media(max-width:860px){.dgrid2{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:760px){.dist{padding:56px 20px 44px}.node:last-child{grid-column:1/-1}.line4{display:grid;grid-template-columns:repeat(2,auto);justify-content:center;justify-items:center;gap:18px 40px}}
+@media(max-width:760px){.dist{padding:56px 20px 44px}.node:last-child{grid-column:1/-1}.node.n-ig{grid-column:1/-1}.line4{display:grid;grid-template-columns:repeat(2,auto);justify-content:center;justify-items:center;gap:18px 40px}}
 
 /* home: the film alone, a 16:9 picture centred on a dark stage that fills the window */
 .hero.stage{aspect-ratio:auto;min-height:100svh;margin-top:0;display:grid;place-items:center;background:#050302}

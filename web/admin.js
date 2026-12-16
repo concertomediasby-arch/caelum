@@ -477,6 +477,7 @@ ${pageHead('Website', 'Contact', 'Every “Distribution inquiry” and price but
 <section class="sec"><div class="sh"><h2>Distribution contact</h2><p>The person foreign distributors talk to.</p></div>
   <div class="two">${field('Name', 'person')}${field('WhatsApp number', 'whatsapp', {type: 'tel', ph: '+82 10-2369-1511', hint: 'With the country code'})}</div>
   ${field('Email', 'email', {type: 'email'})}
+  ${field('Instagram', 'instagram', {ph: 'nrg_caelum_onsync', hint: 'The account name, shown on the Contact page with a link to the profile'})}
 </section>
 <section class="sec"><div class="sh"><h2>Factory</h2><p>Shown under the contact details.</p></div>
   ${field('Company', 'company')}
@@ -496,6 +497,7 @@ ${pageHead('Website', 'Contact', 'Every “Distribution inquiry” and price but
     doc.distributors.forEach((d, i) => { if (d.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) out.push(`Distributor ${i + 1}: the email address looks wrong`); });
     if (!/\d{6,}/.test(String(doc.contact.whatsapp).replace(/\D/g, ''))) out.push('Contact: the WhatsApp number looks incomplete');
     if (doc.contact.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(doc.contact.email)) out.push('Contact: the email address looks wrong');
+    if (doc.contact.instagram && !/^@?[A-Za-z0-9._]{1,30}$/.test(String(doc.contact.instagram).trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/\/.*$/, ''))) out.push('Contact: the Instagram account name looks wrong');
     return out;
   };
   const summary = () => {
