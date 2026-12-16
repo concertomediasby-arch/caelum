@@ -129,59 +129,36 @@
       // so Back, the ✕ button, Esc and a click outside all close it the same way
       const dc = el.querySelector('#dcard');
       let from = null;
-      // Card styles on trial: the picker at the bottom left switches between them
-      // (?dc=1..6 in the address does the same); the choice is kept on this device
-      const DC = [[1, 'Centre card'], [2, 'Side panel'], [3, 'Card at the pin'], [4, 'Zoom to the place'], [5, 'Sheet from below'], [6, 'Glowing glass']];
-      let dcs = +(new URLSearchParams(location.search).get('dc') || (() => { try { return localStorage.getItem('caelum-dcard-style'); } catch (e) { return 0; } })() || 1);
-      if (!DC.some(x => x[0] === dcs)) dcs = 1;
-      el.insertAdjacentHTML('beforeend', `<div class="hp dcpick"><div id="dclist" hidden>${DC.map(([n, t]) => `<button type="button" data-n="${n}" aria-pressed="false"><b>${n}</b>${t}</button>`).join('')}</div>
-        <button type="button" id="dcbtn" aria-expanded="false" aria-controls="dclist"><b>1</b>Card style</button></div>`);
-      const dcbtn = el.querySelector('#dcbtn'), dclist = el.querySelector('#dclist');
-      const paintPick = () => {
-        dcbtn.querySelector('b').textContent = dcs;
-        dclist.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.n === dcs)));
-      };
-      paintPick();
-      dcbtn.addEventListener('click', () => { dclist.hidden = !dclist.hidden; dcbtn.setAttribute('aria-expanded', String(!dclist.hidden)); });
-      dclist.addEventListener('click', e => {
-        const b = e.target.closest('[data-n]'); if (!b) return;
-        dcs = +b.dataset.n; try { localStorage.setItem('caelum-dcard-style', dcs); } catch (er) {}
-        dclist.hidden = true; dcbtn.setAttribute('aria-expanded', 'false'); paintPick();
-        // show the chosen style straight away on the first distributor
-        const first = C.distributors[0]; if (first) C.router.open('dist', first.code);
-      });
       const map = el.querySelector('.worldmap'), clip = el.querySelector('.mapclip');
-      const place = code => {
-        dc.className = 'dcard dcs' + dcs;
-        dc.style.left = dc.style.top = '';
-        const pin = el.querySelector(`.mpin[data-pin="${code}"]`); if (!pin) return;
+      const place = (code, tries = 0) => {
+        const pin = el.querySelector(`.mpin[data-pin="${code}"]`);
+        // a shared link can open the card before the map has drawn: zoom once it has
+        if (!pin) { if (tries < 20) setTimeout(() => { if (dc.open) place(code, tries + 1); }, 150); return; }
         const r = pin.getBoundingClientRect(), px = r.left + r.width / 2, py = r.top + r.height / 2;
-        dc.style.setProperty('--px', px + 'px'); dc.style.setProperty('--py', py + 'px');
-        if (dcs === 3 && innerWidth > 600) {
-          const w = Math.min(380, innerWidth - 32), h = 230;
-          const left = Math.min(Math.max(16, px - 40), innerWidth - w - 16);
-          const below = py + 34 + h < innerHeight;
-          dc.style.left = left + 'px';
-          dc.style.top = (below ? py + 34 : Math.max(16, py - 34 - h)) + 'px';
-          dc.classList.toggle('above', !below);
-          dc.style.setProperty('--tx', (px - left) + 'px');
-        }
-        if (dcs === 4 && map) {
+        // the map zooms toward the distributor's pin; then the glass card grows in under it
+        if (map) {
           // grow the map about the pin and slide the pin to the middle of the map frame
           const m = map.getBoundingClientRect(), k = innerWidth <= 600 ? 2.2 : 2.6;
           const ox = px - m.left, oy = py - m.top;
           map.style.transformOrigin = `${ox}px ${oy}px`;
           // the pin stays put while the map grows about it, so moving it to the middle
           // of the visible frame is a plain shift (the frame is narrower than the map on a phone)
-          const f = clip.getBoundingClientRect();
-          map.style.setProperty('--zt', `translate(${(f.left + f.width / 2 - px).toFixed(1)}px, ${((innerWidth <= 600 ? Math.min(f.top + f.height * .42, innerHeight * (innerHeight < 640 ? .3 : .42)) : f.top + f.height * .42) - py).toFixed(1)}px) scale(${k})`);
+          // aim for the middle of the map that is left in view above the card
+          const f = clip.getBoundingClientRect(), top = Math.max(f.top, 72), cardTop = dc.open ? dc.offsetTop : innerHeight;
+          const ty = Math.min(f.top + f.height * .42, (top + Math.min(cardTop, f.bottom)) / 2);
+          map.style.setProperty('--zt', `translate(${(f.left + f.width / 2 - px).toFixed(1)}px, ${(ty - py).toFixed(1)}px) scale(${k})`);
           clip.classList.add('zoomed');
         }
       };
       const unzoom = () => clip && clip.classList.remove('zoomed');
       const overlays = {dist: {
-        open(code) { from = document.activeElement; place(code); dc.innerHTML = C.distCard(code); if (!dc.open) dc.showModal(); },
-        update(code) { place(code); dc.innerHTML = C.distCard(code); },
+        open(code) {
+          from = document.activeElement;
+          // on a phone the map sits low on the page: bring it up under the header first
+          if (innerWidth <= 600 && clip) { const t = clip.getBoundingClientRect().top; if (t > 80) window.scrollBy({top: t - 72, behavior: 'instant'}); }
+          dc.innerHTML = C.distCard(code); if (!dc.open) dc.showModal(); place(code);
+        },
+        update(code) { dc.innerHTML = C.distCard(code); place(code); },
         close(refocus) { unzoom(); if (dc.open) dc.close(); if (refocus && from && from.isConnected) from.focus({preventScroll: true}); }
       }};
       el.addEventListener('click', e => {
