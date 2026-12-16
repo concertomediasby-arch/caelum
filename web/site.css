@@ -769,3 +769,18 @@ body[data-view=about] footer{display:none}
   .specdlg .soon{display:grid;align-content:center}
 }
 @media(min-width:901px) and (max-width:1180px){footer .fcopy>span+span{display:none}}
+
+/* Contact on phones: the emblem on top, then the contacts as an even 2×2 grid of
+   matching cards (WhatsApp, Email / Instagram, Factory) */
+@media(max-width:760px){
+  .sky{padding-top:100px;margin-top:20px;gap:12px;align-items:stretch}
+  .sky .core{width:56px}
+  .sky .node,.sky .node:last-child,.sky .node.n-ig{grid-column:auto}
+  .sky:not(:has(.n-ig)) .node:last-child{grid-column:1/-1}
+  .node{align-content:start;gap:4px;padding:18px 10px 16px;border-radius:18px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px var(--line);text-align:center}
+  a.node:active{background:rgba(247,199,162,.08)}
+  .node .ico{width:42px;height:42px}
+  .node b{font-size:16px;margin-top:4px}
+  .node span{font-size:13px;line-height:1.5}
+  .node span i{font-size:12px}
+}
